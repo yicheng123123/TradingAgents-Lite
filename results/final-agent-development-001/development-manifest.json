@@ -1,0 +1,899 @@
+{
+  "additional_task_count": 60,
+  "arms": [
+    "T0",
+    "T1",
+    "T2"
+  ],
+  "baseline_sha": "0f618961c20a4e6bcff2975b846b117c3830e7a9",
+  "cache_reuse_audit_sha256": "459557c38e76619b290b5a50d8c55fb9928207fcdce6f88671505cbfb12bef6a",
+  "created_at_utc": "2026-11-28T19:48:55.359384+00:00",
+  "experiment": "final-agent-development-001",
+  "holdout_task_file_opened": false,
+  "index_audit_sha256": "b7ac080f0e11dd19b22e5c33b7cc2c9a667277b1856f4ac64d5acbcf0301929f",
+  "offline_preflight_sha256": "efbe58c3a21aacacf9cfbff13249776fd0cc099d68a0b1f7e6cf9235103b512d",
+  "partition": "development-v3",
+  "pilot_reuse_audit_sha256": "24b3d639f7abc814f9cde44c02547ef596a2af205d784fa1facd49301e2a5f00",
+  "pilot_reuse_per_arm": 20,
+  "protocol": "Phase 3.2 V3 Development 80",
+  "retrieval": {
+    "bm25_top_k": 50,
+    "candidate_merge": "deduplicate by chunk_id",
+    "context": "C1-segments",
+    "context_bytes": 3200,
+    "dense_top_k": 50,
+    "final_top_k": 5,
+    "fixed_query": "Recent financial results, risks and company outlook",
+    "name": "S3",
+    "reranker": "BAAI/bge-reranker-v2-m3",
+    "reranker_revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+    "transport": "local"
+  },
+  "retrieval_preflight_sha256": "d6837fd5adee283aea1a322cf5b0ece429e742f2ed7b30945c8d359de40b4840",
+  "settlement_rule": {
+    "benchmark": "SPY",
+    "dividends": "excluded",
+    "entry": "next scheduled regular-session open",
+    "exit": "fifth scheduled session close",
+    "scale": "one Yahoo snapshot share scale per ticker across entry and exit"
+  },
+  "source_fingerprints": {
+    "development_tasks": "2453f2785cc81504dee71c5656efd071a5e2daa87b1824dfa185e3aa58148b4b",
+    "fundamentals_issuer_files": {
+      "AAPL": "1186afccf824b6a2c5319226fda145252a89ea432471501f96fa1a54a7d31131",
+      "AMD": "a25faeae2320a9057604f17b97c4916e726b0632012f1620c8340d38c8e18068",
+      "AMZN": "593ce10d325539c3eec58984eed82dde14062deda38e3d370e0e707fd53e5672",
+      "BA": "784dc1930e61d37cfe2b9309b9bf9da70d1261d4c92423837fc489cbd2434657",
+      "BAC": "fce902cd8ac890993ad7c7cf1adbdf9f2f05e0d424652afa9cbb88705efa9159",
+      "CAT": "d8589eb445b3ec292df66e0ce7886fda31cdcd17be8c1703dad9cbb5eb7004ce",
+      "CVX": "59a86c622e08aab2f2c9e1061e98d9dd9ad7fc15c8b1fb8803b721b01ece438a",
+      "GOOGL": "19a57ad52f0b01802a9c0a49b7994612bf16f102c2c7981afa0465d71e70792b",
+      "GS": "279421ed4b9ae90594671ee8ed77610852518bc76cdf349fd1b68d18cd619ac3",
+      "JNJ": "d89a5f2ec854a9413d3bddefaa75a424cefeda213f66a48bbc3ea7bd0d482fe3",
+      "JPM": "9301d4d05c859fa8d9944ee2e053782f280e114cfbf14e9b3e7ba51717f650c6",
+      "KO": "2654ae843090c511b52cb8100dd196ad6baaa2a602c8e190afcabdd429b082d0",
+      "META": "63c3148eae87d06add0921b4b4d5ed6fcfa26e825f4a67db1b1d6dc49b636b93",
+      "MSFT": "ae5d684be34ddd0fea9f76d269ce373c321101aeb69765cbdf467edc18d90418",
+      "NVDA": "524bf2122a4b684fe94b395a21b9c09b9bbc66355eeb3eaaabcea0131a7ef5d7",
+      "PFE": "6335e320e706f8187379fc24d2c16486d32709e5ade87d03e4892ff3acd0a366",
+      "TSLA": "be2ab45c1de04d3f25024dd06f6c79d5d5d16f67ed548946197d4529a97b0c66",
+      "UNH": "5348507c32e09ee6b661a0d985b2c6859f844c11d0a32d6cbfda7861d64eba3f",
+      "WMT": "484f79a113fbaffdcd63e001577fb1eb5bb761cad272eecef97f0340a4e1f757",
+      "XOM": "d2fa458bb13bb2ab352d4958f37b5c817386df6363187c755a9ac293ac563cd5"
+    },
+    "fundamentals_manifest": "8b3c97bc7ca4ca63d09fe9e6d29f8c75ce24d9fcd5dfe7fe69bb26f1e9468be3",
+    "ir": "ed4e49b6d7136e0a50b89b325bdcd2f6375b3ff993cf4d171a7d781c292390f1",
+    "ir-releases": "0772964bc48b8934fe12dff00e6c93a6d9112c4381ea3424c3da73e1388058c4",
+    "market_manifest": "b432387175f12f949344cfce1b96c68be37e2e9e94779ffe39779169bd37e08e",
+    "market_prefixes": {
+      "AAPL": "879f1b0a66c8b09793c97a380d04dde4c976798259aa85a161db05e0724e0873",
+      "AMD": "0dc950f0753d858645bc5c8c4e4a084fddbd6f491ff718c9b99ef493a61fe6fd",
+      "AMZN": "2cfdca7fe488af29de2a7c902d1f6052fce48a705bc1be326364c4f7aabbfecb",
+      "BA": "bc026dfe1ece29ff358ebafef8543790f228bae9ba2c4677b4069b4dcce552d1",
+      "BAC": "896f869773b562226186fae652d15a7110f30e215dad3e5d5d8ce4c5b4ba5bd3",
+      "CAT": "77f62e0b30a3b46ba9112d14756a6881611b67792ef351f634755fc9471440d2",
+      "CVX": "5dedc614410ca6edb03f099a2e30e80dae0dd3a838059ec570c6582241d7329e",
+      "GOOGL": "d86b84fe26d75ca8e51756511d6c376bb1fc7335955443374ad5abfa188d744b",
+      "GS": "153a9420cb10b78005d33f2df7fab99a797559610fa50cd6e2bc104cf889e16c",
+      "JNJ": "ccd8b65ca4f6fe66866d01350186946319bad76f7a49d7e2417ec8dd2c8e1ea6",
+      "JPM": "87eaa7e30b18f435fd413853b534b983eac1d45a5523332ba0702820599229a8",
+      "KO": "f3601fe7fd66db07fb7a6743e4a9f08f556e55862d0f1dd00887603ada1e96f4",
+      "META": "0f6c7e9f63ec0090585df7e8638c0decf6e7a647b507253f659afb1e91f1ba71",
+      "MSFT": "cdbee6d51898842dbd26a531ebb223516d9e7865ef44012e7044eff508c1e048",
+      "NVDA": "cc124663f929889110b3fdc6e5e336250794fb8ae662b5345edb71b0208c1b2f",
+      "PFE": "f90545d44a60970b99cd194edb290cdcd7caa7012e52c864ea1165cfc7194bcb",
+      "SPY": "10c943854fe355ab9a23b819a9b16122f3151cf5107f1748c93cc94ef510ee5f",
+      "TSLA": "494d6a0a556139af1d54c0a897d890ac4729211bc77251a9318301c72e4eb5c6",
+      "UNH": "d54bf4f9305b67b9055c2b20c1a271f9c42a718099c80050fd280bd5a797223a",
+      "WMT": "6ca787ca6e998637fb131477aeda65423b93e1511c2b01bb7bf8c7528edd1fd3",
+      "XOM": "e2baf38830c923462f718089fe3c5412e66521538e30618ac346d7c10254d3b8"
+    },
+    "sec": "dda658e9025f2fff87adee3cdd59394b4b21de154aacb7a2214d9c4c2d5bf597",
+    "task_manifest": "3a40e2761117343f2b3dcbd4b28f223279665b2bb5a76e3c899c5d546cb27f88"
+  },
+  "task_count": 80,
+  "task_order": [
+    "v3-development-meta-01",
+    "v3-development-pfe-01",
+    "v3-development-cvx-01",
+    "v3-development-xom-01",
+    "v3-development-amd-01",
+    "v3-development-jnj-01",
+    "v3-development-cat-01",
+    "v3-development-msft-01",
+    "v3-development-tsla-01",
+    "v3-development-unh-01",
+    "v3-development-wmt-01",
+    "v3-development-jpm-01",
+    "v3-development-ko-01",
+    "v3-development-bac-01",
+    "v3-development-amzn-01",
+    "v3-development-aapl-01",
+    "v3-development-ba-01",
+    "v3-development-googl-01",
+    "v3-development-nvda-01",
+    "v3-development-gs-01",
+    "v3-development-gs-02",
+    "v3-development-ba-02",
+    "v3-development-jpm-02",
+    "v3-development-cvx-02",
+    "v3-development-tsla-02",
+    "v3-development-msft-02",
+    "v3-development-meta-02",
+    "v3-development-googl-02",
+    "v3-development-wmt-02",
+    "v3-development-unh-02",
+    "v3-development-cat-02",
+    "v3-development-pfe-02",
+    "v3-development-nvda-02",
+    "v3-development-amd-02",
+    "v3-development-aapl-02",
+    "v3-development-ko-02",
+    "v3-development-bac-02",
+    "v3-development-xom-02",
+    "v3-development-jnj-02",
+    "v3-development-amzn-02",
+    "v3-development-msft-03",
+    "v3-development-gs-03",
+    "v3-development-bac-03",
+    "v3-development-xom-03",
+    "v3-development-jnj-03",
+    "v3-development-googl-03",
+    "v3-development-cvx-03",
+    "v3-development-nvda-03",
+    "v3-development-cat-03",
+    "v3-development-amzn-03",
+    "v3-development-ko-03",
+    "v3-development-pfe-03",
+    "v3-development-tsla-03",
+    "v3-development-jpm-03",
+    "v3-development-unh-03",
+    "v3-development-ba-03",
+    "v3-development-wmt-03",
+    "v3-development-aapl-03",
+    "v3-development-meta-03",
+    "v3-development-amd-03",
+    "v3-development-cvx-04",
+    "v3-development-bac-04",
+    "v3-development-tsla-04",
+    "v3-development-cat-04",
+    "v3-development-amzn-04",
+    "v3-development-jpm-04",
+    "v3-development-nvda-04",
+    "v3-development-pfe-04",
+    "v3-development-googl-04",
+    "v3-development-aapl-04",
+    "v3-development-unh-04",
+    "v3-development-gs-04",
+    "v3-development-msft-04",
+    "v3-development-xom-04",
+    "v3-development-wmt-04",
+    "v3-development-ko-04",
+    "v3-development-amd-04",
+    "v3-development-jnj-04",
+    "v3-development-meta-04",
+    "v3-development-ba-04"
+  ],
+  "tasks": [
+    {
+      "decision_date": "2026-01-02",
+      "evidence_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "packet_sha256": "2ce8d32b0af389fb080a4fc178d9ecf2386fa31d2ebbc2c5ce9c2693eb161b90",
+      "task_id": "v3-development-meta-01",
+      "ticker": "META",
+      "visible_evidence_count": 0,
+      "xbrl_content_sha256": "f8e539cea9d363752df2f9bb33078c19ae897ff7f34d49fe4d9a732d032b94f7"
+    },
+    {
+      "decision_date": "2026-01-06",
+      "evidence_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "packet_sha256": "3d005bc14c9a1623a7c26b84254fd0f858e9154fe27d9d2edab04300aaeee12b",
+      "task_id": "v3-development-pfe-01",
+      "ticker": "PFE",
+      "visible_evidence_count": 0,
+      "xbrl_content_sha256": "8f379293683cf844f7305fbf11e15716090a9cfe2a2af9cc0ef35bb4d77c6bce"
+    },
+    {
+      "decision_date": "2026-01-09",
+      "evidence_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "packet_sha256": "abd1edfb46f2e460cd5e37495df42f180571e1a24d4057ec6517bdc25cd51cd8",
+      "task_id": "v3-development-cvx-01",
+      "ticker": "CVX",
+      "visible_evidence_count": 0,
+      "xbrl_content_sha256": "43eaec6a9fa044700a81b6c2283acf92d0e29e710c1c33150429ef5e68e70336"
+    },
+    {
+      "decision_date": "2026-01-12",
+      "evidence_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "packet_sha256": "a1264c793a9076c2a5865afeffd61d7a71bff3256ce0e496825a91150aea0d15",
+      "task_id": "v3-development-xom-01",
+      "ticker": "XOM",
+      "visible_evidence_count": 0,
+      "xbrl_content_sha256": "9b95535419e5662e3deed01de803e83deead477a4c81316e1c45186368fdd8b8"
+    },
+    {
+      "decision_date": "2026-01-13",
+      "evidence_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "packet_sha256": "e81c5a8f4fbddb7d1e70ca0dacb80a0f14cd9a727720eb548855fe9df634bda1",
+      "task_id": "v3-development-amd-01",
+      "ticker": "AMD",
+      "visible_evidence_count": 0,
+      "xbrl_content_sha256": "dcde3491321ccee802ee64ede0c7253ea4f7e4708709122b685ba2a1d7488be8"
+    },
+    {
+      "decision_date": "2026-01-14",
+      "evidence_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "packet_sha256": "8316f65af4bdd17c3b738defc866690efef4eff16c7c7ea9972e6a28beb06a86",
+      "task_id": "v3-development-jnj-01",
+      "ticker": "JNJ",
+      "visible_evidence_count": 0,
+      "xbrl_content_sha256": "9ce98e50414e9a6704eaf485e1868c2298c6ae36acc85a82c0a3737485303be7"
+    },
+    {
+      "decision_date": "2026-01-15",
+      "evidence_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "packet_sha256": "1985d215f8267c49b7a83bc464f16d7e2d3a68c4992d8ddf709fe98b4b730cfe",
+      "task_id": "v3-development-cat-01",
+      "ticker": "CAT",
+      "visible_evidence_count": 0,
+      "xbrl_content_sha256": "0fe50d57bf90ee91f2997ca309353b4b86c2adc192ba9c469623ea7c2f52cfb7"
+    },
+    {
+      "decision_date": "2026-01-20",
+      "evidence_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "packet_sha256": "64f45d603446b75f3ca1c72a42e95a956434abdad14e2d734c3fadf936b1ed5c",
+      "task_id": "v3-development-msft-01",
+      "ticker": "MSFT",
+      "visible_evidence_count": 0,
+      "xbrl_content_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea"
+    },
+    {
+      "decision_date": "2026-01-21",
+      "evidence_ids_sha256": "ab724fd47fb4bb12cd0bcd61f0472f2dcbf3839a0c1896d73d6247eb84673248",
+      "packet_sha256": "cc186d967797e1e74aaba0d1332a3ae8c44bd57ada03a136bc7deb77e9202819",
+      "task_id": "v3-development-tsla-01",
+      "ticker": "TSLA",
+      "visible_evidence_count": 2,
+      "xbrl_content_sha256": "c951e0ae2402dd8cf8f39319928adccc4196b997941fe40b0d4d6b8060802db1"
+    },
+    {
+      "decision_date": "2026-01-22",
+      "evidence_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "packet_sha256": "6e83f6a67c3505c38315cdd590f004c1aaed0a1e9e144ef3761a26eab4cd8764",
+      "task_id": "v3-development-unh-01",
+      "ticker": "UNH",
+      "visible_evidence_count": 0,
+      "xbrl_content_sha256": "d75b31039d2282ac4c9725f96571a0acab3742ca8a34c034f625adaabdebe63b"
+    },
+    {
+      "decision_date": "2026-01-29",
+      "evidence_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "packet_sha256": "6baab220ee9b825506fa42bd8f80bfc0c7eb58d38f11722af9bb43b199c72faf",
+      "task_id": "v3-development-wmt-01",
+      "ticker": "WMT",
+      "visible_evidence_count": 0,
+      "xbrl_content_sha256": "49330f98609f70fcef4054edc90bc811398a58c4bf26dc0b218d607967a8dbe4"
+    },
+    {
+      "decision_date": "2026-01-30",
+      "evidence_ids_sha256": "848ef3c2bf05cc73b1ba9b5bbbbe3acdf22f5adbfd920f8cf0fd87c65d85217b",
+      "packet_sha256": "a8a4ec7bf613670eadb7ec4a232009337ed7a086bf2ff6d5454e961016144f8a",
+      "task_id": "v3-development-jpm-01",
+      "ticker": "JPM",
+      "visible_evidence_count": 2,
+      "xbrl_content_sha256": "25831284a1bdcbf02bf92e45cc5685609bc3e9478d6d01b04a0c47995626c387"
+    },
+    {
+      "decision_date": "2026-02-02",
+      "evidence_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "packet_sha256": "c9ece333a908e42eeaa0ed04172a212b1c317b64131f4d24a7e529ebb7556ea1",
+      "task_id": "v3-development-ko-01",
+      "ticker": "KO",
+      "visible_evidence_count": 0,
+      "xbrl_content_sha256": "87a4173fcd3d662d18d19e0e885095aa5e3812b74c54d1ee55808ff1540a8081"
+    },
+    {
+      "decision_date": "2026-02-03",
+      "evidence_ids_sha256": "757c5fb94b4c08926f022e8700de2841607c95ebcf52e52af81a750e2a943dd0",
+      "packet_sha256": "8f75bcea56c169377b32592f589d353d2fe8461b35c23d4bed78c36486d7e610",
+      "task_id": "v3-development-bac-01",
+      "ticker": "BAC",
+      "visible_evidence_count": 2,
+      "xbrl_content_sha256": "6733152b7a74f3678a64e04531e3ceed90668fc979b15c7d7d3f5bc390264158"
+    },
+    {
+      "decision_date": "2026-02-04",
+      "evidence_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "packet_sha256": "2b31120285fc2dcdfd240bc99e9bd88a8682a5cce6f807a336699fe0ab895b37",
+      "task_id": "v3-development-amzn-01",
+      "ticker": "AMZN",
+      "visible_evidence_count": 0,
+      "xbrl_content_sha256": "acddb7c0a6973a1fd08372de3b292298a34eae7f42a7eedc4bdebd3ac659c8fd"
+    },
+    {
+      "decision_date": "2026-02-06",
+      "evidence_ids_sha256": "1e5aafd60077c9172e5be006476d169438edacd86438ecebf99a360164850eae",
+      "packet_sha256": "bc67f0338fbbff308b2565a534bf366f9d6ef77c03969ace7a21a860b9fb8a7e",
+      "task_id": "v3-development-aapl-01",
+      "ticker": "AAPL",
+      "visible_evidence_count": 3,
+      "xbrl_content_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad"
+    },
+    {
+      "decision_date": "2026-02-09",
+      "evidence_ids_sha256": "f692cfe36ea29f1a73e4bb1ecd819a7a37a474450b540484a40e80ef736e9d4b",
+      "packet_sha256": "20046aa2d9fbc8eb0957a7a55276690bc5838383979ef4bc38b471371c272b65",
+      "task_id": "v3-development-ba-01",
+      "ticker": "BA",
+      "visible_evidence_count": 3,
+      "xbrl_content_sha256": "794d5fb4c83e163b258afbc6828a6d9ce6657f3dae28d5fce0c29623619a957d"
+    },
+    {
+      "decision_date": "2026-02-10",
+      "evidence_ids_sha256": "eaa9edcfaabd436a4e9cadf1f604e5a53c196523734866603c450239b2799851",
+      "packet_sha256": "0e6213667cae71bdc271a7779af084fef1df3991f60648c3b44c6adfdef4ace9",
+      "task_id": "v3-development-googl-01",
+      "ticker": "GOOGL",
+      "visible_evidence_count": 3,
+      "xbrl_content_sha256": "e4b7685f57b8d6fc9be74c23dc891dfd81de5716d0551338914385fa11bf43a6"
+    },
+    {
+      "decision_date": "2026-02-17",
+      "evidence_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "packet_sha256": "b148983a132238f5b904c584a35f932d9ba5bb09b6bf248e4438cbc380ecb7a2",
+      "task_id": "v3-development-nvda-01",
+      "ticker": "NVDA",
+      "visible_evidence_count": 0,
+      "xbrl_content_sha256": "19ef503a5770f5660964b3c3aea6937579d9b359da344afe6a9adf59c63d26ff"
+    },
+    {
+      "decision_date": "2026-02-19",
+      "evidence_ids_sha256": "153f7cb8cf1433cc558eb84721223f7ddb1274ebf44ba3037c1a969c56fdbe99",
+      "packet_sha256": "aa2a9c70c967ca510de92085c4ea7363adc50b6f197396ad3cc55cab33d1f727",
+      "task_id": "v3-development-gs-01",
+      "ticker": "GS",
+      "visible_evidence_count": 2,
+      "xbrl_content_sha256": "2c7bed1df1562d6c272cbe8cc09b599439ab5d026d50f810b1f53fa836f49113"
+    },
+    {
+      "decision_date": "2026-02-26",
+      "evidence_ids_sha256": "0df8e0c3fab903b809789ad74cceb448885271289ef174465aa9c0a7bb577bd3",
+      "packet_sha256": "390210c818f29b5604a8522a97c9b86b7922ad28304fd549d53ff5c2b5b5c996",
+      "task_id": "v3-development-gs-02",
+      "ticker": "GS",
+      "visible_evidence_count": 3,
+      "xbrl_content_sha256": "2c7bed1df1562d6c272cbe8cc09b599439ab5d026d50f810b1f53fa836f49113"
+    },
+    {
+      "decision_date": "2026-02-27",
+      "evidence_ids_sha256": "f692cfe36ea29f1a73e4bb1ecd819a7a37a474450b540484a40e80ef736e9d4b",
+      "packet_sha256": "136c7c34927f14f0b578c1f8cc1ad5175cb01eb4317d2f7e542fbdbcc195d410",
+      "task_id": "v3-development-ba-02",
+      "ticker": "BA",
+      "visible_evidence_count": 3,
+      "xbrl_content_sha256": "794d5fb4c83e163b258afbc6828a6d9ce6657f3dae28d5fce0c29623619a957d"
+    },
+    {
+      "decision_date": "2026-03-02",
+      "evidence_ids_sha256": "e49ef76fcf64a907ae1517ef8e21a48eb2990d5d87548c11c1d177963a24984c",
+      "packet_sha256": "4ada48acd1348f4168504b3ff0a5273f5272ef297894756199960eef3dde3b89",
+      "task_id": "v3-development-jpm-02",
+      "ticker": "JPM",
+      "visible_evidence_count": 2,
+      "xbrl_content_sha256": "25831284a1bdcbf02bf92e45cc5685609bc3e9478d6d01b04a0c47995626c387"
+    },
+    {
+      "decision_date": "2026-03-04",
+      "evidence_ids_sha256": "9138c02391bc21c149ae5db2e239c127e6d7cfae78ad9e8d223578756802d7f5",
+      "packet_sha256": "2f1c0611301fc49e1aeaf6a60d188eb8ff2a1a0a606cd61422f979fc582856d1",
+      "task_id": "v3-development-cvx-02",
+      "ticker": "CVX",
+      "visible_evidence_count": 3,
+      "xbrl_content_sha256": "43eaec6a9fa044700a81b6c2283acf92d0e29e710c1c33150429ef5e68e70336"
+    },
+    {
+      "decision_date": "2026-03-06",
+      "evidence_ids_sha256": "7e5d7dbbe42b3bdf745090f611e1ef55a499b65bf1fe10311999f94f9ac6feee",
+      "packet_sha256": "e9686de5af9d958e445d68f983ab9d49c5337e12febf715f319bce9b3abbd8f8",
+      "task_id": "v3-development-tsla-02",
+      "ticker": "TSLA",
+      "visible_evidence_count": 3,
+      "xbrl_content_sha256": "c951e0ae2402dd8cf8f39319928adccc4196b997941fe40b0d4d6b8060802db1"
+    },
+    {
+      "decision_date": "2026-03-09",
+      "evidence_ids_sha256": "b7830aeadccbf969f98a764a8d5034c591e0fd0f733c1a6e4835c8e1288d4c73",
+      "packet_sha256": "9e7750c3f21a41f76f9bd20ad9673595e6f429b5a567bd68432d28120e29bced",
+      "task_id": "v3-development-msft-02",
+      "ticker": "MSFT",
+      "visible_evidence_count": 2,
+      "xbrl_content_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea"
+    },
+    {
+      "decision_date": "2026-03-10",
+      "evidence_ids_sha256": "3cc5316cef9d985de802e13e54f37824843aee936903b7b2bb39e835967bb477",
+      "packet_sha256": "1d165327b37194b596f349e4dd92991ac3b3551daffe4cddf2977189a58f9910",
+      "task_id": "v3-development-meta-02",
+      "ticker": "META",
+      "visible_evidence_count": 2,
+      "xbrl_content_sha256": "f8e539cea9d363752df2f9bb33078c19ae897ff7f34d49fe4d9a732d032b94f7"
+    },
+    {
+      "decision_date": "2026-03-11",
+      "evidence_ids_sha256": "5e7990bd51cc8abd9e83eb56cd153412c1fa720900ea7126d587e38586a4bc51",
+      "packet_sha256": "0da32a35e24174697bd74a156842b457396a8b9c72e06440a97040ec77be093c",
+      "task_id": "v3-development-googl-02",
+      "ticker": "GOOGL",
+      "visible_evidence_count": 2,
+      "xbrl_content_sha256": "e4b7685f57b8d6fc9be74c23dc891dfd81de5716d0551338914385fa11bf43a6"
+    },
+    {
+      "decision_date": "2026-03-12",
+      "evidence_ids_sha256": "d1ef06ef8d86e7b414902b018c55c5268090afd45d4829308011738120c69cd5",
+      "packet_sha256": "2a0412ec5e60c530006e066e562ab6321f4d80ccf76081a97f95270b7f410ce9",
+      "task_id": "v3-development-wmt-02",
+      "ticker": "WMT",
+      "visible_evidence_count": 2,
+      "xbrl_content_sha256": "49330f98609f70fcef4054edc90bc811398a58c4bf26dc0b218d607967a8dbe4"
+    },
+    {
+      "decision_date": "2026-03-17",
+      "evidence_ids_sha256": "1c38c18f6f023afcb75dbfb64c9dcd1880c7b87bce751c9b24d166a1969aac1b",
+      "packet_sha256": "34afcecd1f4817e8f9134a1742d9632d635171fe61544539c330ed1700ab3b9f",
+      "task_id": "v3-development-unh-02",
+      "ticker": "UNH",
+      "visible_evidence_count": 2,
+      "xbrl_content_sha256": "d75b31039d2282ac4c9725f96571a0acab3742ca8a34c034f625adaabdebe63b"
+    },
+    {
+      "decision_date": "2026-03-18",
+      "evidence_ids_sha256": "bd0b02dae30137f175aa4e2338f19422f5087e4f9c315f9c268d92149f538a8a",
+      "packet_sha256": "87e15bfd84663971e794309d78c978830a7c95a160c536d6d156bdd219f572d4",
+      "task_id": "v3-development-cat-02",
+      "ticker": "CAT",
+      "visible_evidence_count": 2,
+      "xbrl_content_sha256": "0fe50d57bf90ee91f2997ca309353b4b86c2adc192ba9c469623ea7c2f52cfb7"
+    },
+    {
+      "decision_date": "2026-03-23",
+      "evidence_ids_sha256": "8ab2cfbe4251e48bc1a426bd6dc700340e71d22b49ca8b2634c0822ab3ebf52a",
+      "packet_sha256": "8cd5efaee92a7b4d4ba214e599e4c4dde51db41f4ca31e2f165fca0d658fdeb2",
+      "task_id": "v3-development-pfe-02",
+      "ticker": "PFE",
+      "visible_evidence_count": 2,
+      "xbrl_content_sha256": "8f379293683cf844f7305fbf11e15716090a9cfe2a2af9cc0ef35bb4d77c6bce"
+    },
+    {
+      "decision_date": "2026-03-24",
+      "evidence_ids_sha256": "d623decec046afd2f90d8e38b007cdabfa0cea85fb6d8078e4fb5fadd1d99b4b",
+      "packet_sha256": "2f2aa2dd45b8ebfc757ffe1fd244d4aee23d2454b8c4ce1c7a1422a4cbce9868",
+      "task_id": "v3-development-nvda-02",
+      "ticker": "NVDA",
+      "visible_evidence_count": 3,
+      "xbrl_content_sha256": "19ef503a5770f5660964b3c3aea6937579d9b359da344afe6a9adf59c63d26ff"
+    },
+    {
+      "decision_date": "2026-03-25",
+      "evidence_ids_sha256": "00e6a0572ddcb41f2cd87fb1b45d10c100bf9a4d4bc17df3b27fcfb297fa57c5",
+      "packet_sha256": "aad2754587f93934616846d570ad99419c49e4e10669ed91ef419e756804f741",
+      "task_id": "v3-development-amd-02",
+      "ticker": "AMD",
+      "visible_evidence_count": 3,
+      "xbrl_content_sha256": "dcde3491321ccee802ee64ede0c7253ea4f7e4708709122b685ba2a1d7488be8"
+    },
+    {
+      "decision_date": "2026-03-26",
+      "evidence_ids_sha256": "4469d6aadd1996c03cd50369dfbbeeb112dff5896b01d4c2414b4b60c4a1aa0b",
+      "packet_sha256": "f31ba3ea5670ccd5154e0235b066eb46306b44910481a13a9817349fba9c5143",
+      "task_id": "v3-development-aapl-02",
+      "ticker": "AAPL",
+      "visible_evidence_count": 19,
+      "xbrl_content_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad"
+    },
+    {
+      "decision_date": "2026-03-27",
+      "evidence_ids_sha256": "34d705ebcccb26fa9db5686d707ec997a316bf9b6c59664916494fc365ec7335",
+      "packet_sha256": "6bd5f637ad3cc7a8796a966db944317e079a4687f843c3ae88179bfeccd6ab85",
+      "task_id": "v3-development-ko-02",
+      "ticker": "KO",
+      "visible_evidence_count": 2,
+      "xbrl_content_sha256": "87a4173fcd3d662d18d19e0e885095aa5e3812b74c54d1ee55808ff1540a8081"
+    },
+    {
+      "decision_date": "2026-03-30",
+      "evidence_ids_sha256": "550fd2a1af47609b01c0797f89589ab25a572718618d5d3bed544efe0bdf26f7",
+      "packet_sha256": "0eb0c4dd860cdda1df1517a7cd5f7ebc326e498b8883e6fc7d4ff962f87381d8",
+      "task_id": "v3-development-bac-02",
+      "ticker": "BAC",
+      "visible_evidence_count": 2,
+      "xbrl_content_sha256": "6733152b7a74f3678a64e04531e3ceed90668fc979b15c7d7d3f5bc390264158"
+    },
+    {
+      "decision_date": "2026-03-31",
+      "evidence_ids_sha256": "0089a2b1c3b91689827d775076f4862a9f537b1ecbd8bd3ae4e7f409abb85223",
+      "packet_sha256": "d495b2aeb75e4e411819adc0dcada3474369537c25cef7e330563fc94351358d",
+      "task_id": "v3-development-xom-02",
+      "ticker": "XOM",
+      "visible_evidence_count": 2,
+      "xbrl_content_sha256": "9b95535419e5662e3deed01de803e83deead477a4c81316e1c45186368fdd8b8"
+    },
+    {
+      "decision_date": "2026-04-06",
+      "evidence_ids_sha256": "37c16966251e892c88a4dbce0f52dab2b5df89f64deef3cf261d95a3a5cd2944",
+      "packet_sha256": "916bd51d1fead3c8b0d59c1ceea8c18ee82e8e4ea31a8ab8ed155006d24f2ba6",
+      "task_id": "v3-development-jnj-02",
+      "ticker": "JNJ",
+      "visible_evidence_count": 2,
+      "xbrl_content_sha256": "9ce98e50414e9a6704eaf485e1868c2298c6ae36acc85a82c0a3737485303be7"
+    },
+    {
+      "decision_date": "2026-04-14",
+      "evidence_ids_sha256": "fd2bea537ede7fbe77af3307aeacf84271ed262cf929b33605a676fce654a7b4",
+      "packet_sha256": "6fe0f91248b1026e692f4650111d202aa9802dbd4ec48c4d0891fb8efeea9226",
+      "task_id": "v3-development-amzn-02",
+      "ticker": "AMZN",
+      "visible_evidence_count": 2,
+      "xbrl_content_sha256": "acddb7c0a6973a1fd08372de3b292298a34eae7f42a7eedc4bdebd3ac659c8fd"
+    },
+    {
+      "decision_date": "2026-04-24",
+      "evidence_ids_sha256": "b7830aeadccbf969f98a764a8d5034c591e0fd0f733c1a6e4835c8e1288d4c73",
+      "packet_sha256": "dffad95beb630d47611aef1444089dd6bfcd572338852745fec41628c2fe67f1",
+      "task_id": "v3-development-msft-03",
+      "ticker": "MSFT",
+      "visible_evidence_count": 2,
+      "xbrl_content_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea"
+    },
+    {
+      "decision_date": "2026-04-28",
+      "evidence_ids_sha256": "1090ed2e01a6a47acdab3c60d3601cf70e2d5e28e79ba2e0aeadc1e342eb35df",
+      "packet_sha256": "6c66e3f09eb7a21de50083ce8ce4287fa07da865fdd795e478a4e61dcb01720c",
+      "task_id": "v3-development-gs-03",
+      "ticker": "GS",
+      "visible_evidence_count": 5,
+      "xbrl_content_sha256": "2c7bed1df1562d6c272cbe8cc09b599439ab5d026d50f810b1f53fa836f49113"
+    },
+    {
+      "decision_date": "2026-04-29",
+      "evidence_ids_sha256": "7e5ece8b2b9e30c923ca0daeb54f9b1ca393af0f94a0aaec38a018214c3ca2b7",
+      "packet_sha256": "56a63a65a2e13846a96872b41053c8867d4435e151d5dad9e8d869652cd3f6c2",
+      "task_id": "v3-development-bac-03",
+      "ticker": "BAC",
+      "visible_evidence_count": 4,
+      "xbrl_content_sha256": "6733152b7a74f3678a64e04531e3ceed90668fc979b15c7d7d3f5bc390264158"
+    },
+    {
+      "decision_date": "2026-04-30",
+      "evidence_ids_sha256": "0089a2b1c3b91689827d775076f4862a9f537b1ecbd8bd3ae4e7f409abb85223",
+      "packet_sha256": "34f41237efae9a0953ff96db05f851466d3322d5e8b910fdf31a647a41d17b3a",
+      "task_id": "v3-development-xom-03",
+      "ticker": "XOM",
+      "visible_evidence_count": 2,
+      "xbrl_content_sha256": "9b95535419e5662e3deed01de803e83deead477a4c81316e1c45186368fdd8b8"
+    },
+    {
+      "decision_date": "2026-05-01",
+      "evidence_ids_sha256": "7aeb171be0d15bdc7544b57af188ee9de0e37dee9a67cd7eea121562441e9e0b",
+      "packet_sha256": "0dab1ec176b6b0e4d82ad31d44ad67372ca0fb2cd05cfe94c0abec2c6c97a63e",
+      "task_id": "v3-development-jnj-03",
+      "ticker": "JNJ",
+      "visible_evidence_count": 5,
+      "xbrl_content_sha256": "9ce98e50414e9a6704eaf485e1868c2298c6ae36acc85a82c0a3737485303be7"
+    },
+    {
+      "decision_date": "2026-05-05",
+      "evidence_ids_sha256": "bdd22d5ec95c586cfb5f55751d681dfdc5b846f8a6be4043981972e892141861",
+      "packet_sha256": "e171c8ccc4de07500902a8ec9e40cb0534fb440da6174c3f8d3e9a3165938051",
+      "task_id": "v3-development-googl-03",
+      "ticker": "GOOGL",
+      "visible_evidence_count": 5,
+      "xbrl_content_sha256": "e4b7685f57b8d6fc9be74c23dc891dfd81de5716d0551338914385fa11bf43a6"
+    },
+    {
+      "decision_date": "2026-05-06",
+      "evidence_ids_sha256": "d0cb86241aa254e414dbbf51c11ceb3dd24bc39ab1ec226988268224f47ce3a4",
+      "packet_sha256": "7028ffe8c77c7552a765b626a05dc171e1628704c1795c63ab3262d939bc2268",
+      "task_id": "v3-development-cvx-03",
+      "ticker": "CVX",
+      "visible_evidence_count": 5,
+      "xbrl_content_sha256": "43eaec6a9fa044700a81b6c2283acf92d0e29e710c1c33150429ef5e68e70336"
+    },
+    {
+      "decision_date": "2026-05-11",
+      "evidence_ids_sha256": "e762f2877b3c86c0eca89ed783c1b3a3ba1e4aba404815b3f283baf389e2a33f",
+      "packet_sha256": "977c8a1b0a517e9e12315ba24c831566fc1f8e065972b7af352f8e8b7c611a84",
+      "task_id": "v3-development-nvda-03",
+      "ticker": "NVDA",
+      "visible_evidence_count": 2,
+      "xbrl_content_sha256": "19ef503a5770f5660964b3c3aea6937579d9b359da344afe6a9adf59c63d26ff"
+    },
+    {
+      "decision_date": "2026-05-12",
+      "evidence_ids_sha256": "83e6d662bd9f355e1f75c3b3d9021535e80295f5fa0bcf6118495ea316fe0e77",
+      "packet_sha256": "89d4c438a9fe55b6fb53706d28f35e8abc8ae1e3c39c0f5d9ecb43b389db0759",
+      "task_id": "v3-development-cat-03",
+      "ticker": "CAT",
+      "visible_evidence_count": 5,
+      "xbrl_content_sha256": "0fe50d57bf90ee91f2997ca309353b4b86c2adc192ba9c469623ea7c2f52cfb7"
+    },
+    {
+      "decision_date": "2026-05-13",
+      "evidence_ids_sha256": "bea602f1954174bc18c43964f5596e1b120a418bb2b486655b9911f71c74916e",
+      "packet_sha256": "ac415dece3206a32d772f8d148ed3708d146dddd3c726ba616766fd438f873d9",
+      "task_id": "v3-development-amzn-03",
+      "ticker": "AMZN",
+      "visible_evidence_count": 5,
+      "xbrl_content_sha256": "acddb7c0a6973a1fd08372de3b292298a34eae7f42a7eedc4bdebd3ac659c8fd"
+    },
+    {
+      "decision_date": "2026-05-15",
+      "evidence_ids_sha256": "25a80cc066fd211eb8354e16137a65dcd4e2309861ba524ad8fe87db70c3a141",
+      "packet_sha256": "f592d1bea9bdfa9aecf1b1dd68b1bffbb402849b7f795da31df5d080a782a0b2",
+      "task_id": "v3-development-ko-03",
+      "ticker": "KO",
+      "visible_evidence_count": 5,
+      "xbrl_content_sha256": "87a4173fcd3d662d18d19e0e885095aa5e3812b74c54d1ee55808ff1540a8081"
+    },
+    {
+      "decision_date": "2026-05-18",
+      "evidence_ids_sha256": "0c0f67fbfed71a7aa32ff78b42ce640a61b685ec18459ba8aa8e770637647ad8",
+      "packet_sha256": "86561aba257cd1f450728e900877deaeba891c314acbc65461eb938037b73bce",
+      "task_id": "v3-development-pfe-03",
+      "ticker": "PFE",
+      "visible_evidence_count": 4,
+      "xbrl_content_sha256": "8f379293683cf844f7305fbf11e15716090a9cfe2a2af9cc0ef35bb4d77c6bce"
+    },
+    {
+      "decision_date": "2026-05-22",
+      "evidence_ids_sha256": "183e58889f883b878041a5df2381a41bf611d20057c7e98fd746d1e5b491c8a5",
+      "packet_sha256": "5de9021b777d539137f6782e159b0ace78634ffcbef822ce341139a6e58b3a1d",
+      "task_id": "v3-development-tsla-03",
+      "ticker": "TSLA",
+      "visible_evidence_count": 8,
+      "xbrl_content_sha256": "c951e0ae2402dd8cf8f39319928adccc4196b997941fe40b0d4d6b8060802db1"
+    },
+    {
+      "decision_date": "2026-05-26",
+      "evidence_ids_sha256": "e14195c0c4a3aa5c044c6ea59cd4317c4e8d06a41bc13706d58ff893ebb33367",
+      "packet_sha256": "d464837d8e39b600da7fe31a9324489aa517f7ab2c39c035538dc8ca4235e4fe",
+      "task_id": "v3-development-jpm-03",
+      "ticker": "JPM",
+      "visible_evidence_count": 4,
+      "xbrl_content_sha256": "25831284a1bdcbf02bf92e45cc5685609bc3e9478d6d01b04a0c47995626c387"
+    },
+    {
+      "decision_date": "2026-05-28",
+      "evidence_ids_sha256": "e2043397d4be193392e83d8d296cda7c3a64fbb1cb38411648e5908a7dd76bda",
+      "packet_sha256": "c42a6ebbfcdf98fcbc062f57c3dbe9cbe960dc6f564df8cc02c4f71323a80fd4",
+      "task_id": "v3-development-unh-03",
+      "ticker": "UNH",
+      "visible_evidence_count": 4,
+      "xbrl_content_sha256": "d75b31039d2282ac4c9725f96571a0acab3742ca8a34c034f625adaabdebe63b"
+    },
+    {
+      "decision_date": "2026-05-29",
+      "evidence_ids_sha256": "d18c11dea1313f1489814a9c110bdb6ef5ab8d7aa9f24dde4256ad8072d52bb3",
+      "packet_sha256": "20011dc64ca9e4a5ec7be25132aef70b400400db4308d9052f54c1f870cb0f6a",
+      "task_id": "v3-development-ba-03",
+      "ticker": "BA",
+      "visible_evidence_count": 4,
+      "xbrl_content_sha256": "794d5fb4c83e163b258afbc6828a6d9ce6657f3dae28d5fce0c29623619a957d"
+    },
+    {
+      "decision_date": "2026-06-01",
+      "evidence_ids_sha256": "2e0daa536efbc30c973d5b639946d800108d92f6bcda3c9ffe6f072acfb4e0c2",
+      "packet_sha256": "0676096ad676dc4da98f45404d032db2e8f3b9d3c8216afa2df4556733d14d57",
+      "task_id": "v3-development-wmt-03",
+      "ticker": "WMT",
+      "visible_evidence_count": 5,
+      "xbrl_content_sha256": "49330f98609f70fcef4054edc90bc811398a58c4bf26dc0b218d607967a8dbe4"
+    },
+    {
+      "decision_date": "2026-06-03",
+      "evidence_ids_sha256": "7b37de30059b869dbecc519288c5fe5537d8c5a2be02c4594ac25790954122e3",
+      "packet_sha256": "d2174804a69a5eb16bade6de18b589fa3fee722a047b28efb5b00ae16e34f600",
+      "task_id": "v3-development-aapl-03",
+      "ticker": "AAPL",
+      "visible_evidence_count": 19,
+      "xbrl_content_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad"
+    },
+    {
+      "decision_date": "2026-06-04",
+      "evidence_ids_sha256": "53dc599848edbaf07b872b6c8d411f31866a63d39824fc6c8f65ad7b6658a787",
+      "packet_sha256": "aad8aac0c9ee7ad542a6c62b8e286976786cb6cfff8040800dba91bc43943707",
+      "task_id": "v3-development-meta-03",
+      "ticker": "META",
+      "visible_evidence_count": 4,
+      "xbrl_content_sha256": "f8e539cea9d363752df2f9bb33078c19ae897ff7f34d49fe4d9a732d032b94f7"
+    },
+    {
+      "decision_date": "2026-06-08",
+      "evidence_ids_sha256": "d09aa554c56af63cbceb774bce28287af5664816fa1a7966652c1b5bcdf3046e",
+      "packet_sha256": "a27a34e6ff82597a57814f653a2bc3bae6ee19cbddf5f6dda0a3409505bd50c3",
+      "task_id": "v3-development-amd-03",
+      "ticker": "AMD",
+      "visible_evidence_count": 5,
+      "xbrl_content_sha256": "dcde3491321ccee802ee64ede0c7253ea4f7e4708709122b685ba2a1d7488be8"
+    },
+    {
+      "decision_date": "2026-06-09",
+      "evidence_ids_sha256": "56bebe5cd72d301674c31d4e64625c258eb3aa28ecf507d20925e600a11fda2d",
+      "packet_sha256": "dcfd95a01832aa7dc36d22990d4072d0f18731b1c98a8d4ab7530627c202fa8a",
+      "task_id": "v3-development-cvx-04",
+      "ticker": "CVX",
+      "visible_evidence_count": 5,
+      "xbrl_content_sha256": "43eaec6a9fa044700a81b6c2283acf92d0e29e710c1c33150429ef5e68e70336"
+    },
+    {
+      "decision_date": "2026-06-10",
+      "evidence_ids_sha256": "d0beb92fb9a915b4fae87658b79f5741af5a4a793cef60cc05582533c40ef559",
+      "packet_sha256": "ff84ba135a704bd15402310ed4a0389a5fa3fa3cc7255af0b38c7ca28ccff1a1",
+      "task_id": "v3-development-bac-04",
+      "ticker": "BAC",
+      "visible_evidence_count": 4,
+      "xbrl_content_sha256": "6733152b7a74f3678a64e04531e3ceed90668fc979b15c7d7d3f5bc390264158"
+    },
+    {
+      "decision_date": "2026-06-11",
+      "evidence_ids_sha256": "41d1cfb527fa19f6e166ddb76ebd5380ac22dd5bde4aa3a55fd1870138779019",
+      "packet_sha256": "f57aeb431eb501749e927fcc2e353bcbd3ad8d34855f7b885aba1abe0ab561cf",
+      "task_id": "v3-development-tsla-04",
+      "ticker": "TSLA",
+      "visible_evidence_count": 7,
+      "xbrl_content_sha256": "c951e0ae2402dd8cf8f39319928adccc4196b997941fe40b0d4d6b8060802db1"
+    },
+    {
+      "decision_date": "2026-06-16",
+      "evidence_ids_sha256": "e7a82719348a8036f1b66526a5306824305a5fd1a43ef6ac370a2082d417e3f9",
+      "packet_sha256": "691fc76713fa711d98b9c9b9c94a1505a461fab32303cf40e9dc2ba29c58ba16",
+      "task_id": "v3-development-cat-04",
+      "ticker": "CAT",
+      "visible_evidence_count": 4,
+      "xbrl_content_sha256": "0fe50d57bf90ee91f2997ca309353b4b86c2adc192ba9c469623ea7c2f52cfb7"
+    },
+    {
+      "decision_date": "2026-06-22",
+      "evidence_ids_sha256": "f340236aafb9c2b217c3322fb0d9e020dfb71f4a57dfa2769c0197577fd66b95",
+      "packet_sha256": "390dff0ea6d2aa121cee7b1b45dae5ad3478184e38a536ad81a81dbcfa53e1bf",
+      "task_id": "v3-development-amzn-04",
+      "ticker": "AMZN",
+      "visible_evidence_count": 4,
+      "xbrl_content_sha256": "acddb7c0a6973a1fd08372de3b292298a34eae7f42a7eedc4bdebd3ac659c8fd"
+    },
+    {
+      "decision_date": "2026-06-23",
+      "evidence_ids_sha256": "e14195c0c4a3aa5c044c6ea59cd4317c4e8d06a41bc13706d58ff893ebb33367",
+      "packet_sha256": "ffaaae8f7bae5dcb195a3b1743f23e9aaf10ce4aeacbc61c44c23a3be938b7b5",
+      "task_id": "v3-development-jpm-04",
+      "ticker": "JPM",
+      "visible_evidence_count": 4,
+      "xbrl_content_sha256": "25831284a1bdcbf02bf92e45cc5685609bc3e9478d6d01b04a0c47995626c387"
+    },
+    {
+      "decision_date": "2026-06-24",
+      "evidence_ids_sha256": "d4b1fdc9a37fbb446fbcdd7549ecfcd693aef7c90ef5e51ba36093256a05b2bb",
+      "packet_sha256": "7f91afe95a626f49e48e94ebed9197ee6829d2f2af0140ece3805b582da51dd3",
+      "task_id": "v3-development-nvda-04",
+      "ticker": "NVDA",
+      "visible_evidence_count": 4,
+      "xbrl_content_sha256": "19ef503a5770f5660964b3c3aea6937579d9b359da344afe6a9adf59c63d26ff"
+    },
+    {
+      "decision_date": "2026-06-29",
+      "evidence_ids_sha256": "0c0f67fbfed71a7aa32ff78b42ce640a61b685ec18459ba8aa8e770637647ad8",
+      "packet_sha256": "7e787d8728a62c4c6707df00234f19ace56dc3a6180361568acdc1a553e711f6",
+      "task_id": "v3-development-pfe-04",
+      "ticker": "PFE",
+      "visible_evidence_count": 4,
+      "xbrl_content_sha256": "8f379293683cf844f7305fbf11e15716090a9cfe2a2af9cc0ef35bb4d77c6bce"
+    },
+    {
+      "decision_date": "2026-07-02",
+      "evidence_ids_sha256": "e88627445dcf3f5f86d31b099ec046cdc16435b1482d69b50e6efa4e147d47a8",
+      "packet_sha256": "727a95321a8e857f80778f35ef776597ad4c285f82556545c29a3706a807df4f",
+      "task_id": "v3-development-googl-04",
+      "ticker": "GOOGL",
+      "visible_evidence_count": 4,
+      "xbrl_content_sha256": "e4b7685f57b8d6fc9be74c23dc891dfd81de5716d0551338914385fa11bf43a6"
+    },
+    {
+      "decision_date": "2026-07-06",
+      "evidence_ids_sha256": "d5809e7be3c0d3e7a1cdbcc4e86479d72851dd6c45e42db599b1dac869af3e5e",
+      "packet_sha256": "b667151ace5107a06a555da697525826e5829b26dd0cc95f037fd7b978725485",
+      "task_id": "v3-development-aapl-04",
+      "ticker": "AAPL",
+      "visible_evidence_count": 14,
+      "xbrl_content_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad"
+    },
+    {
+      "decision_date": "2026-07-07",
+      "evidence_ids_sha256": "e2043397d4be193392e83d8d296cda7c3a64fbb1cb38411648e5908a7dd76bda",
+      "packet_sha256": "72669da339f25ded2ca377ed803c0d14e6cc65c63a03693058933200f2eaba2a",
+      "task_id": "v3-development-unh-04",
+      "ticker": "UNH",
+      "visible_evidence_count": 4,
+      "xbrl_content_sha256": "d75b31039d2282ac4c9725f96571a0acab3742ca8a34c034f625adaabdebe63b"
+    },
+    {
+      "decision_date": "2026-07-10",
+      "evidence_ids_sha256": "fe806a2f615abc4a8a169ffeff1a31808f450a3b2cd7deb74e17ac20d1b184de",
+      "packet_sha256": "908a8665f3161e627e074b522c1a953896e1a41d216355b5b8a4fdd7ea8464a7",
+      "task_id": "v3-development-gs-04",
+      "ticker": "GS",
+      "visible_evidence_count": 4,
+      "xbrl_content_sha256": "2c7bed1df1562d6c272cbe8cc09b599439ab5d026d50f810b1f53fa836f49113"
+    },
+    {
+      "decision_date": "2026-07-13",
+      "evidence_ids_sha256": "1af66fec5ce236cfe037b2074bb95c66c473236acce0c2ab20b65d7a7fdff3fa",
+      "packet_sha256": "c87507316523946d3f14771134d5a7d72818507b65b0226cc5730a58e944087d",
+      "task_id": "v3-development-msft-04",
+      "ticker": "MSFT",
+      "visible_evidence_count": 4,
+      "xbrl_content_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea"
+    },
+    {
+      "decision_date": "2026-07-14",
+      "evidence_ids_sha256": "fe8246f0488069dc1bd69dd24285a02f66c9dfbdf590c017ecfd387119b9af86",
+      "packet_sha256": "2a86786110e5521a1c91826c03d0ead2bfc245745a94c5187e4294fb692568b7",
+      "task_id": "v3-development-xom-04",
+      "ticker": "XOM",
+      "visible_evidence_count": 4,
+      "xbrl_content_sha256": "9b95535419e5662e3deed01de803e83deead477a4c81316e1c45186368fdd8b8"
+    },
+    {
+      "decision_date": "2026-07-20",
+      "evidence_ids_sha256": "3c58b6ef7c26569e9b0b06a0615358db6d399c8750c94ce10f90e6d1c48f941b",
+      "packet_sha256": "dad5171b3791e353be5b9190a1360d470954aa8899e8a32445ef7ea472fbf337",
+      "task_id": "v3-development-wmt-04",
+      "ticker": "WMT",
+      "visible_evidence_count": 4,
+      "xbrl_content_sha256": "49330f98609f70fcef4054edc90bc811398a58c4bf26dc0b218d607967a8dbe4"
+    },
+    {
+      "decision_date": "2026-07-21",
+      "evidence_ids_sha256": "1a4d73dd1f4b44ba3c15ddc70934f6a92a044841fef5a3bb0610ea58037cc5c2",
+      "packet_sha256": "80d10df5c2e2c874ceb1f04534a6fd7b1376e6947daa313a3300fb52f5316317",
+      "task_id": "v3-development-ko-04",
+      "ticker": "KO",
+      "visible_evidence_count": 4,
+      "xbrl_content_sha256": "87a4173fcd3d662d18d19e0e885095aa5e3812b74c54d1ee55808ff1540a8081"
+    },
+    {
+      "decision_date": "2026-07-22",
+      "evidence_ids_sha256": "d09aa554c56af63cbceb774bce28287af5664816fa1a7966652c1b5bcdf3046e",
+      "packet_sha256": "85272e6501708e6ed18473303ec4b47b240508cb19531868e5626791b7c66199",
+      "task_id": "v3-development-amd-04",
+      "ticker": "AMD",
+      "visible_evidence_count": 5,
+      "xbrl_content_sha256": "dcde3491321ccee802ee64ede0c7253ea4f7e4708709122b685ba2a1d7488be8"
+    },
+    {
+      "decision_date": "2026-07-28",
+      "evidence_ids_sha256": "99f3f96cc84f54b16569470c5b711721aa3ddcb636c8ba00b3a877962e672a2d",
+      "packet_sha256": "9c6b18700ceb912f61399fabe11eb5eceabc519221a4154e3de30048c337d394",
+      "task_id": "v3-development-jnj-04",
+      "ticker": "JNJ",
+      "visible_evidence_count": 6,
+      "xbrl_content_sha256": "9ce98e50414e9a6704eaf485e1868c2298c6ae36acc85a82c0a3737485303be7"
+    },
+    {
+      "decision_date": "2026-07-29",
+      "evidence_ids_sha256": "73ee56bcb6387d7b342dd499512d7f0b192e2e6d4a8ded36a2c4a15b5a953727",
+      "packet_sha256": "c8da067e36df6c74530937460513aa3f04e15dad8059804934ca485fb42c074e",
+      "task_id": "v3-development-meta-04",
+      "ticker": "META",
+      "visible_evidence_count": 3,
+      "xbrl_content_sha256": "f8e539cea9d363752df2f9bb33078c19ae897ff7f34d49fe4d9a732d032b94f7"
+    },
+    {
+      "decision_date": "2026-07-30",
+      "evidence_ids_sha256": "69e994d5d4428cb6170ffe2452464b989934d6fa1cfb8d25a2446ef2348215da",
+      "packet_sha256": "12349eea40ab6396b269a60b9f3ec8256ffa089e9dd3004d0e8a6838498b2a8a",
+      "task_id": "v3-development-ba-04",
+      "ticker": "BA",
+      "visible_evidence_count": 6,
+      "xbrl_content_sha256": "794d5fb4c83e163b258afbc6828a6d9ce6657f3dae28d5fce0c29623619a957d"
+    }
+  ]
+}

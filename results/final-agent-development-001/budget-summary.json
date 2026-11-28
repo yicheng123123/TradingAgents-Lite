@@ -1,0 +1,41 @@
+{
+  "at_stop": {
+    "B2_remaining": 1746857,
+    "B2_used": 753143,
+    "B3_remaining": 4000000,
+    "attempts": 71,
+    "denied_attempts": 0,
+    "development_child_remaining": 1512866,
+    "development_child_used": 137134,
+    "global_remaining": 13628518,
+    "global_used": 1371482,
+    "pending_reservations": 0,
+    "provider_usage_confirmed_tokens": 127699,
+    "total_conservative_charge": 137134,
+    "unknown_usage_attempts": 1,
+    "unknown_usage_conservative_charge": 9435
+  },
+  "currency": "Tokens",
+  "limits": {
+    "B2": 2500000,
+    "B3_reserved": 4000000,
+    "development_child": 1650000,
+    "global": 15000000
+  },
+  "notes": [
+    "The failed request has no provider usage receipt; 9,435 Tokens remain charged conservatively.",
+    "The original child balance now misses the unchanged restart stress gate by 59,484 Tokens.",
+    "No budget limit was raised, no balance transferred, and no ledger row was removed."
+  ],
+  "original_gate": {
+    "headroom": -59484,
+    "max_single_request_reservation": 13664,
+    "new_estimate": 779343,
+    "passed_before_execution": true,
+    "passes_if_resumed_now": false,
+    "remaining_after_execution": 1512866,
+    "required_remaining": 1572350,
+    "two_times_stress": 1558686
+  },
+  "status": "stopped_after_system_fault"
+}
