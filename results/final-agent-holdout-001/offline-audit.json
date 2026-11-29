@@ -1,0 +1,32 @@
+{
+  "landlock_abi": 3,
+  "real_requests": 0,
+  "results": [
+    {
+      "arm": "H0",
+      "calls": 0,
+      "case": "with-evidence",
+      "retrieval_items": 0
+    },
+    {
+      "arm": "H1",
+      "calls": 3,
+      "case": "with-evidence",
+      "retrieval_items": 0
+    },
+    {
+      "arm": "H2",
+      "calls": 3,
+      "case": "with-evidence",
+      "retrieval_items": 3
+    },
+    {
+      "arm": "H2",
+      "calls": 3,
+      "case": "empty",
+      "retrieval_items": 0
+    }
+  ],
+  "scoring_canary_denied": true,
+  "status": "passed"
+}

@@ -1,0 +1,25 @@
+{
+  "algorithm_unchanged": true,
+  "at_utc": "2026-11-29T05:12:22.213393+00:00",
+  "observed_false_positive": "HTML block 64 sorts after block 108 as text",
+  "official_holdout_http_attempts_before_amendment": 0,
+  "preregistration_sha256": "d865aac2a2d8240ae175260d56afa5022f189a0985d40332d65c2a9a7afa6c11",
+  "previous_code_sha256": {
+    "final_agent_holdout.py": "d4a379ec22044dababfe8a7a8feedf0b818c0c93ec31f1452cc1a86f77059e80",
+    "final_agent_holdout_data.py": "6215546e96300e918cddaf8065f516c9a18edc541182304c147bff7bfaa3a379",
+    "final_agent_holdout_isolation.py": "15731b2bb6ca68d5b0d0be9e7e3ca411e729a8ad983a04961c4f1b7bea325b32",
+    "final_agent_holdout_report.py": "6da41fa842dca016527e5f5da2fdff8506df55f5f4915a79d59d6cfeac2afb57",
+    "final_agent_holdout_worker.py": "5db1d1c139219fe781a61ecb65c41e483cc05df22d7cf5c372cbfa652be2edef",
+    "test_final_agent_holdout.py": "22582886b1aee42fc6e43e426c01775f6e6f0d97b126b8db0e9278abf1ac9954"
+  },
+  "reason": "Correct numeric HTML source locator audit",
+  "revised_code_sha256": {
+    "final_agent_holdout.py": "8e8f9919e07e7503cb6277d06ab10362a4744824d98b9628c75c52b356be4511",
+    "final_agent_holdout_data.py": "fa31bef81a8e5c86117e8263e56b3112991a7dc20a5965404b1827ddb9ebc58b",
+    "final_agent_holdout_isolation.py": "15731b2bb6ca68d5b0d0be9e7e3ca411e729a8ad983a04961c4f1b7bea325b32",
+    "final_agent_holdout_report.py": "6da41fa842dca016527e5f5da2fdff8506df55f5f4915a79d59d6cfeac2afb57",
+    "final_agent_holdout_worker.py": "5db1d1c139219fe781a61ecb65c41e483cc05df22d7cf5c372cbfa652be2edef",
+    "test_final_agent_holdout.py": "bc20ab8937a6e5274007cfcbb3d07a3dbca86a65f21d1ef10eb1c161e192f28b"
+  },
+  "scoring_snapshot_opened": false
+}

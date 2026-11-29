@@ -1,0 +1,88 @@
+{
+  "blocks": "10 trading sessions",
+  "draws": 2000,
+  "pairs": {
+    "H1-H0": {
+      "bootstrap_95_ci": [
+        -0.011768977341846091,
+        0.0026174735673543644
+      ],
+      "bootstrap_draws": 2000,
+      "bootstrap_seed": 42031,
+      "common_successful_tasks": 100,
+      "comparison": "H1-H0",
+      "excluded_tasks": 0,
+      "full_plan_alpha_sum_difference_per_task": -0.004476619497784031,
+      "full_plan_note": "Sensitivity analysis assumes zero Alpha for failed tasks; primary inference uses common successful tasks",
+      "leave_one_task_out_mean_range": [
+        -0.0050227763665277505,
+        -0.002976951737527227
+      ],
+      "mean_alpha_difference": -0.004476619497784031,
+      "median_alpha_difference": 0.0,
+      "planned_denominator": 100,
+      "time_blocks": 6,
+      "top3_absolute_delta_share": 0.21639422269805525,
+      "win_loss_tie": {
+        "declined": 33,
+        "improved": 28,
+        "tied": 39
+      }
+    },
+    "H2-H0": {
+      "bootstrap_95_ci": [
+        -0.010877986579912886,
+        0.0033804092535171942
+      ],
+      "bootstrap_draws": 2000,
+      "bootstrap_seed": 42031,
+      "common_successful_tasks": 100,
+      "comparison": "H2-H0",
+      "excluded_tasks": 0,
+      "full_plan_alpha_sum_difference_per_task": -0.0037347522683625132,
+      "full_plan_note": "Sensitivity analysis assumes zero Alpha for failed tasks; primary inference uses common successful tasks",
+      "leave_one_task_out_mean_range": [
+        -0.004273415528728237,
+        -0.0025453044194194674
+      ],
+      "mean_alpha_difference": -0.0037347522683625132,
+      "median_alpha_difference": 0.0,
+      "planned_denominator": 100,
+      "time_blocks": 6,
+      "top3_absolute_delta_share": 0.21316251209280418,
+      "win_loss_tie": {
+        "declined": 32,
+        "improved": 25,
+        "tied": 43
+      }
+    },
+    "H2-H1": {
+      "bootstrap_95_ci": [
+        -0.0020255173349654973,
+        0.0032026737287467796
+      ],
+      "bootstrap_draws": 2000,
+      "bootstrap_seed": 42031,
+      "common_successful_tasks": 100,
+      "comparison": "H2-H1",
+      "excluded_tasks": 0,
+      "full_plan_alpha_sum_difference_per_task": 0.0007418672294215178,
+      "full_plan_note": "Sensitivity analysis assumes zero Alpha for failed tasks; primary inference uses common successful tasks",
+      "leave_one_task_out_mean_range": [
+        -0.0007955253012227863,
+        0.001976533457130059
+      ],
+      "mean_alpha_difference": 0.0007418672294215178,
+      "median_alpha_difference": 0.0,
+      "planned_denominator": 100,
+      "time_blocks": 6,
+      "top3_absolute_delta_share": 0.37117622487429763,
+      "win_loss_tie": {
+        "declined": 14,
+        "improved": 13,
+        "tied": 73
+      }
+    }
+  },
+  "seed": 42031
+}

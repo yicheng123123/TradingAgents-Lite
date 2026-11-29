@@ -1,0 +1,31 @@
+{
+  "B3_limit": 4000000,
+  "child_limit": 3000000,
+  "final_admission": {
+    "expected_tokens": "0.0000",
+    "limits": {
+      "B3_remaining": 2584347,
+      "child_remaining": 1584347,
+      "child_used": 1415653,
+      "global_remaining": 11558508,
+      "pending_reservations": 0
+    },
+    "max_request_reservation": 13664,
+    "passes": true,
+    "pressure_factor": 2,
+    "remaining": {
+      "H0": 0,
+      "H1": 0,
+      "H2": 0
+    },
+    "required_tokens": "13664.0000"
+  },
+  "global_limit": 15000000,
+  "usage": {
+    "ledger_charged_tokens": 1415653,
+    "provider_confirmed_tokens": 1415653,
+    "requests": 600,
+    "successful_requests": 600,
+    "unknown_usage_conservative_tokens": 0
+  }
+}

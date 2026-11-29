@@ -1,0 +1,7 @@
+{
+  "chunks_checked": 13160,
+  "helper_sha256": "137f072d96f7e859daa5cc7574736cc5c7d80c04073b82c6cb207c07dc73a305",
+  "holdout_returns_read": false,
+  "immutable_model": "original Development BGE-small ONNX cache identity",
+  "local_only": true
+}

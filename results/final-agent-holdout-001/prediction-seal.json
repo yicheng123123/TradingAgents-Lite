@@ -1,0 +1,14 @@
+{
+  "at_utc": "2026-11-29T06:23:59.478396+00:00",
+  "checkpoint_sha256": "d74ea3054e1e4b548027552dbcb93742d498ae5cc6b821f72670dc76b107cfde",
+  "count": 300,
+  "experiment": "final-agent-holdout-001",
+  "freeze_sha256": "a98eb74addea5f93f89645fb5e6abf559444a2c8759dacda5a02b027dd8be63d",
+  "ledger_receipts_sha256": "f23afe84bfaa913d0ea4801a53d5f0c057520301b91e37f46f2b19d440e8b1bc",
+  "records_sha256": "8947691ca41335be89091074994e483ade5a85b3ee0d42c4fd48805470095a7d",
+  "status": "sealed",
+  "statuses": {
+    "ok": 300
+  },
+  "timeouts": 0
+}

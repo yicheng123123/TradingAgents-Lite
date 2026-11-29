@@ -1,0 +1,85 @@
+{
+  "buy_sell_reversals": 0,
+  "excluded_failure_pairs": 0,
+  "hold_to_nonhold": 13,
+  "matrix_rows_H1_columns_H2": {
+    "buy": {
+      "buy": 9,
+      "hold": 7,
+      "sell": 0
+    },
+    "hold": {
+      "buy": 4,
+      "hold": 54,
+      "sell": 9
+    },
+    "sell": {
+      "buy": 0,
+      "hold": 7,
+      "sell": 10
+    }
+  },
+  "nonhold_to_hold": 14,
+  "planned_denominator": 100,
+  "status_pairs": {
+    "ok|ok": 100
+  },
+  "transition_summary": {
+    "buy->buy": {
+      "mean_H2_minus_H1_alpha": 0.0,
+      "median_H2_minus_H1_alpha": 0.0,
+      "n": 9,
+      "paired_alpha_n": 9
+    },
+    "buy->hold": {
+      "mean_H2_minus_H1_alpha": -0.015531670679656011,
+      "median_H2_minus_H1_alpha": -0.016559280356597594,
+      "n": 7,
+      "paired_alpha_n": 7
+    },
+    "buy->sell": {
+      "mean_H2_minus_H1_alpha": null,
+      "median_H2_minus_H1_alpha": null,
+      "n": 0,
+      "paired_alpha_n": 0
+    },
+    "hold->buy": {
+      "mean_H2_minus_H1_alpha": -0.004247240457319834,
+      "median_H2_minus_H1_alpha": -0.003961652793135595,
+      "n": 4,
+      "paired_alpha_n": 4
+    },
+    "hold->hold": {
+      "mean_H2_minus_H1_alpha": 0.0,
+      "median_H2_minus_H1_alpha": 0.0,
+      "n": 54,
+      "paired_alpha_n": 54
+    },
+    "hold->sell": {
+      "mean_H2_minus_H1_alpha": 0.022709653579935398,
+      "median_H2_minus_H1_alpha": 0.001385476214273651,
+      "n": 9,
+      "paired_alpha_n": 9
+    },
+    "sell->buy": {
+      "mean_H2_minus_H1_alpha": null,
+      "median_H2_minus_H1_alpha": null,
+      "n": 0,
+      "paired_alpha_n": 0
+    },
+    "sell->hold": {
+      "mean_H2_minus_H1_alpha": -0.0006413575271993409,
+      "median_H2_minus_H1_alpha": 0.008577561630483288,
+      "n": 7,
+      "paired_alpha_n": 7
+    },
+    "sell->sell": {
+      "mean_H2_minus_H1_alpha": 0.0,
+      "median_H2_minus_H1_alpha": 0.0,
+      "n": 10,
+      "paired_alpha_n": 10
+    }
+  },
+  "unchanged": 73,
+  "valid_action_pairs": 100
+}

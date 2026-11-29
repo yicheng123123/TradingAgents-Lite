@@ -1,0 +1,346 @@
+{
+  "H1": "cost-first default candidate",
+  "H2": "research candidate",
+  "algorithm": {
+    "arms": {
+      "T0": "MomentumBaseline deterministic",
+      "T1": "Basic LLM Agent + Financial Tools",
+      "T2": "T1 + frozen S3 Hybrid RAG + C1-segments"
+    },
+    "baseline_sha": "0f618961c20a4e6bcff2975b846b117c3830e7a9",
+    "budget": {
+      "development_child_limit": 1650000,
+      "max_calls": 8,
+      "max_output_tokens": 768,
+      "max_prompt_bytes": 12000,
+      "max_reservation_per_request": 13664,
+      "shared_sqlite_TokenBudget": true,
+      "tools_per_round": 4
+    },
+    "budget_gate": {
+      "expected_new_estimate": 779343,
+      "global_unknown_usage": 1,
+      "headroom": {
+        "B2": 311641,
+        "child": 77650,
+        "global": 12193302
+      },
+      "max_request": 13664,
+      "migration": {
+        "allocation": {
+          "global_limit": 15000000,
+          "phase_limits": {
+            "A1": 2500000,
+            "A2": 1500000,
+            "A3": 2000000,
+            "B1": 1000000,
+            "B2": 2500000,
+            "B3": 4000000,
+            "Reserve": 1500000
+          },
+          "pilot_limit": 900000
+        },
+        "applied_at_utc": "2026-11-28T17:06:44+00:00",
+        "configuration_fingerprint": "0fbd9b75ecdd455f2daa8c45a19fb251ff2ee4b700ba9bcb60fdefde9ef7ea2a",
+        "history_preserved": true,
+        "id": "phase-3.1-pilot-budget-reallocation-2026-11-29"
+      },
+      "pending_reservations": 0,
+      "snapshot": {
+        "attempts_recorded": 0,
+        "available": 1650000,
+        "cached_tokens": 0,
+        "can_continue": true,
+        "conservatively_charged_tokens": 0,
+        "denied_attempts": 0,
+        "experiment_id": "final-agent-development-001",
+        "experiment_limit": 1650000,
+        "experiment_remaining": 1650000,
+        "experiment_used": 0,
+        "failed_attempts": 0,
+        "global_limit": 15000000,
+        "global_remaining": 13765652,
+        "global_used": 1234348,
+        "http_attempts": 0,
+        "input_tokens": 0,
+        "ledger": "token-budget.sqlite",
+        "missing_cached_details": 0,
+        "missing_reasoning_details": 0,
+        "missing_usage_attempts": 0,
+        "output_tokens": 0,
+        "phase": "B2",
+        "phase_limit": 2500000,
+        "phase_remaining": 1883991,
+        "phase_used": 616009,
+        "reasoning_tokens": 0,
+        "retries": 0,
+        "usage_known_tokens": 0
+      },
+      "status": "passed",
+      "stress_plus_reservation": 1572350,
+      "two_times_stress": 1558686
+    },
+    "cache_reuse_audit_sha256": "459557c38e76619b290b5a50d8c55fb9928207fcdce6f88671505cbfb12bef6a",
+    "code_git_sha": "0f618961c20a4e6bcff2975b846b117c3830e7a9",
+    "created_at_utc": "2026-11-28T19:56:57.413959+00:00",
+    "data_fingerprints": {
+      "development_tasks": "2453f2785cc81504dee71c5656efd071a5e2daa87b1824dfa185e3aa58148b4b",
+      "fundamentals_issuer_files": {
+        "AAPL": "1186afccf824b6a2c5319226fda145252a89ea432471501f96fa1a54a7d31131",
+        "AMD": "a25faeae2320a9057604f17b97c4916e726b0632012f1620c8340d38c8e18068",
+        "AMZN": "593ce10d325539c3eec58984eed82dde14062deda38e3d370e0e707fd53e5672",
+        "BA": "784dc1930e61d37cfe2b9309b9bf9da70d1261d4c92423837fc489cbd2434657",
+        "BAC": "fce902cd8ac890993ad7c7cf1adbdf9f2f05e0d424652afa9cbb88705efa9159",
+        "CAT": "d8589eb445b3ec292df66e0ce7886fda31cdcd17be8c1703dad9cbb5eb7004ce",
+        "CVX": "59a86c622e08aab2f2c9e1061e98d9dd9ad7fc15c8b1fb8803b721b01ece438a",
+        "GOOGL": "19a57ad52f0b01802a9c0a49b7994612bf16f102c2c7981afa0465d71e70792b",
+        "GS": "279421ed4b9ae90594671ee8ed77610852518bc76cdf349fd1b68d18cd619ac3",
+        "JNJ": "d89a5f2ec854a9413d3bddefaa75a424cefeda213f66a48bbc3ea7bd0d482fe3",
+        "JPM": "9301d4d05c859fa8d9944ee2e053782f280e114cfbf14e9b3e7ba51717f650c6",
+        "KO": "2654ae843090c511b52cb8100dd196ad6baaa2a602c8e190afcabdd429b082d0",
+        "META": "63c3148eae87d06add0921b4b4d5ed6fcfa26e825f4a67db1b1d6dc49b636b93",
+        "MSFT": "ae5d684be34ddd0fea9f76d269ce373c321101aeb69765cbdf467edc18d90418",
+        "NVDA": "524bf2122a4b684fe94b395a21b9c09b9bbc66355eeb3eaaabcea0131a7ef5d7",
+        "PFE": "6335e320e706f8187379fc24d2c16486d32709e5ade87d03e4892ff3acd0a366",
+        "TSLA": "be2ab45c1de04d3f25024dd06f6c79d5d5d16f67ed548946197d4529a97b0c66",
+        "UNH": "5348507c32e09ee6b661a0d985b2c6859f844c11d0a32d6cbfda7861d64eba3f",
+        "WMT": "484f79a113fbaffdcd63e001577fb1eb5bb761cad272eecef97f0340a4e1f757",
+        "XOM": "d2fa458bb13bb2ab352d4958f37b5c817386df6363187c755a9ac293ac563cd5"
+      },
+      "fundamentals_manifest": "8b3c97bc7ca4ca63d09fe9e6d29f8c75ce24d9fcd5dfe7fe69bb26f1e9468be3",
+      "ir": "ed4e49b6d7136e0a50b89b325bdcd2f6375b3ff993cf4d171a7d781c292390f1",
+      "ir-releases": "0772964bc48b8934fe12dff00e6c93a6d9112c4381ea3424c3da73e1388058c4",
+      "market_manifest": "b432387175f12f949344cfce1b96c68be37e2e9e94779ffe39779169bd37e08e",
+      "market_prefixes": {
+        "AAPL": "879f1b0a66c8b09793c97a380d04dde4c976798259aa85a161db05e0724e0873",
+        "AMD": "0dc950f0753d858645bc5c8c4e4a084fddbd6f491ff718c9b99ef493a61fe6fd",
+        "AMZN": "2cfdca7fe488af29de2a7c902d1f6052fce48a705bc1be326364c4f7aabbfecb",
+        "BA": "bc026dfe1ece29ff358ebafef8543790f228bae9ba2c4677b4069b4dcce552d1",
+        "BAC": "896f869773b562226186fae652d15a7110f30e215dad3e5d5d8ce4c5b4ba5bd3",
+        "CAT": "77f62e0b30a3b46ba9112d14756a6881611b67792ef351f634755fc9471440d2",
+        "CVX": "5dedc614410ca6edb03f099a2e30e80dae0dd3a838059ec570c6582241d7329e",
+        "GOOGL": "d86b84fe26d75ca8e51756511d6c376bb1fc7335955443374ad5abfa188d744b",
+        "GS": "153a9420cb10b78005d33f2df7fab99a797559610fa50cd6e2bc104cf889e16c",
+        "JNJ": "ccd8b65ca4f6fe66866d01350186946319bad76f7a49d7e2417ec8dd2c8e1ea6",
+        "JPM": "87eaa7e30b18f435fd413853b534b983eac1d45a5523332ba0702820599229a8",
+        "KO": "f3601fe7fd66db07fb7a6743e4a9f08f556e55862d0f1dd00887603ada1e96f4",
+        "META": "0f6c7e9f63ec0090585df7e8638c0decf6e7a647b507253f659afb1e91f1ba71",
+        "MSFT": "cdbee6d51898842dbd26a531ebb223516d9e7865ef44012e7044eff508c1e048",
+        "NVDA": "cc124663f929889110b3fdc6e5e336250794fb8ae662b5345edb71b0208c1b2f",
+        "PFE": "f90545d44a60970b99cd194edb290cdcd7caa7012e52c864ea1165cfc7194bcb",
+        "SPY": "10c943854fe355ab9a23b819a9b16122f3151cf5107f1748c93cc94ef510ee5f",
+        "TSLA": "494d6a0a556139af1d54c0a897d890ac4729211bc77251a9318301c72e4eb5c6",
+        "UNH": "d54bf4f9305b67b9055c2b20c1a271f9c42a718099c80050fd280bd5a797223a",
+        "WMT": "6ca787ca6e998637fb131477aeda65423b93e1511c2b01bb7bf8c7528edd1fd3",
+        "XOM": "e2baf38830c923462f718089fe3c5412e66521538e30618ac346d7c10254d3b8"
+      },
+      "sec": "dda658e9025f2fff87adee3cdd59394b4b21de154aacb7a2214d9c4c2d5bf597",
+      "task_manifest": "3a40e2761117343f2b3dcbd4b28f223279665b2bb5a76e3c899c5d546cb27f88"
+    },
+    "development_manifest_sha256": "ad78cc122a925ec3405faca3e39ac63f31639c0a13e7041d1587c7b58eae55d8",
+    "experiment": "final-agent-development-001",
+    "holdout_task_file_opened": false,
+    "index_audit": {
+      "collection": {
+        "indexed_vectors_count": 0,
+        "name": "development_v3_chunks",
+        "points_count": 13053,
+        "status": "green",
+        "vectors_count": 13053
+      },
+      "cross_task_duplicate_chunk_references": 20155,
+      "embedding": {
+        "base_model": "BAAI/bge-small-en-v1.5",
+        "device": "CPUExecutionProvider",
+        "dimension": 384,
+        "max_model_tokens": 512,
+        "name": "Xenova/bge-small-en-v1.5",
+        "normalization": "CLS then L2",
+        "revision": "ea104dacec62c0de699686887e3f920caeb4f3e3",
+        "weight_hashes": {
+          "model_quantized.onnx": "6c9c6101a956d62dfb5e7190c538226c0c5bb9cb27b651234b6df063ee7dbfe4",
+          "tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+        }
+      },
+      "embedding_cache_reuse": {
+        "already_identical_entries": 0,
+        "copied_canonical_pilot_vectors": 8135,
+        "development_cache_entries_after_merge": 9030,
+        "encoder_identity": {
+          "base_model": "BAAI/bge-small-en-v1.5",
+          "dimension": 384,
+          "max_model_tokens": 512,
+          "name": "Xenova/bge-small-en-v1.5",
+          "normalization": "CLS then L2",
+          "revision": "ea104dacec62c0de699686887e3f920caeb4f3e3",
+          "weight_hashes": {
+            "model_quantized.onnx": "6c9c6101a956d62dfb5e7190c538226c0c5bb9cb27b651234b6df063ee7dbfe4",
+            "tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+          }
+        },
+        "fixed_query_cache_available": true,
+        "maximum_abs_difference_replaced": 0.021551460027694702,
+        "no_external_calls": true,
+        "partial_dev_index_archived": true,
+        "pilot_cache_entries": 8764,
+        "pilot_collection": "pilot_chunks",
+        "pilot_index_files_unchanged": true,
+        "pilot_index_fingerprint_sha256": "5fe82f7cfe93d15277d51ae9b168a8f4aaee37f73ad04cfe776504b035869cf3",
+        "pilot_index_points_verified": 8717,
+        "pilot_index_vectors_equal_source_cache": true,
+        "replaced_noncanonical_partial_vectors": 575,
+        "source_cache_sha256_after": "c3f329ea1e6cca7f77ac8b5308ea39895d49c9600e13ce4d19c7573ba35c891d",
+        "source_cache_sha256_before": "c3f329ea1e6cca7f77ac8b5308ea39895d49c9600e13ce4d19c7573ba35c891d",
+        "status": "passed"
+      },
+      "index_build_seconds": 1222.0,
+      "index_build_timing_basis": "Qdrant collection storage.sqlite creation to final write (whole initial local upsert interval)",
+      "index_bytes": 85484547,
+      "index_file_hashes": {
+        "collection/development_v3_chunks/storage.sqlite": "1903b02f1a41c5035b4984af394d17f63c553a18d98542412445384b33591f09",
+        "development_v3_chunks-encoder.json": "53903c6d597e7cd702937a037b49f6a6e2a34508ecf8f7174ac1ae2defeed811",
+        "meta.json": "588ba806c4817d12d39ede506e82b8ecdeb109298ea65f39becb0a63663f093d"
+      },
+      "previous_pilot_index": {
+        "equal_overlap_payloads": 8717,
+        "file_hashes_after": {
+          "collection/pilot_chunks/storage.sqlite": "3f4a4e4fa4286fb4bfabf61f1b958e563595f3d34daad903822a1a67f2beca9e",
+          "meta.json": "3902e6d3d0fe9ef254e77b46b92288a3f2091d5a31138806b203d3f9b0a72236",
+          "pilot_chunks-encoder.json": "53903c6d597e7cd702937a037b49f6a6e2a34508ecf8f7174ac1ae2defeed811"
+        },
+        "file_hashes_before": {
+          "collection/pilot_chunks/storage.sqlite": "3f4a4e4fa4286fb4bfabf61f1b958e563595f3d34daad903822a1a67f2beca9e",
+          "meta.json": "3902e6d3d0fe9ef254e77b46b92288a3f2091d5a31138806b203d3f9b0a72236",
+          "pilot_chunks-encoder.json": "53903c6d597e7cd702937a037b49f6a6e2a34508ecf8f7174ac1ae2defeed811"
+        },
+        "point_count": 8717,
+        "unchanged": true
+      },
+      "provenance_complete": true,
+      "qdrant_indexing_threshold": 20000,
+      "qdrant_scan_seconds_on_audit": 7.53717104899988,
+      "qdrant_search_mode": "full scan because points remain below optimizer indexing threshold",
+      "source_chunk_fingerprint": "236a5e13b387546741fc7071d9e988493fc4c37179ddbe701725d4caf1ed80c1",
+      "source_types": {
+        "news": 64,
+        "sec_filing": 216
+      },
+      "unique_chunks": 13053,
+      "unique_source_documents": 153,
+      "visible_evidence_records": 280
+    },
+    "max_retries": 0,
+    "model": "glm-5.3-flash",
+    "offline_preflight_sha256": "efbe58c3a21aacacf9cfbff13249776fd0cc099d68a0b1f7e6cf9235103b512d",
+    "pilot_reuse_audit_sha256": "24b3d639f7abc814f9cde44c02547ef596a2af205d784fa1facd49301e2a5f00",
+    "prediction_frozen_before_settlement": true,
+    "prompt_hashes": {
+      "analyst": "55c51c94f600687b12a46b1ebb7bec0b4f0bd026877a5770bd476393b8b65611",
+      "trader": "35a230f63bf9690ab532504add6199add1cafcf15a2b422995c18d82a65e5ee5"
+    },
+    "reasoning": "low",
+    "retrieval_preflight_sha256": "d6837fd5adee283aea1a322cf5b0ece429e742f2ed7b30945c8d359de40b4840",
+    "runner_sha256": "f40b258ea53d2d82f0f8f3a551d55a03375aba56b35b29f0290e0ea3e4834093",
+    "runtime": {
+      "adaptive_routing": false,
+      "autonomous_multi_round_rag": false,
+      "bounded_recovery": true,
+      "context": "C1-segments",
+      "debate": "off",
+      "fixed_query": "Recent financial results, risks and company outlook",
+      "max_steps": 24,
+      "memory": "off",
+      "rag_context_bytes": 3200,
+      "retriever": "S3",
+      "risk_manager": true,
+      "transport": "local",
+      "verifier": true
+    },
+    "schema_hashes": {
+      "market_report": "bc761e711049bddc69b3ccc582ab1c6050214df15cd3ea6e88a639aa572168ed",
+      "proposal": "61c2be7341885f40c92f7e21a8b30e374c0b7b76140a506cceaa1086b4bd8ebe"
+    },
+    "source_tree_sha": "19a347c7c431aaf5064c709286edd1a3ab0d8e58",
+    "task_set": {
+      "count": 80,
+      "new_instances_expected": 180,
+      "new_per_arm": 60,
+      "new_real_llm_instances_expected": 120,
+      "order_sha256": "3031dd3c2a30ce76e97d4dfd76246a8df4be27f844c1f3b7312e85844de131ee",
+      "partition": "development-v3",
+      "pilot_reuse_per_arm": 20,
+      "predictions_expected": 240
+    },
+    "temperature": 0,
+    "test_sha256": "3b84ea0fa34d5be5fe21ad5a1da0e4ec6bf8fb042e073f0c0d41a515f8939a68"
+  },
+  "at_utc": "2026-11-29T04:53:42.144759+00:00",
+  "baseline": "b13fd5e24599a4df941d858031cf5b04568e8edf",
+  "code_sha256": {
+    "final_agent_holdout.py": "d4a379ec22044dababfe8a7a8feedf0b818c0c93ec31f1452cc1a86f77059e80",
+    "final_agent_holdout_data.py": "6215546e96300e918cddaf8065f516c9a18edc541182304c147bff7bfaa3a379",
+    "final_agent_holdout_isolation.py": "15731b2bb6ca68d5b0d0be9e7e3ca411e729a8ad983a04961c4f1b7bea325b32",
+    "final_agent_holdout_report.py": "6da41fa842dca016527e5f5da2fdff8506df55f5f4915a79d59d6cfeac2afb57",
+    "final_agent_holdout_worker.py": "5db1d1c139219fe781a61ecb65c41e483cc05df22d7cf5c372cbfa652be2edef",
+    "test_final_agent_holdout.py": "22582886b1aee42fc6e43e426c01775f6e6f0d97b126b8db0e9278abf1ac9954"
+  },
+  "config_mapping": {
+    "H0": "T0",
+    "H1": "T1",
+    "H2": "T2"
+  },
+  "development_archive_sha256": {
+    "REPORT.md": "4c2005048b48e153ba400fca0993d1fe4641a367d91f08fec8e78b02eb4577df",
+    "budget-summary.json": "cd6b29c199c32788e22d943ce47aea2110f39397e075d6a64d963d7eacd418f6",
+    "execution-audit.json": "81796f9ada1040245de9e168f9b6b799d005b54923704716880071b04f066376",
+    "fault-tolerance-policy.json": "6958d2ebef4574e58fb5d9702372745462855379ae823870d4624b706c87eb7c",
+    "freeze.json": "c8bea95297f6f1cdf0b7b9f95f5cdcfa3ef8a5589853c4c9bc1ac5598a598ce0",
+    "pilot": "37415a442565907da1156df88f9746fe0c3f8078d08ef8d444d8ebba8d3da479",
+    "prediction-seal.json": "e736979936395c9b245ef9192c14d630d99594df3a29650c530337bbee1a2aba",
+    "protocol": "1b1631c9c19e439dcbed6cab2bc56240e9a34babcecde0f270292f7a2be28da2",
+    "r2-freeze.json": "77b7b72db6b6a063f97be8557f06993ea56b20feda5102f419774f3ffbd57d59",
+    "summary.json": "5116c336000cda4f9fdb903d356e83c80fb55365427aca289eff266cbf4e1f30",
+    "v3_manifest": "3a40e2761117343f2b3dcbd4b28f223279665b2bb5a76e3c899c5d546cb27f88"
+  },
+  "holdout_body_opened": false,
+  "holdout_task_sha256": "85fac2965f9210fa25a3555ddca66eeaf6dbc5ff55f21ca95cffa81bb688b71d",
+  "initial_budget": {
+    "expected_tokens": "1314090.0000",
+    "limits": {
+      "B3_remaining": 4000000,
+      "child_remaining": 3000000,
+      "child_used": 0,
+      "global_remaining": 12974161,
+      "pending_reservations": 0
+    },
+    "max_request_reservation": 13664,
+    "passes": true,
+    "pressure_factor": 2,
+    "remaining": {
+      "H0": 100,
+      "H1": 100,
+      "H2": 100
+    },
+    "required_tokens": "2641844.0000"
+  },
+  "offline_audit_sha256": "e07244300c87434353c14316d287e04d1e9c1a75694437e27fd7580e603dbc74",
+  "policy": {
+    "backend_retries": 0,
+    "consecutive_timeout_stop": 3,
+    "cumulative_r2_timeout_stop": 5,
+    "only_reconciled_provider_timeout_is_tolerated": true,
+    "retry_terminal_failure": false,
+    "sdk_retries": 0,
+    "timeout_seconds": 25
+  },
+  "promotion_thresholds": {
+    "citation_validity": 0.95,
+    "common_pairs_n": 90,
+    "completion_n": 90,
+    "cost_ratio_max": 2,
+    "coverage_delta_abs_max": 0.15,
+    "p95_ratio_max": 2,
+    "pit_violations": 0
+  },
+  "protocol_sha256": "c822db9875339a2af737028c21d79ed4d55a58e3e5df65eec512fcc80694ea53"
+}

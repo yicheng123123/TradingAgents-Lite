@@ -1,0 +1,18 @@
+{
+  "PIT_violations": 0,
+  "baseline": "b13fd5e24599a4df941d858031cf5b04568e8edf",
+  "fixed_query": true,
+  "outcome_fingerprint_sha256": "91868743347149509493acd01266b8c6ffd69c2ebe5a79e3065c6ccc44d62880",
+  "pending_reservations": 0,
+  "prediction_seal_sha256": "34458e74afe59cdce09e95ec16fd61d91d9e1bd362c2267649b304e72570970c",
+  "prediction_worker_scoring_files_denied": true,
+  "predictions": 300,
+  "receipt_count": 600,
+  "separate_scoring_invocation": true,
+  "state": "complete",
+  "statuses": {
+    "ok": 300
+  },
+  "timeouts": 0,
+  "transport": "local"
+}

@@ -1,0 +1,288 @@
+{
+  "budget": {
+    "ledger_charged_tokens": 1415653,
+    "provider_confirmed_tokens": 1415653,
+    "requests": 600,
+    "successful_requests": 600,
+    "unknown_usage_conservative_tokens": 0
+  },
+  "execution": {
+    "PIT_violations": 0,
+    "baseline": "b13fd5e24599a4df941d858031cf5b04568e8edf",
+    "fixed_query": true,
+    "outcome_fingerprint_sha256": "91868743347149509493acd01266b8c6ffd69c2ebe5a79e3065c6ccc44d62880",
+    "pending_reservations": 0,
+    "prediction_seal_sha256": "34458e74afe59cdce09e95ec16fd61d91d9e1bd362c2267649b304e72570970c",
+    "prediction_worker_scoring_files_denied": true,
+    "predictions": 300,
+    "receipt_count": 600,
+    "separate_scoring_invocation": true,
+    "state": "complete",
+    "statuses": {
+      "ok": 300
+    },
+    "timeouts": 0,
+    "transport": "local"
+  },
+  "groups": {
+    "H0": {
+      "actions": {
+        "buy": 43,
+        "hold": 13,
+        "sell": 44
+      },
+      "alpha_denominator": 100,
+      "alpha_success_sum": 0.7432882261435105,
+      "alpha_sum_per_planned_task": 0.007432882261435105,
+      "cached_tokens": 0,
+      "citation_ids_attempted": 200,
+      "citation_task_validity": 1.0,
+      "citation_tasks": 100,
+      "citation_tasks_valid": 100,
+      "completed_n": 100,
+      "completion_rate": 1.0,
+      "conditional_direction_accuracy": 0.5632183908045977,
+      "debate_triggered_tasks": 100,
+      "direction_denominator": 87,
+      "direction_hit_count": 49,
+      "failed_n": 0,
+      "failure_rate": 0.0,
+      "http_requests": 0,
+      "input_tokens": 0,
+      "mean_alpha": 0.007432882261435105,
+      "mean_latency_seconds": 0.01042400115999726,
+      "mean_tokens_per_planned_task": 0.0,
+      "median_alpha": 0.0009639652114596386,
+      "memory_injected_tasks": 0,
+      "nonhold_count": 87,
+      "nonhold_coverage": 0.87,
+      "observed_n": 100,
+      "output_tokens": 0,
+      "p50_latency_seconds": 0.01030985450006483,
+      "p95_latency_seconds": 0.011946587000011277,
+      "pit_violation_tasks": 0,
+      "planned_n": 100,
+      "rag_calls": 0,
+      "rag_evidence_delivered": 0,
+      "rag_mean_evidence_per_call": null,
+      "rag_mean_reranker_ms": null,
+      "rag_tasks_with_delivery": 0,
+      "reasoning_tokens": 0,
+      "recovery_events": 0,
+      "successful_recoveries": 0,
+      "successful_tool_calls": 100,
+      "tool_calls": 100,
+      "total_tokens_charged": 0
+    },
+    "H1": {
+      "actions": {
+        "buy": 16,
+        "hold": 67,
+        "sell": 17
+      },
+      "alpha_denominator": 100,
+      "alpha_success_sum": 0.2956262763651074,
+      "alpha_sum_per_planned_task": 0.002956262763651074,
+      "cached_tokens": 0,
+      "citation_ids_attempted": 580,
+      "citation_task_validity": 1.0,
+      "citation_tasks": 100,
+      "citation_tasks_valid": 100,
+      "completed_n": 100,
+      "completion_rate": 1.0,
+      "conditional_direction_accuracy": 0.6363636363636364,
+      "debate_triggered_tasks": 100,
+      "direction_denominator": 33,
+      "direction_hit_count": 21,
+      "failed_n": 0,
+      "failure_rate": 0.0,
+      "http_requests": 300,
+      "input_tokens": 575486,
+      "mean_alpha": 0.002956262763651074,
+      "mean_latency_seconds": 11.665299222629972,
+      "mean_tokens_per_planned_task": 6064.74,
+      "median_alpha": 0.0,
+      "memory_injected_tasks": 0,
+      "nonhold_count": 33,
+      "nonhold_coverage": 0.33,
+      "observed_n": 100,
+      "output_tokens": 30988,
+      "p50_latency_seconds": 11.520961693499885,
+      "p95_latency_seconds": 15.668517349000012,
+      "pit_violation_tasks": 0,
+      "planned_n": 100,
+      "rag_calls": 0,
+      "rag_evidence_delivered": 0,
+      "rag_mean_evidence_per_call": null,
+      "rag_mean_reranker_ms": null,
+      "rag_tasks_with_delivery": 0,
+      "reasoning_tokens": 3713,
+      "recovery_events": 0,
+      "successful_recoveries": 0,
+      "successful_tool_calls": 380,
+      "tool_calls": 380,
+      "total_tokens_charged": 606474
+    },
+    "H2": {
+      "actions": {
+        "buy": 13,
+        "hold": 68,
+        "sell": 19
+      },
+      "alpha_denominator": 100,
+      "alpha_success_sum": 0.3698129993072592,
+      "alpha_sum_per_planned_task": 0.003698129993072592,
+      "cached_tokens": 0,
+      "citation_ids_attempted": 633,
+      "citation_task_validity": 1.0,
+      "citation_tasks": 100,
+      "citation_tasks_valid": 100,
+      "completed_n": 100,
+      "completion_rate": 1.0,
+      "conditional_direction_accuracy": 0.625,
+      "debate_triggered_tasks": 100,
+      "direction_denominator": 32,
+      "direction_hit_count": 20,
+      "failed_n": 0,
+      "failure_rate": 0.0,
+      "http_requests": 300,
+      "input_tokens": 776424,
+      "mean_alpha": 0.003698129993072592,
+      "mean_latency_seconds": 13.742131659710008,
+      "mean_tokens_per_planned_task": 8091.79,
+      "median_alpha": 0.0,
+      "memory_injected_tasks": 0,
+      "nonhold_count": 32,
+      "nonhold_coverage": 0.32,
+      "observed_n": 100,
+      "output_tokens": 32755,
+      "p50_latency_seconds": 13.464111047499728,
+      "p95_latency_seconds": 17.322346605000348,
+      "pit_violation_tasks": 0,
+      "planned_n": 100,
+      "rag_calls": 100,
+      "rag_evidence_delivered": 295,
+      "rag_mean_evidence_per_call": 2.95,
+      "rag_mean_reranker_ms": 1391.2632671200163,
+      "rag_tasks_with_delivery": 100,
+      "reasoning_tokens": 2712,
+      "recovery_events": 0,
+      "successful_recoveries": 0,
+      "successful_tool_calls": 413,
+      "tool_calls": 413,
+      "total_tokens_charged": 809179
+    }
+  },
+  "pairs": {
+    "H1-H0": {
+      "bootstrap_95_ci": [
+        -0.011768977341846091,
+        0.0026174735673543644
+      ],
+      "bootstrap_draws": 2000,
+      "bootstrap_seed": 42031,
+      "common_successful_tasks": 100,
+      "comparison": "H1-H0",
+      "excluded_tasks": 0,
+      "full_plan_alpha_sum_difference_per_task": -0.004476619497784031,
+      "full_plan_note": "Sensitivity analysis assumes zero Alpha for failed tasks; primary inference uses common successful tasks",
+      "leave_one_task_out_mean_range": [
+        -0.0050227763665277505,
+        -0.002976951737527227
+      ],
+      "mean_alpha_difference": -0.004476619497784031,
+      "median_alpha_difference": 0.0,
+      "planned_denominator": 100,
+      "time_blocks": 6,
+      "top3_absolute_delta_share": 0.21639422269805525,
+      "win_loss_tie": {
+        "declined": 33,
+        "improved": 28,
+        "tied": 39
+      }
+    },
+    "H2-H0": {
+      "bootstrap_95_ci": [
+        -0.010877986579912886,
+        0.0033804092535171942
+      ],
+      "bootstrap_draws": 2000,
+      "bootstrap_seed": 42031,
+      "common_successful_tasks": 100,
+      "comparison": "H2-H0",
+      "excluded_tasks": 0,
+      "full_plan_alpha_sum_difference_per_task": -0.0037347522683625132,
+      "full_plan_note": "Sensitivity analysis assumes zero Alpha for failed tasks; primary inference uses common successful tasks",
+      "leave_one_task_out_mean_range": [
+        -0.004273415528728237,
+        -0.0025453044194194674
+      ],
+      "mean_alpha_difference": -0.0037347522683625132,
+      "median_alpha_difference": 0.0,
+      "planned_denominator": 100,
+      "time_blocks": 6,
+      "top3_absolute_delta_share": 0.21316251209280418,
+      "win_loss_tie": {
+        "declined": 32,
+        "improved": 25,
+        "tied": 43
+      }
+    },
+    "H2-H1": {
+      "bootstrap_95_ci": [
+        -0.0020255173349654973,
+        0.0032026737287467796
+      ],
+      "bootstrap_draws": 2000,
+      "bootstrap_seed": 42031,
+      "common_successful_tasks": 100,
+      "comparison": "H2-H1",
+      "excluded_tasks": 0,
+      "full_plan_alpha_sum_difference_per_task": 0.0007418672294215178,
+      "full_plan_note": "Sensitivity analysis assumes zero Alpha for failed tasks; primary inference uses common successful tasks",
+      "leave_one_task_out_mean_range": [
+        -0.0007955253012227863,
+        0.001976533457130059
+      ],
+      "mean_alpha_difference": 0.0007418672294215178,
+      "median_alpha_difference": 0.0,
+      "planned_denominator": 100,
+      "time_blocks": 6,
+      "top3_absolute_delta_share": 0.37117622487429763,
+      "win_loss_tie": {
+        "declined": 14,
+        "improved": 13,
+        "tied": 73
+      }
+    }
+  },
+  "selection": {
+    "bootstrap_95_ci": [
+      -0.0020255173349654973,
+      0.0032026737287467796
+    ],
+    "category": "B",
+    "checks": {
+      "Non-Hold coverage": true,
+      "P95 latency": true,
+      "PIT": true,
+      "Token cost": true,
+      "citation": true,
+      "common_pairs": true,
+      "completion": true
+    },
+    "criteria": {
+      "citation_validity": 0.95,
+      "common_pairs_n": 90,
+      "completion_n": 90,
+      "cost_ratio_max": 2,
+      "coverage_delta_abs_max": 0.15,
+      "p95_ratio_max": 2,
+      "pit_violations": 0
+    },
+    "default": "H1",
+    "mean_alpha_delta": 0.0007418672294215178,
+    "positive_increment_supported": false,
+    "research": "H2"
+  }
+}
