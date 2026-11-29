@@ -1,0 +1,47 @@
+{
+  "authorizes_resume": false,
+  "ledger_receipt": {
+    "attempt_number": 1,
+    "cached_tokens": null,
+    "charged_tokens": 5067,
+    "created_at": "2026-11-29T03:27:07.342683+00:00",
+    "deny_reason": null,
+    "error_code": "timeout",
+    "experiment_id": "final-agent-development-001",
+    "id": 1226,
+    "input_tokens": null,
+    "is_retry": 0,
+    "logical_call": 1,
+    "model": "glm-5.3-flash",
+    "output_tokens": null,
+    "phase": "B2",
+    "reasoning_in_output": null,
+    "reasoning_tokens": null,
+    "request_bytes": 3403,
+    "request_sha256": "459848a8a2df07d2276ae1720150e96ff1305c955b4ac333ff163699636755d6",
+    "reservation_tokens": 5067,
+    "status": "failed",
+    "task_id": "T1:v3-development-tsla-03",
+    "usage_known": 0,
+    "usage_missing": 1
+  },
+  "provider_request_id": null,
+  "provider_usage": "UNKNOWN",
+  "request_sha256": "459848a8a2df07d2276ae1720150e96ff1305c955b4ac333ff163699636755d6",
+  "response_bytes": null,
+  "runner_stop_event": {
+    "at_utc": "2026-11-29T03:27:32.401569+00:00",
+    "cell": "T1:v3-development-tsla-03",
+    "detail": "System fault: timeout",
+    "fault": "ValueError"
+  },
+  "runner_stop_sha256": "9921a223924c6b87c94c3bfec8a55f06f7cf38a3b9ef78508c55f95a8264f514",
+  "server_execution": "unknown",
+  "status_transition": [
+    "reserved",
+    "failed"
+  ],
+  "subsequent_attempts": 0,
+  "terminal_checkpoint_preserved": true,
+  "terminal_checkpoint_sha256": "501a8567632234f010240ca14d72a4e6da958ec8f3f4df3838a7dd782abd9239"
+}

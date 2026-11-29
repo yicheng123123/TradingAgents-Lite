@@ -1,0 +1,154 @@
+{
+  "additional_60_results": null,
+  "baseline_sha": "0f618961c20a4e6bcff2975b846b117c3830e7a9",
+  "branch": "experiment/final-agent-pilot",
+  "charts_generated": false,
+  "development_80_results": null,
+  "freeze_sha256": "c8bea95297f6f1cdf0b7b9f95f5cdcfa3ef8a5589853c4c9bc1ac5598a598ce0",
+  "glm_usage": {
+    "ledger_conservative_charge": 137134,
+    "provider_confirmed_tokens": 127699,
+    "unknown_usage_conservative_charge": 9435
+  },
+  "holdout_accessed": false,
+  "observed": {
+    "by_arm": {
+      "T0": {
+        "checkpoint_rows": 80,
+        "new_checkpoint_rows": 60,
+        "new_failed": 0,
+        "new_success": 60,
+        "new_system_faults": 0,
+        "new_tasks_not_started": 0,
+        "pilot_reused": 20,
+        "planned_tasks": 80
+      },
+      "T1": {
+        "checkpoint_rows": 44,
+        "new_checkpoint_rows": 24,
+        "new_failed": 1,
+        "new_success": 23,
+        "new_system_faults": 1,
+        "new_tasks_not_started": 36,
+        "pilot_reused": 20,
+        "planned_tasks": 80
+      },
+      "T2": {
+        "checkpoint_rows": 20,
+        "new_checkpoint_rows": 0,
+        "new_failed": 0,
+        "new_success": 0,
+        "new_system_faults": 0,
+        "new_tasks_not_started": 60,
+        "pilot_reused": 20,
+        "planned_tasks": 80
+      }
+    },
+    "checkpoint_rows": 144,
+    "new_http_attempts": 71,
+    "new_http_failures": 1,
+    "new_http_successes": 70,
+    "new_real_llm_instances_started": 24,
+    "new_rows": 84,
+    "pilot_rows_reused": 60
+  },
+  "paired_ablation": null,
+  "pilot_20_existing_settled_metrics": {
+    "T0": {
+      "actions": {
+        "buy": 7,
+        "hold": 7,
+        "sell": 6
+      },
+      "citation_task_denominator": 20,
+      "citation_task_passed": 20,
+      "citation_validity": 1.0,
+      "completion_rate": 1.0,
+      "conditional_direction_accuracy": 0.38461538461538464,
+      "direction_denominator": 13,
+      "future_evidence_violations": 0,
+      "latency_mean_seconds": 0.009582861250001429,
+      "latency_median_seconds": 0.009290209500022684,
+      "latency_p95_seconds": 0.010304149999967649,
+      "mean_alpha": -0.0036162354554078514,
+      "median_alpha": 0.0,
+      "n": 20,
+      "nonhold_coverage": 0.65,
+      "ok": 20,
+      "rag_delivered": 0,
+      "recovery_events": 0,
+      "requests": 0,
+      "successful_recoveries": 0,
+      "tools": 20,
+      "total_tokens": 0
+    },
+    "T1": {
+      "actions": {
+        "buy": 4,
+        "hold": 11,
+        "sell": 5
+      },
+      "citation_task_denominator": 20,
+      "citation_task_passed": 20,
+      "citation_validity": 1.0,
+      "completion_rate": 1.0,
+      "conditional_direction_accuracy": 0.5555555555555556,
+      "direction_denominator": 9,
+      "future_evidence_violations": 0,
+      "latency_mean_seconds": 11.140670090250016,
+      "latency_median_seconds": 11.619977935500003,
+      "latency_p95_seconds": 12.972566436000022,
+      "mean_alpha": 0.0024961698874849834,
+      "median_alpha": 0.0,
+      "n": 20,
+      "nonhold_coverage": 0.45,
+      "ok": 20,
+      "rag_delivered": 0,
+      "recovery_events": 2,
+      "requests": 60,
+      "successful_recoveries": 1,
+      "tools": 73,
+      "total_tokens": 115866
+    },
+    "T2": {
+      "actions": {
+        "buy": 3,
+        "hold": 11,
+        "sell": 6
+      },
+      "citation_task_denominator": 20,
+      "citation_task_passed": 20,
+      "citation_validity": 1.0,
+      "completion_rate": 1.0,
+      "conditional_direction_accuracy": 0.5555555555555556,
+      "direction_denominator": 9,
+      "future_evidence_violations": 0,
+      "latency_mean_seconds": 13.26130639079999,
+      "latency_median_seconds": 12.715635055999996,
+      "latency_p95_seconds": 18.33567236600004,
+      "mean_alpha": 0.004648856582892613,
+      "median_alpha": 0.0,
+      "n": 20,
+      "nonhold_coverage": 0.45,
+      "ok": 20,
+      "rag_delivered": 48,
+      "recovery_events": 8,
+      "requests": 60,
+      "successful_recoveries": 4,
+      "tools": 81,
+      "total_tokens": 143915
+    }
+  },
+  "planned": {
+    "arms": 3,
+    "new_prediction_rows": 180,
+    "new_real_llm_instances": 120,
+    "pilot_rows_to_reuse": 60,
+    "prediction_rows": 240,
+    "tasks": 80
+  },
+  "prediction_seal_created": false,
+  "results_unavailable_reason": "System timeout in T1 checkpoint; protocol mandates stop. No prediction sealing or independent settlement is allowed with a system fault.",
+  "settlement_executed": false,
+  "status": "incomplete_stopped_system_fault"
+}

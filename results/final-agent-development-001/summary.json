@@ -1,59 +1,5 @@
 {
-  "additional_60_results": null,
-  "baseline_sha": "0f618961c20a4e6bcff2975b846b117c3830e7a9",
-  "branch": "experiment/final-agent-pilot",
-  "charts_generated": false,
-  "development_80_results": null,
-  "freeze_sha256": "c8bea95297f6f1cdf0b7b9f95f5cdcfa3ef8a5589853c4c9bc1ac5598a598ce0",
-  "glm_usage": {
-    "ledger_conservative_charge": 137134,
-    "provider_confirmed_tokens": 127699,
-    "unknown_usage_conservative_charge": 9435
-  },
-  "holdout_accessed": false,
-  "observed": {
-    "by_arm": {
-      "T0": {
-        "checkpoint_rows": 80,
-        "new_checkpoint_rows": 60,
-        "new_failed": 0,
-        "new_success": 60,
-        "new_system_faults": 0,
-        "new_tasks_not_started": 0,
-        "pilot_reused": 20,
-        "planned_tasks": 80
-      },
-      "T1": {
-        "checkpoint_rows": 44,
-        "new_checkpoint_rows": 24,
-        "new_failed": 1,
-        "new_success": 23,
-        "new_system_faults": 1,
-        "new_tasks_not_started": 36,
-        "pilot_reused": 20,
-        "planned_tasks": 80
-      },
-      "T2": {
-        "checkpoint_rows": 20,
-        "new_checkpoint_rows": 0,
-        "new_failed": 0,
-        "new_success": 0,
-        "new_system_faults": 0,
-        "new_tasks_not_started": 60,
-        "pilot_reused": 20,
-        "planned_tasks": 80
-      }
-    },
-    "checkpoint_rows": 144,
-    "new_http_attempts": 71,
-    "new_http_failures": 1,
-    "new_http_successes": 70,
-    "new_real_llm_instances_started": 24,
-    "new_rows": 84,
-    "pilot_rows_reused": 60
-  },
-  "paired_ablation": null,
-  "pilot_20_existing_settled_metrics": {
+  "Pilot_20_existing_settled_metrics": {
     "T0": {
       "actions": {
         "buy": 7,
@@ -139,16 +85,62 @@
       "total_tokens": 143915
     }
   },
-  "planned": {
-    "arms": 3,
-    "new_prediction_rows": 180,
-    "new_real_llm_instances": 120,
-    "pilot_rows_to_reuse": 60,
-    "prediction_rows": 240,
-    "tasks": 80
+  "additional_60": null,
+  "by_arm": {
+    "T0": {
+      "failed": 0,
+      "pilot_reused": 20,
+      "planned": 80,
+      "r1_new_terminal": 0,
+      "success": 80,
+      "terminal": 80,
+      "unstarted": 0
+    },
+    "T1": {
+      "failed": 2,
+      "pilot_reused": 20,
+      "planned": 80,
+      "r1_new_terminal": 16,
+      "success": 58,
+      "terminal": 60,
+      "unstarted": 20
+    },
+    "T2": {
+      "failed": 0,
+      "pilot_reused": 20,
+      "planned": 80,
+      "r1_new_terminal": 0,
+      "success": 20,
+      "terminal": 20,
+      "unstarted": 60
+    }
   },
-  "prediction_seal_created": false,
-  "results_unavailable_reason": "System timeout in T1 checkpoint; protocol mandates stop. No prediction sealing or independent settlement is allowed with a system fault.",
-  "settlement_executed": false,
-  "status": "incomplete_stopped_system_fault"
+  "checkpoint_terminal_rows": 160,
+  "development_80": null,
+  "development_cumulative_usage": {
+    "failed_attempts": 2,
+    "http_attempts": 117,
+    "known_input_tokens": 204017,
+    "known_output_tokens": 10433,
+    "ledger_charged_tokens": 228952,
+    "provider_confirmed_tokens": 214450,
+    "succeeded_attempts": 115,
+    "unknown_usage_conservative_tokens": 14502
+  },
+  "planned_terminal_rows": 240,
+  "r1_failed_rows": 1,
+  "r1_successful_rows": 15,
+  "r1_terminal_rows": 16,
+  "r1_usage": {
+    "failed_attempts": 1,
+    "http_attempts": 46,
+    "known_input_tokens": 82476,
+    "known_output_tokens": 4275,
+    "ledger_charged_tokens": 91818,
+    "provider_confirmed_tokens": 86751,
+    "succeeded_attempts": 45,
+    "unknown_usage_conservative_tokens": 5067
+  },
+  "score_status": "not_settled",
+  "status": "stopped_after_second_timeout"
 }

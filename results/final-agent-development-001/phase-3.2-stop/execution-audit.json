@@ -1,0 +1,90 @@
+{
+  "baseline_sha": "0f618961c20a4e6bcff2975b846b117c3830e7a9",
+  "checkpoint": {
+    "by_arm": {
+      "T0": {
+        "checkpoint_rows": 80,
+        "new_checkpoint_rows": 60,
+        "new_failed": 0,
+        "new_success": 60,
+        "new_system_faults": 0,
+        "new_tasks_not_started": 0,
+        "pilot_reused": 20,
+        "planned_tasks": 80
+      },
+      "T1": {
+        "checkpoint_rows": 44,
+        "new_checkpoint_rows": 24,
+        "new_failed": 1,
+        "new_success": 23,
+        "new_system_faults": 1,
+        "new_tasks_not_started": 36,
+        "pilot_reused": 20,
+        "planned_tasks": 80
+      },
+      "T2": {
+        "checkpoint_rows": 20,
+        "new_checkpoint_rows": 0,
+        "new_failed": 0,
+        "new_success": 0,
+        "new_system_faults": 0,
+        "new_tasks_not_started": 60,
+        "pilot_reused": 20,
+        "planned_tasks": 80
+      }
+    },
+    "origin_counts": {
+      "new": 84,
+      "pilot_reuse": 60
+    },
+    "pilot_reuse_audit": "passed",
+    "pilot_rows_reused_by_arm": {
+      "T0": 20,
+      "T1": 20,
+      "T2": 20
+    },
+    "rows": 144,
+    "status_counts": {
+      "failed": 1,
+      "ok": 143
+    }
+  },
+  "freeze_created_from_commit": "0f618961c20a4e6bcff2975b846b117c3830e7a9",
+  "freeze_sha256": "c8bea95297f6f1cdf0b7b9f95f5cdcfa3ef8a5589853c4c9bc1ac5598a598ce0",
+  "http_receipts": {
+    "checkpoint_attempts": 71,
+    "denied": 0,
+    "failed": 1,
+    "ledger_attempts": 71,
+    "pending": 0,
+    "request_hash_and_charge_match": true,
+    "retry_attempts": 0,
+    "succeeded": 70,
+    "usage_missing": 1
+  },
+  "preflight": {
+    "cache_reuse_audit": "passed",
+    "eligible_but_undelivered": 0,
+    "empty_candidate_tasks": 13,
+    "independent_index_audit": "passed",
+    "offline_paths": "passed",
+    "pilot_index_and_cache_mutated": false,
+    "real_glm_during_preflight": 0,
+    "retrieval_pit_filter": "passed"
+  },
+  "scores_and_sealing": {
+    "alpha": "not_computed",
+    "direction_accuracy": "not_computed_for_partial_rows",
+    "holdout_accessed": false,
+    "prediction_seal": "not_created",
+    "settlement": "not_run"
+  },
+  "status": "stopped_system_fault",
+  "stop": {
+    "at_utc": "2026-11-28T20:05:54.839889+00:00",
+    "calls_after_fault": 0,
+    "cell_hash": "e0b33706718fb5edfdc1a602",
+    "fault": "timeout",
+    "retry_count": 0
+  }
+}

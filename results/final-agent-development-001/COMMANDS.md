@@ -1,19 +1,30 @@
-# Reproduction and current run state
+# Phase 3.2-R1 commands
 
-Worktree: `/home/gaoyi/projects/tradingagents-final-pilot`
-Branch: `experiment/final-agent-pilot`
+Run from `/home/gaoyi/projects/tradingagents-final-pilot` on `experiment/final-agent-pilot`. These commands document the run. The frozen authorization and existing checkpoint govern which commands can run again.
 
-The preflight that was used (already completed):
+Validate the original checkpoint, ledger, corpus and immutable configuration, then record the child-cap migration and freeze.
 
 ```bash
-.venv/bin/python scripts/final_agent_development.py prepare --device cuda
-.venv/bin/python scripts/final_agent_development.py freeze
+.venv/bin/python -m scripts.final_agent_development_resume audit
+.venv/bin/python -m scripts.final_agent_development_resume authorize
 ```
 
-The frozen execution command was `.venv/bin/python scripts/final_agent_development.py execute --device cuda`. It was interrupted by the runner itself after checkpointing the T1 timeout at `2026-11-28T20:05:54.839889+00:00`. Do **not** rerun `execute`, `seal`, or `settle` under this freeze: the stop-time system fault remains in the checkpoint, and the unchanged stress gate is short by 59,484 Tokens. A continuation requires a separately authorized resolution and a new reviewed freeze; this document does not authorize a retry or budget change.
+With the official BigModel configuration available in the process environment, execute the frozen continuation.
 
-Regression command:
+```bash
+.venv/bin/python -m scripts.final_agent_development_resume execute
+```
+
+After all 240 instances reach verified terminal status, seal predictions in one process and run settlement in a separate process.
+
+```bash
+.venv/bin/python -m scripts.final_agent_development_resume seal
+.venv/bin/python -m scripts.final_agent_development_resume settle
+```
+
+Run the offline regression suite and the Streamlit modules in their respective environments.
 
 ```bash
 .venv/bin/python -m pytest -q
+/home/gaoyi/projects/tradingagents-lite/.venv/bin/python -m pytest -q tests/test_streamlit_ui.py tests/test_terminal_v2.py
 ```

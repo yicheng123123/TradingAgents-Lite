@@ -1,0 +1,33 @@
+{
+  "additional_60": null,
+  "development_80": null,
+  "pilot_20_existing_reference": {
+    "T1-T0": {
+      "bootstrap_95_ci": [
+        -0.0013016430628607109,
+        0.01699829873987996
+      ],
+      "excluded_from_full_20": 0,
+      "exploratory": true,
+      "mean_alpha_difference": 0.006112405342892835,
+      "median_alpha_difference": 0.0,
+      "paired": 20,
+      "time_blocks": 12
+    },
+    "T2-T1": {
+      "bootstrap_95_ci": [
+        -0.007469243792656801,
+        0.010504759403905661
+      ],
+      "excluded_from_full_20": 0,
+      "exploratory": true,
+      "mean_alpha_difference": 0.0021526866954076295,
+      "median_alpha_difference": 0.0,
+      "paired": 20,
+      "time_blocks": 12
+    }
+  },
+  "pilot_T2-T0": null,
+  "reason": "Only the archived adjacent Pilot comparisons are complete. This Development run did not settle new tasks and the 80-task denominator is incomplete. Pilot T2-T0 was not archived as a paired contrast.",
+  "status": "not_computed"
+}

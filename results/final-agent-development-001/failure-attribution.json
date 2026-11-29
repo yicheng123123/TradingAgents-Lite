@@ -1,19 +1,23 @@
 {
-  "cause_attribution": "timeout recorded by frozen runner; no inferred provider-side cause.",
-  "failed_http_requests": 1,
-  "ordinary_failed_predictions": 0,
-  "status": "system_fault_stop",
-  "stop_policy": "Frozen runner wrote system-stop.json and returned immediately. No subsequent T1/T2 requests were sent.",
-  "system_faults": [
+  "faults": [
     {
-      "action_included_in_scoring": false,
-      "category": "provider_timeout",
-      "conservative_tokens_charged": 9435,
-      "phase": "T1 Analyst request",
-      "prediction_status": "failed",
-      "provider_usage": "unknown",
-      "retry_attempts": 0,
-      "task_hash": "6f9825234c0cd69b629364fa"
+      "audit": "timeout-resolution.json",
+      "conservative_tokens": 9435,
+      "stage": "original Phase 3.2",
+      "type": "timeout"
+    },
+    {
+      "audit": "r1-stop-audit.json",
+      "conservative_tokens": 5067,
+      "stage": "Phase 3.2-R1",
+      "type": "timeout"
     }
-  ]
+  ],
+  "included_in_successful_action_metrics": false,
+  "included_in_task_failure_count": true,
+  "observed_terminal_failures": 2,
+  "provider_usage_for_both": "UNKNOWN",
+  "status": "stopped_after_second_timeout",
+  "terminal_failure_arm": "T1",
+  "unstarted": 80
 }

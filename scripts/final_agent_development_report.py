@@ -45,7 +45,7 @@ def pct(values,p):
 
 def summarize(rows,planned):
     good=[r for r in rows if r["status"]=="ok"]
-    actions=Counter(r["decision"]["action"] for r in rows)
+    actions=Counter(r["decision"]["action"] for r in good)
     nonhold=actions["buy"]+actions["sell"]
     alphas=[r["alpha"] for r in good if r.get("alpha") is not None]
     directions=[r["direction_hit"] for r in good if r.get("direction_hit") is not None]
@@ -64,6 +64,7 @@ def summarize(rows,planned):
     return {
         "planned_n":planned,"observed_n":len(rows),"completed_n":len(good),
         "completion_rate":len(good)/planned if planned else None,"failed_n":planned-len(good),
+        "failure_rate":(planned-len(good))/planned if planned else None,
         "actions":{x:actions[x] for x in ("buy","sell","hold")},
         "nonhold_count":nonhold,"nonhold_coverage":nonhold/planned if planned else None,
         "direction_hit_count":dirs,"direction_denominator":len(directions),
@@ -76,8 +77,8 @@ def summarize(rows,planned):
         "citation_ids_attempted":sum(len(x.get("cited_ids",[])) for r in rows for x in r.get("citations",[])),
         "http_requests":len(calls),"total_tokens_charged":token_total,
         "mean_tokens_per_planned_task":token_total/planned if planned else None,
-        "input_tokens":sum(int((r.get("usage") or {}).get("input_tokens") or 0) for r in rows),
-        "output_tokens":sum(int((r.get("usage") or {}).get("output_tokens") or 0) for r in rows),
+        "input_tokens":sum(int((r.get("usage") or {}).get("prompt_tokens") or 0) for r in rows),
+        "output_tokens":sum(int((r.get("usage") or {}).get("completion_tokens") or 0) for r in rows),
         "reasoning_tokens":sum(int((r.get("usage") or {}).get("reasoning_tokens") or 0) for r in rows),
         "cached_tokens":sum(int((r.get("usage") or {}).get("cached_tokens") or 0) for r in rows),
         "tool_calls":len(tools),"successful_tool_calls":sum(x.get("status")=="ok" for x in tools),
@@ -87,7 +88,7 @@ def summarize(rows,planned):
         "recovery_events":len(recoveries),
         "successful_recoveries":sum(x.get("recovery_status")=="recovered" for x in recoveries),
         "pit_violation_tasks":pit,
-        "rag_calls":len(rag),"rag_tasks_with_delivery":sum(bool(x.get("selected_count")) for x in rag),
+        "rag_calls":len(rag),"rag_tasks_with_delivery":sum(any((x.get("retrieval_trace") or {}).get("selected_count") for x in r.get("tool_trace", [])) for r in rows),
         "rag_evidence_delivered":rag_n,
         "rag_mean_evidence_per_call":rag_n/len(rag) if rag else None,
         "rag_mean_reranker_ms":mean([float(x.get("reranker_ms") or 0) for x in rag]) if rag else None,
@@ -122,7 +123,7 @@ def paired(rows,a,b,task_ids,blocks):
         "mean_alpha_difference":mean(d for _,d in ds) if ds else None,
         "median_alpha_difference":median(d for _,d in ds) if ds else None,
         "full_plan_alpha_sum_difference_per_task":(sums(a)-sums(b))/len(task_ids) if task_ids else None,
-        "full_plan_note":"success alpha sum divided by all scheduled tasks; failures retain denominator",
+        "full_plan_note":"Sensitivity analysis assumes zero Alpha for failed tasks; primary inference uses common successful tasks",
         "time_blocks":len(grouped),"bootstrap_draws":2000,"bootstrap_seed":42031,
         "bootstrap_95_ci":ci,"top3_absolute_delta_share":top3/abs_sum if abs_sum else 0,
         "leave_one_task_out_mean_range":[min(loo),max(loo)] if loo else None,
@@ -135,8 +136,10 @@ def transitions(rows,task_ids):
     matrix={a:{b:0 for b in names} for a in names}; deltas=defaultdict(list); statuses=Counter()
     for task in task_ids:
         x,y=rows[f"T1:{task}"],rows[f"T2:{task}"]
-        a,b=x["decision"]["action"],y["decision"]["action"]; matrix[a][b]+=1
         statuses[f"{x['status']}|{y['status']}"]+=1
+        if x["status"] != "ok" or y["status"] != "ok":
+            continue
+        a,b=x["decision"]["action"],y["decision"]["action"]; matrix[a][b]+=1
         if x.get("alpha") is not None and y.get("alpha") is not None:
             deltas[f"{a}->{b}"].append(y["alpha"]-x["alpha"])
     summary={}
@@ -148,6 +151,8 @@ def transitions(rows,task_ids):
                 "median_T2_minus_T1_alpha":median(vals) if vals else None}
     return {"planned_denominator":len(task_ids),"matrix_rows_T1_columns_T2":matrix,
         "status_pairs":dict(statuses),"transition_summary":summary,
+        "valid_action_pairs":sum(sum(v.values()) for v in matrix.values()),
+        "excluded_failure_pairs":len(task_ids)-sum(sum(v.values()) for v in matrix.values()),
         "unchanged":sum(matrix[a][a] for a in names),
         "hold_to_nonhold":matrix["hold"]["buy"]+matrix["hold"]["sell"],
         "nonhold_to_hold":matrix["buy"]["hold"]+matrix["sell"]["hold"],
@@ -158,11 +163,13 @@ def redacted(rows,origins):
     out=[]
     for cell,r in sorted(rows.items()):
         out.append({"task_hash":H(r["task_id"].encode()).hexdigest()[:24],"arm":r["arm"],
-            "origin":origins[cell],"status":r["status"],"action":r["decision"]["action"],
+            "origin":origins[cell],"status":r["status"],
+            "action":r["decision"]["action"] if r["status"]=="ok" else None,
             "risk_veto":r["decision"].get("risk_veto"),"alpha":r.get("alpha"),
             "direction_hit":r.get("direction_hit"),
             "evidence_hashes":[H(x.encode()).hexdigest()[:24] for x in r["decision"].get("evidence_ids",[])],
-            "verification":r.get("verification",{}),
+            "verification":{"passed":r.get("verification",{}).get("passed"),
+                "violation_count":len(r.get("verification",{}).get("violations",[]))},
             "rag":[{"selected_count":(x.get("retrieval_trace") or {}).get("selected_count",0),
                 "reranker_ms":(x.get("retrieval_trace") or {}).get("reranker_ms")}
                 for x in r.get("tool_trace",[]) if x.get("name")=="rag_search"],
@@ -319,7 +326,8 @@ def svg_quality(path,groups):
     path.write_text("\n".join(svg)+"\n",encoding="utf-8")
 
 
-def export_results(rows,origins,receipt,market,outcomes,outcome_fp):
+def export_results(rows,origins,receipt,market,outcomes,outcome_fp, *,
+                   child_limit=1_650_000, resume_baseline=None):
     manifest=json.loads((OUT/"development-manifest.json").read_text())
     task_order=manifest["task_order"]; pilot_ids={x["task_id"] for x in json.loads((PILOT_OUT/"pilot-manifest.json").read_text())["tasks"]}
     subsets={"pilot_20":[x for x in task_order if x in pilot_ids],
@@ -383,7 +391,7 @@ def export_results(rows,origins,receipt,market,outcomes,outcome_fp):
         "task_error_counts":dict(failures),"system_faults":fault_total,"unexecuted":240-len(rows),
         "ordinary_failures_retained_in_denominator":True})
 
-    budget_obj=TokenBudget(LEDGER,global_limit=15_000_000,phase_limits=PHASES,experiment_limit=1_650_000)
+    budget_obj=TokenBudget(LEDGER,global_limit=15_000_000,phase_limits=PHASES,experiment_limit=child_limit)
     new=budget_obj.snapshot(experiment_id="final-agent-development-001",phase="B2")
     db=sqlite3.connect(f"file:{LEDGER.resolve()}?mode=ro",uri=True)
     try:
@@ -396,7 +404,7 @@ def export_results(rows,origins,receipt,market,outcomes,outcome_fp):
     budget_summary={"global_limit":15_000_000,"global_used":glob,"global_remaining":15_000_000-glob,
         "B2_limit":2_500_000,"B2_used":b2,"B2_remaining":2_500_000-b2,
         "B3_holdout_limit":4_000_000,"Reserve_limit":1_500_000,
-        "development_child_limit":1_650_000,"new_experiment":new,
+        "development_child_limit":child_limit,"new_experiment":new,
         "new_real_glm_tokens":new["conservatively_charged_tokens"],
         "new_real_glm_http_requests":new["http_attempts"],"new_known_usage_tokens":new["usage_known_tokens"],
         "new_input_tokens":new["input_tokens"],"new_output_tokens":new["output_tokens"],
@@ -405,6 +413,10 @@ def export_results(rows,origins,receipt,market,outcomes,outcome_fp):
         "all_80_arm_predictions_charged_tokens_including_reuse":sum(row_tokens(r) for r in rows.values()),
         "global_usage_unknown_attempts":unknown,"global_pending_reservations":pending,
         "stress_requirement":2*779343+13664,"B3_budget_transferred":False}
+    budget_summary["unknown_usage_conservative_tokens"] = (
+        new["conservatively_charged_tokens"] - new["usage_known_tokens"])
+    if resume_baseline:
+        budget_summary["budget_migration_sha256"] = sha256(OUT/"budget-reallocation.json")
     atomic(OUT/"budget-summary.json",budget_summary)
     audit={"status":"complete","baseline_sha":"0f618961c20a4e6bcff2975b846b117c3830e7a9",
         "freeze_sha256":sha256(OUT/"freeze.json"),"manifest_sha256":sha256(OUT/"development-manifest.json"),
@@ -424,6 +436,11 @@ def export_results(rows,origins,receipt,market,outcomes,outcome_fp):
         "settlement_modified_prediction_rows":False,"outcome_count":len(outcomes),
         "outcome_fingerprint_sha256":outcome_fp,"holdout_task_file_opened":False,
         "holdout_agent_executed":False,"final_holdout_started":False,"T2_reselected":False}
+    if resume_baseline:
+        audit.update({"resume_baseline_sha":resume_baseline,
+                      "resume_freeze_sha256":sha256(OUT/"resume-freeze.json"),
+                      "timeout_resolution_sha256":sha256(OUT/"timeout-resolution.json"),
+                      "system_faults_after_resume":fault_total-receipt["authorized_system_faults"]})
     atomic(OUT/"execution-audit.json",audit)
     summary={"status":"complete","study":"Phase 3.2 V3 Development 80",
         "denominators":{"pilot_20":20,"additional_60":60,"development_80":80},
@@ -438,9 +455,11 @@ def export_results(rows,origins,receipt,market,outcomes,outcome_fp):
             "additional_60_is_independent_test":False,
             "final_holdout_authorized":False,
             "holdout_requires":"separate config, entry-criteria, budget freeze and unseal authorization"},
-        "budget":{"new_glm_tokens":new["conservatively_charged_tokens"],
+        "budget":{"new_glm_tokens_charged":new["conservatively_charged_tokens"],
+            "provider_confirmed_tokens":new["usage_known_tokens"],
+            "unknown_usage_conservative_tokens":budget_summary["unknown_usage_conservative_tokens"],
             "all_arm_tokens_including_pilot_reuse":budget_summary["all_80_arm_predictions_charged_tokens_including_reuse"],
-            "new_http_requests":new["http_attempts"],"new_child_limit":1_650_000},
+            "new_http_requests":new["http_attempts"],"new_child_limit":child_limit},
         "interpretation_limits":{"alpha_is_not_portfolio_return":True,
             "citation_legality_is_not_semantic_correctness":True,
             "fixed_query_local_RAG_is_not_agentic_RAG_or_remote_MCP":True,
@@ -477,7 +496,7 @@ def render_report(groups,pairs,action_analysis,budget,audit,seal,reuse):
     L=["# Phase 3.2 - V3 Development 80-task evaluation","",
        f"Status: {audit['status']} | Baseline: {audit['baseline_sha']} | Freeze: {audit['freeze_sha256']}","",
        "## Scope and provenance","",
-       "This compares frozen T0, T1 and T2 only. T2 was selected by the Phase 3.1 Pilot rule and was not reselected. T3/T4 and Holdout remain excluded. Sixty Pilot rows per arm are reused after receipt, packet, model and seal audits; 180 additional predictions are generated. Predictions are sealed before separate settlement.","",
+       "This compares frozen T0, T1 and T2 only. T2 was selected by the Phase 3.1 Pilot rule and was not reselected. T3/T4 and Holdout remain excluded. Twenty Pilot rows per arm are reused after receipt, packet, model and seal audits; 180 additional predictions are generated. Predictions are sealed before separate settlement.","",
        f"- Rows: {audit['prediction_count']}/240; Pilot reused: {audit['pilot_reused']}; newly executed: {audit['new_predictions']}.",
        f"- New real LLM instances: {audit['new_real_llm_instances']}; model: {audit['actual_model']}; HTTP attempts: {audit['new_http_requests']}.",
        f"- SQLite receipts reconciled: {audit['ledger_receipts_reconciled']}; system faults: {audit['system_faults']}; PIT violations: {audit['future_evidence_violations']}.",
@@ -491,7 +510,7 @@ def render_report(groups,pairs,action_analysis,budget,audit,seal,reuse):
             g=groups[subset][arm]; a=g["actions"]
             cv=f"{g['citation_tasks_valid']}/{g['citation_tasks']}" if g["citation_tasks"] else "0/0"
             L.append(f"| {label} | {arm} | {g['completed_n']}/{g['planned_n']} | {a['buy']}/{a['sell']}/{a['hold']} | {pc(g['nonhold_coverage'])} | {pc(g['conditional_direction_accuracy'])} ({g['direction_denominator']}) | {f(g['mean_alpha'])}/{f(g['median_alpha'])} | {n(g['total_tokens_charged'])}/{f(g['mean_tokens_per_planned_task'],1)} | {g['http_requests']} | {g['tool_calls']} | {f(g['mean_latency_seconds'],2)}/{f(g['p50_latency_seconds'],2)}/{f(g['p95_latency_seconds'],2)} | {cv} | {g['pit_violation_tasks']} | {g['recovery_events']} ({g['successful_recoveries']} recovered) |")
-    L += ["","Direction hit rate uses successful non-HOLD decisions; its denominator is shown. Alpha mean/median use successful settled rows. summary.json also reports success Alpha sum over every planned task, retaining failures in the denominator.","",
+    L += ["","Direction hit rate uses successful non-HOLD decisions; its denominator is shown. Alpha mean/median use successful settled rows. The full-plan sensitivity calculation assumes zero Alpha for failures. Primary paired estimates use only jointly successful, settled decisions.","",
       "## Paired comparisons","",
       "| Subset | Contrast | Common success/planned | Improved/declined/tied | Mean paired Alpha delta | 95% time-block CI | Top 3 absolute delta share |","|---|---|---:|---:|---:|---:|---:|"]
     for subset,label in labels.items():
@@ -500,7 +519,7 @@ def render_report(groups,pairs,action_analysis,budget,audit,seal,reuse):
             L.append(f"| {label} | {pair} | {x['common_successful_tasks']}/{x['planned_denominator']} | {w['improved']}/{w['declined']}/{w['tied']} | {f(x['mean_alpha_difference'])} | {ci(x)} | {pc(x['top3_absolute_delta_share'])} |")
     L += ["","Intervals resample contiguous 10-session calendar blocks (2,000 draws, seed 42031), keeping same-day tasks and overlapping five-session settlement windows together. Intervals are omitted when fewer than two populated blocks exist. Full-plan differences in paired-ablation.json keep the scheduled denominator.","",
       "## T2 action transitions and evidence delivery","",
-      "Transition matrix rows are T1 actions; columns are T2 actions. The JSON artifact includes transition-level paired Alpha changes and status pairs.","",
+      "Transition matrix rows are T1 actions; columns are T2 actions. Failed decisions are excluded from the matrix and counted separately in the status pairs.","",
       "| Subset | Unchanged | HOLD to BUY/SELL | BUY/SELL to HOLD | BUY/SELL reversal | T2 evidence tasks | Evidence items |","|---|---:|---:|---:|---:|---:|---:|"]
     for subset,label in labels.items():
         x=action_analysis["subsets"][subset]; g=groups[subset]["T2"]
@@ -508,15 +527,24 @@ def render_report(groups,pairs,action_analysis,budget,audit,seal,reuse):
     c=action_analysis["RAG_cost"]
     L += ["","Evidence-present and evidence-absent results are descriptive, not causal. T2 incremental tokens, retrieval calls, evidence, reranker time and paired latency are in action-transition-analysis.json.","",
       "## Budget and execution","",
-      f"- New charged usage: {n(budget['new_real_glm_tokens'])} Tokens across {budget['new_real_glm_http_requests']} HTTP attempts; known usage: {n(budget['new_known_usage_tokens'])}.",
+      f"- New charged usage: {n(budget['new_real_glm_tokens'])} Tokens across {budget['new_real_glm_http_requests']} HTTP attempts; provider-confirmed usage: {n(budget['new_known_usage_tokens'])}; conservative charge for unknown usage: {n(budget['unknown_usage_conservative_tokens'])}.",
       f"- Development child limit: {n(budget['development_child_limit'])}; B2 and global balances: budget-summary.json.",
       f"- RAG token difference: T2 {n(c['T2_tokens'])} - T1 {n(c['T1_tokens'])} = {n(c['incremental_tokens_T2_minus_T1'])}.",
       f"- Prediction seal: {seal['records_sha256']} ({seal['count']} rows); outcome fingerprint: {audit['outcome_fingerprint_sha256']}.",
       "- No Holdout task file access, Holdout execution, T2 reselection or prediction mutation during settlement.","",
       "## T2 Development judgment",""]
+    if "resume_freeze_sha256" in audit:
+        L += [f"R1 freeze SHA-256 is {audit['resume_freeze_sha256']}. The original timeout is a terminal T1 failure with unknown provider usage and a 9,435-Token reservation charged in full. The stop archive and recovery authorization record document its disposition.", ""]
     for subset,label in labels.items():
         x=pairs[subset]["T2-T1"]
         L.append(f"- {label} T2-T1 paired Alpha: mean {f(x['mean_alpha_difference'])}, CI {ci(x)}, n={x['common_successful_tasks']}/{x['planned_denominator']}; top-three absolute delta share {pc(x['top3_absolute_delta_share'])}.")
+    extra = pairs["additional_60"]["T2-T1"]
+    estimate, interval = extra["mean_alpha_difference"], extra["bootstrap_95_ci"]
+    if estimate is not None:
+        direction = "positive" if estimate > 0 else "negative" if estimate < 0 else "zero"
+        uncertainty = " The interval spans zero." if interval and interval[0] <= 0 <= interval[1] else ""
+        L += [f"The additional 60 have a {direction} T2−T1 point estimate.{uncertainty} "
+              "Use this slice to judge whether the Pilot direction persists, alongside the concentration and cost diagnostics."]
     L += ["","Additional 60 is not an independent final test. This result may inform whether Pilot-selected T2 remains a plausible Holdout candidate; it does not authorize or start Holdout. A separate config, entry criteria, budget freeze and unseal authorization are required.","",
       "## Charts","",
       "- alpha-subsets.svg - Alpha for Pilot 20, Additional 60 and Development 80.",

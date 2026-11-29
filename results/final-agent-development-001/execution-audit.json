@@ -1,90 +1,74 @@
 {
-  "baseline_sha": "0f618961c20a4e6bcff2975b846b117c3830e7a9",
-  "checkpoint": {
-    "by_arm": {
-      "T0": {
-        "checkpoint_rows": 80,
-        "new_checkpoint_rows": 60,
-        "new_failed": 0,
-        "new_success": 60,
-        "new_system_faults": 0,
-        "new_tasks_not_started": 0,
-        "pilot_reused": 20,
-        "planned_tasks": 80
-      },
-      "T1": {
-        "checkpoint_rows": 44,
-        "new_checkpoint_rows": 24,
-        "new_failed": 1,
-        "new_success": 23,
-        "new_system_faults": 1,
-        "new_tasks_not_started": 36,
-        "pilot_reused": 20,
-        "planned_tasks": 80
-      },
-      "T2": {
-        "checkpoint_rows": 20,
-        "new_checkpoint_rows": 0,
-        "new_failed": 0,
-        "new_success": 0,
-        "new_system_faults": 0,
-        "new_tasks_not_started": 60,
-        "pilot_reused": 20,
-        "planned_tasks": 80
-      }
+  "by_arm": {
+    "T0": {
+      "failed": 0,
+      "pilot_reused": 20,
+      "planned": 80,
+      "r1_new_terminal": 0,
+      "success": 80,
+      "terminal": 80,
+      "unstarted": 0
     },
-    "origin_counts": {
-      "new": 84,
-      "pilot_reuse": 60
+    "T1": {
+      "failed": 2,
+      "pilot_reused": 20,
+      "planned": 80,
+      "r1_new_terminal": 16,
+      "success": 58,
+      "terminal": 60,
+      "unstarted": 20
     },
-    "pilot_reuse_audit": "passed",
-    "pilot_rows_reused_by_arm": {
-      "T0": 20,
-      "T1": 20,
-      "T2": 20
-    },
-    "rows": 144,
-    "status_counts": {
-      "failed": 1,
-      "ok": 143
+    "T2": {
+      "failed": 0,
+      "pilot_reused": 20,
+      "planned": 80,
+      "r1_new_terminal": 0,
+      "success": 20,
+      "terminal": 20,
+      "unstarted": 60
     }
   },
-  "freeze_created_from_commit": "0f618961c20a4e6bcff2975b846b117c3830e7a9",
-  "freeze_sha256": "c8bea95297f6f1cdf0b7b9f95f5cdcfa3ef8a5589853c4c9bc1ac5598a598ce0",
-  "http_receipts": {
-    "checkpoint_attempts": 71,
-    "denied": 0,
-    "failed": 1,
-    "ledger_attempts": 71,
-    "pending": 0,
-    "request_hash_and_charge_match": true,
-    "retry_attempts": 0,
-    "succeeded": 70,
-    "usage_missing": 1
+  "denied_attempts": 0,
+  "development_cumulative_usage": {
+    "failed_attempts": 2,
+    "http_attempts": 117,
+    "known_input_tokens": 204017,
+    "known_output_tokens": 10433,
+    "ledger_charged_tokens": 228952,
+    "provider_confirmed_tokens": 214450,
+    "succeeded_attempts": 115,
+    "unknown_usage_conservative_tokens": 14502
   },
-  "preflight": {
-    "cache_reuse_audit": "passed",
-    "eligible_but_undelivered": 0,
-    "empty_candidate_tasks": 13,
-    "independent_index_audit": "passed",
-    "offline_paths": "passed",
-    "pilot_index_and_cache_mutated": false,
-    "real_glm_during_preflight": 0,
-    "retrieval_pit_filter": "passed"
+  "holdout_accessed": false,
+  "ledger_receipts_match": true,
+  "ledger_receipts_sha256": "db2fa7e8de1be670ddb9fdc91a212ba752e56bd29d6fede0fe648fabf5a30ebf",
+  "observed_checkpoint_sha256": "516fd7d8d9e10383823ebe8b817a2ba53f75fb905afdc2bec3e8c17b3de27f5b",
+  "observed_terminal_rows": 160,
+  "original_144_checkpoint_rows_verified": true,
+  "original_71_ledger_receipts_verified": true,
+  "original_freeze_sha256": "c8bea95297f6f1cdf0b7b9f95f5cdcfa3ef8a5589853c4c9bc1ac5598a598ce0",
+  "original_index_and_embedding_cache_unchanged": true,
+  "original_stop_event_sha256": "e45fd02f641473c33bfa98d73c42a62b3d502032f1ed6de38b64902833f78ab1",
+  "pending_reservations": 0,
+  "predictions_sealed": false,
+  "r1_stop_event_sha256": "9921a223924c6b87c94c3bfec8a55f06f7cf38a3b9ef78508c55f95a8264f514",
+  "r1_usage": {
+    "failed_attempts": 1,
+    "http_attempts": 46,
+    "known_input_tokens": 82476,
+    "known_output_tokens": 4275,
+    "ledger_charged_tokens": 91818,
+    "provider_confirmed_tokens": 86751,
+    "succeeded_attempts": 45,
+    "unknown_usage_conservative_tokens": 5067
   },
-  "scores_and_sealing": {
-    "alpha": "not_computed",
-    "direction_accuracy": "not_computed_for_partial_rows",
-    "holdout_accessed": false,
-    "prediction_seal": "not_created",
-    "settlement": "not_run"
-  },
-  "status": "stopped_system_fault",
-  "stop": {
-    "at_utc": "2026-11-28T20:05:54.839889+00:00",
-    "calls_after_fault": 0,
-    "cell_hash": "e0b33706718fb5edfdc1a602",
-    "fault": "timeout",
-    "retry_count": 0
+  "remaining_order_matches_freeze": true,
+  "resume_baseline": "ac1b3b86978a7b1550508139e77b9dac988a1b27",
+  "resume_freeze_sha256": "cfdc2e23080fb7f96289ddee8b0c746ba28865fe1c866c08f658c4938e50db84",
+  "settlement_executed": false,
+  "status": "stopped_after_second_timeout",
+  "terminal_statuses": {
+    "failed": 2,
+    "ok": 158
   }
 }

@@ -28,6 +28,6 @@
     }
   },
   "pilot_T2-T0": null,
-  "reason": "Only the archived adjacent Pilot comparisons are complete. This Development run did not settle new tasks and the 80-task denominator is incomplete. Pilot T2-T0 was not archived as a paired contrast.",
+  "reason": "Stopped on a second timeout with 160/240 terminal predictions. The prior Pilot comparisons are archived and B/C are unavailable.",
   "status": "not_computed"
 }

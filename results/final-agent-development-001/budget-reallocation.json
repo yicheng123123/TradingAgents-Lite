@@ -1,0 +1,38 @@
+{
+  "after": {
+    "B2_remaining": 1746857,
+    "child_remaining": 1662866,
+    "child_used": 137134,
+    "global_remaining": 13628518
+  },
+  "at_utc": "2026-11-29T03:22:04.820813+00:00",
+  "before": {
+    "B2_remaining": 1746857,
+    "child_remaining": 1512866,
+    "child_used": 137134,
+    "global_remaining": 13628518
+  },
+  "configuration": {
+    "after": 1800000,
+    "before": 1650000,
+    "experiment": "final-agent-development-001",
+    "stress_requirement": 1572350,
+    "unchanged_allocation": {
+      "global_limit": 15000000,
+      "phase_limits": {
+        "A1": 2500000,
+        "A2": 1500000,
+        "A3": 2000000,
+        "B1": 1000000,
+        "B2": 2500000,
+        "B3": 4000000,
+        "Reserve": 1500000
+      },
+      "pilot_limit": 900000
+    }
+  },
+  "configuration_sha256": "46c879109787d08fd8a0cba44ff6a2f9f50fed982926b0e59649ab26382d1655",
+  "historical_request_rows_preserved": true,
+  "migration_id": "phase-3.2-r1-development-child",
+  "reason": "Phase 3.2-R1 user-authorized increase of Development child cap after timeout"
+}

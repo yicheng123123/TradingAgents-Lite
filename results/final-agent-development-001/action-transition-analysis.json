@@ -2,6 +2,6 @@
   "additional_60": null,
   "development_80": null,
   "pilot_20_transition_analysis": "not_recomputed",
-  "reason": "No new-task settlement; the Development action transition analysis is incomplete.",
+  "reason": "T2 continuation had not started before the R1 stop and Development was not settled.",
   "status": "not_computed"
 }

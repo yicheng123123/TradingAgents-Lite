@@ -1,41 +1,38 @@
 {
+  "B2_limit": 2500000,
+  "B3_limit": 4000000,
+  "B3_remaining": 4000000,
   "at_stop": {
-    "B2_remaining": 1746857,
-    "B2_used": 753143,
-    "B3_remaining": 4000000,
-    "attempts": 71,
-    "denied_attempts": 0,
-    "development_child_remaining": 1512866,
-    "development_child_used": 137134,
-    "global_remaining": 13628518,
-    "global_used": 1371482,
-    "pending_reservations": 0,
-    "provider_usage_confirmed_tokens": 127699,
-    "total_conservative_charge": 137134,
-    "unknown_usage_attempts": 1,
-    "unknown_usage_conservative_charge": 9435
+    "B2_remaining": 1655039,
+    "child_remaining": 1571048,
+    "child_used": 228952,
+    "global_remaining": 13536700
   },
-  "currency": "Tokens",
-  "limits": {
-    "B2": 2500000,
-    "B3_reserved": 4000000,
-    "development_child": 1650000,
-    "global": 15000000
+  "child_limit": 1800000,
+  "child_stress_shortfall": 1302,
+  "development_cumulative_usage": {
+    "failed_attempts": 2,
+    "http_attempts": 117,
+    "known_input_tokens": 204017,
+    "known_output_tokens": 10433,
+    "ledger_charged_tokens": 228952,
+    "provider_confirmed_tokens": 214450,
+    "succeeded_attempts": 115,
+    "unknown_usage_conservative_tokens": 14502
   },
-  "notes": [
-    "The failed request has no provider usage receipt; 9,435 Tokens remain charged conservatively.",
-    "The original child balance now misses the unchanged restart stress gate by 59,484 Tokens.",
-    "No budget limit was raised, no balance transferred, and no ledger row was removed."
-  ],
-  "original_gate": {
-    "headroom": -59484,
-    "max_single_request_reservation": 13664,
-    "new_estimate": 779343,
-    "passed_before_execution": true,
-    "passes_if_resumed_now": false,
-    "remaining_after_execution": 1512866,
-    "required_remaining": 1572350,
-    "two_times_stress": 1558686
+  "global_limit": 15000000,
+  "migration_id": "phase-3.2-r1-development-child",
+  "pending_reservations": 0,
+  "r1_usage": {
+    "failed_attempts": 1,
+    "http_attempts": 46,
+    "known_input_tokens": 82476,
+    "known_output_tokens": 4275,
+    "ledger_charged_tokens": 91818,
+    "provider_confirmed_tokens": 86751,
+    "succeeded_attempts": 45,
+    "unknown_usage_conservative_tokens": 5067
   },
-  "status": "stopped_after_system_fault"
+  "status": "stopped_after_second_timeout",
+  "stress_requirement": 1572350
 }
