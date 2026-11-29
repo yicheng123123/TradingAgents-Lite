@@ -1,146 +1,3652 @@
 {
-  "Pilot_20_existing_settled_metrics": {
-    "T0": {
-      "actions": {
-        "buy": 7,
-        "hold": 7,
-        "sell": 6
-      },
-      "citation_task_denominator": 20,
-      "citation_task_passed": 20,
-      "citation_validity": 1.0,
-      "completion_rate": 1.0,
-      "conditional_direction_accuracy": 0.38461538461538464,
-      "direction_denominator": 13,
-      "future_evidence_violations": 0,
-      "latency_mean_seconds": 0.009582861250001429,
-      "latency_median_seconds": 0.009290209500022684,
-      "latency_p95_seconds": 0.010304149999967649,
-      "mean_alpha": -0.0036162354554078514,
-      "median_alpha": 0.0,
-      "n": 20,
-      "nonhold_coverage": 0.65,
-      "ok": 20,
-      "rag_delivered": 0,
-      "recovery_events": 0,
-      "requests": 0,
-      "successful_recoveries": 0,
-      "tools": 20,
-      "total_tokens": 0
+  "T2_development_judgment": {
+    "additional_60_T2_minus_T1": {
+      "bootstrap_95_ci": [
+        -0.004971206828013552,
+        0.004476484656527911
+      ],
+      "bootstrap_draws": 2000,
+      "bootstrap_seed": 42031,
+      "common_successful_tasks": 58,
+      "comparison": "T2-T1",
+      "excluded_tasks": 2,
+      "full_plan_alpha_sum_difference_per_task": -0.00018600194011795986,
+      "full_plan_note": "Sensitivity analysis assumes zero Alpha for failed tasks; primary inference uses common successful tasks",
+      "leave_one_task_out_mean_range": [
+        -0.0013042087928474336,
+        0.0010134210232119866
+      ],
+      "mean_alpha_difference": -0.00019241580012202745,
+      "median_alpha_difference": 0.0,
+      "paired_deltas": [
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "05bf6c10fd78bffde307333a"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "1ef90caa501dd6d9ab763e7c"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "9e3cb984687bbff0dfc95cc8"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "27324ac0f98811729585c51a"
+        },
+        {
+          "alpha_difference": -0.009239631813024007,
+          "task_hash": "8417aafdec47dd627ea668e4"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "3dc06fe90d10692c58a66ae9"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "26c4475af7c59ca7118e356a"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "513335624d231e6247c67ab1"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "edc73e2e4e37c0e96069ee9c"
+        },
+        {
+          "alpha_difference": 0.05741587376795709,
+          "task_hash": "dae504c9f1dfed291e09e589"
+        },
+        {
+          "alpha_difference": 0.008571517048243882,
+          "task_hash": "1f3191cecbaeac5dfe353326"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "3b9b4fbfb46df17edc312b85"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "26501afc71d7b95ac4a42324"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "0b83cdc542454089bd3afe19"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "ede5911f543bd94e56695f53"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "c826dd105d9f97e1b2d98007"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "9f84d48acaecab27afc7144b"
+        },
+        {
+          "alpha_difference": 0.011761215751110554,
+          "task_hash": "86cc507904616d0e10548def"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "9efc6f693e52b78c7b3ef2af"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "66291ff33c2d84eb33ad85e6"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "4514784e253359fc0a5457a2"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "567dbbc17304a020dd5a4f6d"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "f45f11f64806d78e51e369d1"
+        },
+        {
+          "alpha_difference": -0.04052226296897221,
+          "task_hash": "4888dd0ba5ebdd4452dc6e69"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "c3d00fd2b0522f2a91fde729"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "ef87dbc7b615da80d74c2c30"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "254d491e740b164a46daab34"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "5ba17f258c14976680a87107"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "4986d4f0ee04f99c5b952e27"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "ee314616cc9e2629f41c4158"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "9191d3e975adb4807f33574d"
+        },
+        {
+          "alpha_difference": -0.0312623090688916,
+          "task_hash": "8e33831b1fa6aad10c997be6"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "fc9dd123a9428672336a6d43"
+        },
+        {
+          "alpha_difference": 0.014861647116871657,
+          "task_hash": "58abdfc4c26f5029c05f191d"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "68b30cf59a20571ea86275b1"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "c4a806078d2d57cf70977d59"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "034e00387fe502bc301e945a"
+        },
+        {
+          "alpha_difference": -0.00022253606665545433,
+          "task_hash": "8b117517b50c294078664cd1"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "e8225b11bf2be642228495f9"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "09fd939f2fa9b7456de5f4e8"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "d46479ef57093b4253ca3b51"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "8e2f51cd397971ca3c299333"
+        },
+        {
+          "alpha_difference": -0.06892511473016083,
+          "task_hash": "c76f9e81405302f20a4c7ecf"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "09b5e800ef624ee41271e805"
+        },
+        {
+          "alpha_difference": 0.06317978478522612,
+          "task_hash": "88a7016ac384665d42efb70c"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "2c46f38a647060e3a0f1aeeb"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "1362cb32c4a8827d8bee382e"
+        },
+        {
+          "alpha_difference": 0.021765463605569746,
+          "task_hash": "10ba0bbb9ec6f962c91f0875"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "5ab0ff1214390c38b40ea8b6"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "f3b7a8e445cd0d814fd0d00b"
+        },
+        {
+          "alpha_difference": 0.00780633830716615,
+          "task_hash": "6b39c42e35615587f1540dde"
+        },
+        {
+          "alpha_difference": 0.016254989192216907,
+          "task_hash": "9816cc49509c019751f823be"
+        },
+        {
+          "alpha_difference": -0.0626050913337356,
+          "task_hash": "ba8609191ae5ff79da30f134"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "2f563671f9c86cce1bc2d2f3"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "442a1310ff0f33fa9ddbaecf"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "da521649a8649063e43b3971"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "3b906e4f2e958aaab883e84c"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "fa75593c793f192bd708670b"
+        }
+      ],
+      "planned_denominator": 60,
+      "time_blocks": 16,
+      "top3_absolute_delta_share": 0.46986707410836365,
+      "win_loss_tie": {
+        "declined": 6,
+        "improved": 8,
+        "tied": 44
+      }
     },
-    "T1": {
-      "actions": {
-        "buy": 4,
-        "hold": 11,
-        "sell": 5
-      },
-      "citation_task_denominator": 20,
-      "citation_task_passed": 20,
-      "citation_validity": 1.0,
-      "completion_rate": 1.0,
-      "conditional_direction_accuracy": 0.5555555555555556,
-      "direction_denominator": 9,
-      "future_evidence_violations": 0,
-      "latency_mean_seconds": 11.140670090250016,
-      "latency_median_seconds": 11.619977935500003,
-      "latency_p95_seconds": 12.972566436000022,
-      "mean_alpha": 0.0024961698874849834,
-      "median_alpha": 0.0,
-      "n": 20,
-      "nonhold_coverage": 0.45,
-      "ok": 20,
-      "rag_delivered": 0,
-      "recovery_events": 2,
-      "requests": 60,
-      "successful_recoveries": 1,
-      "tools": 73,
-      "total_tokens": 115866
+    "additional_60_is_independent_test": false,
+    "final_holdout_authorized": false,
+    "full_80_T2_minus_T1": {
+      "bootstrap_95_ci": [
+        -0.003260332240287051,
+        0.004230763322268991
+      ],
+      "bootstrap_draws": 2000,
+      "bootstrap_seed": 42031,
+      "common_successful_tasks": 78,
+      "comparison": "T2-T1",
+      "excluded_tasks": 2,
+      "full_plan_alpha_sum_difference_per_task": 0.0003986702187634375,
+      "full_plan_note": "Sensitivity analysis assumes zero Alpha for failed tasks; primary inference uses common successful tasks",
+      "leave_one_task_out_mean_range": [
+        -0.0004754704659925809,
+        0.0013093341848212446
+      ],
+      "mean_alpha_difference": 0.0004088925320650641,
+      "median_alpha_difference": 0.0,
+      "paired_deltas": [
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "05bf6c10fd78bffde307333a"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "c46077cda9a2afe21cef6a51"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "1ef90caa501dd6d9ab763e7c"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "9e3cb984687bbff0dfc95cc8"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "27324ac0f98811729585c51a"
+        },
+        {
+          "alpha_difference": -0.009239631813024007,
+          "task_hash": "8417aafdec47dd627ea668e4"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "b13b59169f16e5dbad9ac433"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "3dc06fe90d10692c58a66ae9"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "26c4475af7c59ca7118e356a"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "513335624d231e6247c67ab1"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "edc73e2e4e37c0e96069ee9c"
+        },
+        {
+          "alpha_difference": 0.05741587376795709,
+          "task_hash": "dae504c9f1dfed291e09e589"
+        },
+        {
+          "alpha_difference": -0.039117088222684226,
+          "task_hash": "4641aa6be456250f743eefea"
+        },
+        {
+          "alpha_difference": 0.008571517048243882,
+          "task_hash": "1f3191cecbaeac5dfe353326"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "ca67a256c0d32b479ff3be47"
+        },
+        {
+          "alpha_difference": 0.06850484338250373,
+          "task_hash": "71f54662f0403131ec816234"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "ceaae0cd91ed0d9ecd8fac45"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "3348cbeb50fedef208bdfdd7"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "3b9b4fbfb46df17edc312b85"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "26501afc71d7b95ac4a42324"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "0b83cdc542454089bd3afe19"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "ede5911f543bd94e56695f53"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "f313a884fc963a018dbb1002"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "c826dd105d9f97e1b2d98007"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "9f84d48acaecab27afc7144b"
+        },
+        {
+          "alpha_difference": 0.011761215751110554,
+          "task_hash": "86cc507904616d0e10548def"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "9efc6f693e52b78c7b3ef2af"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "66291ff33c2d84eb33ad85e6"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "4514784e253359fc0a5457a2"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "567dbbc17304a020dd5a4f6d"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "f45f11f64806d78e51e369d1"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "ddd1584e14bbbe6d5c037658"
+        },
+        {
+          "alpha_difference": -0.04052226296897221,
+          "task_hash": "4888dd0ba5ebdd4452dc6e69"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "c3d00fd2b0522f2a91fde729"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "ef87dbc7b615da80d74c2c30"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "254d491e740b164a46daab34"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "190eca27466f5ca8943a1130"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "5ba17f258c14976680a87107"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "4986d4f0ee04f99c5b952e27"
+        },
+        {
+          "alpha_difference": -0.029286685417493796,
+          "task_hash": "277f00a8bfc0c28fd0f2fe22"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "ee314616cc9e2629f41c4158"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "e5d78fed39be1f220bcce1e5"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "9191d3e975adb4807f33574d"
+        },
+        {
+          "alpha_difference": 0.04295266416582688,
+          "task_hash": "0ce20cc9f5688197569bc06e"
+        },
+        {
+          "alpha_difference": -0.0312623090688916,
+          "task_hash": "8e33831b1fa6aad10c997be6"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "fc9dd123a9428672336a6d43"
+        },
+        {
+          "alpha_difference": 0.014861647116871657,
+          "task_hash": "58abdfc4c26f5029c05f191d"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "68b30cf59a20571ea86275b1"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "c4a806078d2d57cf70977d59"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "034e00387fe502bc301e945a"
+        },
+        {
+          "alpha_difference": -0.00022253606665545433,
+          "task_hash": "8b117517b50c294078664cd1"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "e8225b11bf2be642228495f9"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "c7a06329f85d8c6d2ec7f259"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "09fd939f2fa9b7456de5f4e8"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "d46479ef57093b4253ca3b51"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "8e2f51cd397971ca3c299333"
+        },
+        {
+          "alpha_difference": -0.06892511473016083,
+          "task_hash": "c76f9e81405302f20a4c7ecf"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "ef46c01f6a02d12ecf42919f"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "d07f1116571c11a501836184"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "09b5e800ef624ee41271e805"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "04eed059e4727d75d0669a96"
+        },
+        {
+          "alpha_difference": 0.06317978478522612,
+          "task_hash": "88a7016ac384665d42efb70c"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "2c46f38a647060e3a0f1aeeb"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "1362cb32c4a8827d8bee382e"
+        },
+        {
+          "alpha_difference": 0.021765463605569746,
+          "task_hash": "10ba0bbb9ec6f962c91f0875"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "5ab0ff1214390c38b40ea8b6"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "f3b7a8e445cd0d814fd0d00b"
+        },
+        {
+          "alpha_difference": 0.00780633830716615,
+          "task_hash": "6b39c42e35615587f1540dde"
+        },
+        {
+          "alpha_difference": 0.016254989192216907,
+          "task_hash": "9816cc49509c019751f823be"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "f3f3e51c9e066c4df878828e"
+        },
+        {
+          "alpha_difference": -0.0626050913337356,
+          "task_hash": "ba8609191ae5ff79da30f134"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "2f563671f9c86cce1bc2d2f3"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "1643f0c739eb59ed468f5826"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "442a1310ff0f33fa9ddbaecf"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "da521649a8649063e43b3971"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "3b906e4f2e958aaab883e84c"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "fcff90ec5116da8c07f2cd09"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "fa75593c793f192bd708670b"
+        }
+      ],
+      "planned_denominator": 80,
+      "time_blocks": 16,
+      "top3_absolute_delta_share": 0.337581886129758,
+      "win_loss_tie": {
+        "declined": 8,
+        "improved": 10,
+        "tied": 60
+      }
     },
-    "T2": {
-      "actions": {
-        "buy": 3,
-        "hold": 11,
-        "sell": 6
-      },
-      "citation_task_denominator": 20,
-      "citation_task_passed": 20,
-      "citation_validity": 1.0,
-      "completion_rate": 1.0,
-      "conditional_direction_accuracy": 0.5555555555555556,
-      "direction_denominator": 9,
-      "future_evidence_violations": 0,
-      "latency_mean_seconds": 13.26130639079999,
-      "latency_median_seconds": 12.715635055999996,
-      "latency_p95_seconds": 18.33567236600004,
-      "mean_alpha": 0.004648856582892613,
-      "median_alpha": 0.0,
-      "n": 20,
-      "nonhold_coverage": 0.45,
-      "ok": 20,
-      "rag_delivered": 48,
-      "recovery_events": 8,
-      "requests": 60,
-      "successful_recoveries": 4,
-      "tools": 81,
-      "total_tokens": 143915
+    "holdout_requires": "separate config, entry-criteria, budget freeze and unseal authorization",
+    "pilot_T2_minus_T1": {
+      "bootstrap_95_ci": [
+        -0.007200397225281897,
+        0.010797071415610766
+      ],
+      "bootstrap_draws": 2000,
+      "bootstrap_seed": 42031,
+      "common_successful_tasks": 20,
+      "comparison": "T2-T1",
+      "excluded_tasks": 0,
+      "full_plan_alpha_sum_difference_per_task": 0.0021526866954076295,
+      "full_plan_note": "Sensitivity analysis assumes zero Alpha for failed tasks; primary inference uses common successful tasks",
+      "leave_one_task_out_mean_range": [
+        -0.0013395320775974285,
+        0.004324780112149307
+      ],
+      "mean_alpha_difference": 0.0021526866954076295,
+      "median_alpha_difference": 0.0,
+      "paired_deltas": [
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "c46077cda9a2afe21cef6a51"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "b13b59169f16e5dbad9ac433"
+        },
+        {
+          "alpha_difference": -0.039117088222684226,
+          "task_hash": "4641aa6be456250f743eefea"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "ca67a256c0d32b479ff3be47"
+        },
+        {
+          "alpha_difference": 0.06850484338250373,
+          "task_hash": "71f54662f0403131ec816234"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "ceaae0cd91ed0d9ecd8fac45"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "3348cbeb50fedef208bdfdd7"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "f313a884fc963a018dbb1002"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "ddd1584e14bbbe6d5c037658"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "190eca27466f5ca8943a1130"
+        },
+        {
+          "alpha_difference": -0.029286685417493796,
+          "task_hash": "277f00a8bfc0c28fd0f2fe22"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "e5d78fed39be1f220bcce1e5"
+        },
+        {
+          "alpha_difference": 0.04295266416582688,
+          "task_hash": "0ce20cc9f5688197569bc06e"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "c7a06329f85d8c6d2ec7f259"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "ef46c01f6a02d12ecf42919f"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "d07f1116571c11a501836184"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "04eed059e4727d75d0669a96"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "f3f3e51c9e066c4df878828e"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "1643f0c739eb59ed468f5826"
+        },
+        {
+          "alpha_difference": 0.0,
+          "task_hash": "fcff90ec5116da8c07f2cd09"
+        }
+      ],
+      "planned_denominator": 20,
+      "time_blocks": 12,
+      "top3_absolute_delta_share": 0.8371707060909954,
+      "win_loss_tie": {
+        "declined": 2,
+        "improved": 2,
+        "tied": 16
+      }
+    },
+    "top3_absolute_delta_share": {
+      "additional_60": 0.46986707410836365,
+      "development_80": 0.337581886129758,
+      "pilot_20": 0.8371707060909954
     }
   },
-  "additional_60": null,
-  "by_arm": {
-    "T0": {
-      "failed": 0,
-      "pilot_reused": 20,
-      "planned": 80,
-      "r1_new_terminal": 0,
-      "success": 80,
-      "terminal": 80,
-      "unstarted": 0
+  "action_transitions": {
+    "additional_60": {
+      "buy_sell_reversals": 0,
+      "excluded_failure_pairs": 2,
+      "hold_to_nonhold": 9,
+      "matrix_rows_T1_columns_T2": {
+        "buy": {
+          "buy": 7,
+          "hold": 4,
+          "sell": 0
+        },
+        "hold": {
+          "buy": 7,
+          "hold": 31,
+          "sell": 2
+        },
+        "sell": {
+          "buy": 0,
+          "hold": 1,
+          "sell": 6
+        }
+      },
+      "nonhold_to_hold": 5,
+      "planned_denominator": 60,
+      "status_pairs": {
+        "failed|ok": 2,
+        "ok|ok": 58
+      },
+      "transition_summary": {
+        "buy->buy": {
+          "mean_T2_minus_T1_alpha": 0.0,
+          "median_T2_minus_T1_alpha": 0.0,
+          "n": 7,
+          "paired_alpha_n": 7
+        },
+        "buy->hold": {
+          "mean_T2_minus_T1_alpha": -0.010957129550858036,
+          "median_T2_minus_T1_alpha": 0.0012607919690432734,
+          "n": 4,
+          "paired_alpha_n": 4
+        },
+        "buy->sell": {
+          "mean_T2_minus_T1_alpha": null,
+          "median_T2_minus_T1_alpha": null,
+          "n": 0,
+          "paired_alpha_n": 0
+        },
+        "hold->buy": {
+          "mean_T2_minus_T1_alpha": -0.006612914215788119,
+          "median_T2_minus_T1_alpha": 0.00780633830716615,
+          "n": 7,
+          "paired_alpha_n": 7
+        },
+        "hold->hold": {
+          "mean_T2_minus_T1_alpha": 0.0,
+          "median_T2_minus_T1_alpha": 0.0,
+          "n": 31,
+          "paired_alpha_n": 31
+        },
+        "hold->sell": {
+          "mean_T2_minus_T1_alpha": 0.010771463769457146,
+          "median_T2_minus_T1_alpha": 0.010771463769457146,
+          "n": 2,
+          "paired_alpha_n": 2
+        },
+        "sell->buy": {
+          "mean_T2_minus_T1_alpha": null,
+          "median_T2_minus_T1_alpha": null,
+          "n": 0,
+          "paired_alpha_n": 0
+        },
+        "sell->hold": {
+          "mean_T2_minus_T1_alpha": 0.05741587376795709,
+          "median_T2_minus_T1_alpha": 0.05741587376795709,
+          "n": 1,
+          "paired_alpha_n": 1
+        },
+        "sell->sell": {
+          "mean_T2_minus_T1_alpha": 0.0,
+          "median_T2_minus_T1_alpha": 0.0,
+          "n": 6,
+          "paired_alpha_n": 6
+        }
+      },
+      "unchanged": 44,
+      "valid_action_pairs": 58
     },
-    "T1": {
-      "failed": 2,
-      "pilot_reused": 20,
-      "planned": 80,
-      "r1_new_terminal": 16,
-      "success": 58,
-      "terminal": 60,
-      "unstarted": 20
+    "development_80": {
+      "buy_sell_reversals": 0,
+      "excluded_failure_pairs": 2,
+      "hold_to_nonhold": 11,
+      "matrix_rows_T1_columns_T2": {
+        "buy": {
+          "buy": 9,
+          "hold": 6,
+          "sell": 0
+        },
+        "hold": {
+          "buy": 8,
+          "hold": 40,
+          "sell": 3
+        },
+        "sell": {
+          "buy": 0,
+          "hold": 1,
+          "sell": 11
+        }
+      },
+      "nonhold_to_hold": 7,
+      "planned_denominator": 80,
+      "status_pairs": {
+        "failed|ok": 2,
+        "ok|ok": 78
+      },
+      "transition_summary": {
+        "buy->buy": {
+          "mean_T2_minus_T1_alpha": 0.0,
+          "median_T2_minus_T1_alpha": 0.0,
+          "n": 9,
+          "paired_alpha_n": 9
+        },
+        "buy->hold": {
+          "mean_T2_minus_T1_alpha": -0.002406793840602106,
+          "median_T2_minus_T1_alpha": 0.0012607919690432734,
+          "n": 6,
+          "paired_alpha_n": 6
+        },
+        "buy->sell": {
+          "mean_T2_minus_T1_alpha": null,
+          "median_T2_minus_T1_alpha": null,
+          "n": 0,
+          "paired_alpha_n": 0
+        },
+        "hold->buy": {
+          "mean_T2_minus_T1_alpha": -0.009447135616001329,
+          "median_T2_minus_T1_alpha": -0.010740173555163823,
+          "n": 8,
+          "paired_alpha_n": 8
+        },
+        "hold->hold": {
+          "mean_T2_minus_T1_alpha": 0.0,
+          "median_T2_minus_T1_alpha": 0.0,
+          "n": 40,
+          "paired_alpha_n": 40
+        },
+        "hold->sell": {
+          "mean_T2_minus_T1_alpha": 0.02149853056824706,
+          "median_T2_minus_T1_alpha": 0.021765463605569746,
+          "n": 3,
+          "paired_alpha_n": 3
+        },
+        "sell->buy": {
+          "mean_T2_minus_T1_alpha": null,
+          "median_T2_minus_T1_alpha": null,
+          "n": 0,
+          "paired_alpha_n": 0
+        },
+        "sell->hold": {
+          "mean_T2_minus_T1_alpha": 0.05741587376795709,
+          "median_T2_minus_T1_alpha": 0.05741587376795709,
+          "n": 1,
+          "paired_alpha_n": 1
+        },
+        "sell->sell": {
+          "mean_T2_minus_T1_alpha": 0.0,
+          "median_T2_minus_T1_alpha": 0.0,
+          "n": 11,
+          "paired_alpha_n": 11
+        }
+      },
+      "unchanged": 60,
+      "valid_action_pairs": 78
     },
-    "T2": {
-      "failed": 0,
-      "pilot_reused": 20,
-      "planned": 80,
-      "r1_new_terminal": 0,
-      "success": 20,
-      "terminal": 20,
-      "unstarted": 60
+    "pilot_20": {
+      "buy_sell_reversals": 0,
+      "excluded_failure_pairs": 0,
+      "hold_to_nonhold": 2,
+      "matrix_rows_T1_columns_T2": {
+        "buy": {
+          "buy": 2,
+          "hold": 2,
+          "sell": 0
+        },
+        "hold": {
+          "buy": 1,
+          "hold": 9,
+          "sell": 1
+        },
+        "sell": {
+          "buy": 0,
+          "hold": 0,
+          "sell": 5
+        }
+      },
+      "nonhold_to_hold": 2,
+      "planned_denominator": 20,
+      "status_pairs": {
+        "ok|ok": 20
+      },
+      "transition_summary": {
+        "buy->buy": {
+          "mean_T2_minus_T1_alpha": 0.0,
+          "median_T2_minus_T1_alpha": 0.0,
+          "n": 2,
+          "paired_alpha_n": 2
+        },
+        "buy->hold": {
+          "mean_T2_minus_T1_alpha": 0.014693877579909753,
+          "median_T2_minus_T1_alpha": 0.014693877579909753,
+          "n": 2,
+          "paired_alpha_n": 2
+        },
+        "buy->sell": {
+          "mean_T2_minus_T1_alpha": null,
+          "median_T2_minus_T1_alpha": null,
+          "n": 0,
+          "paired_alpha_n": 0
+        },
+        "hold->buy": {
+          "mean_T2_minus_T1_alpha": -0.029286685417493796,
+          "median_T2_minus_T1_alpha": -0.029286685417493796,
+          "n": 1,
+          "paired_alpha_n": 1
+        },
+        "hold->hold": {
+          "mean_T2_minus_T1_alpha": 0.0,
+          "median_T2_minus_T1_alpha": 0.0,
+          "n": 9,
+          "paired_alpha_n": 9
+        },
+        "hold->sell": {
+          "mean_T2_minus_T1_alpha": 0.04295266416582688,
+          "median_T2_minus_T1_alpha": 0.04295266416582688,
+          "n": 1,
+          "paired_alpha_n": 1
+        },
+        "sell->buy": {
+          "mean_T2_minus_T1_alpha": null,
+          "median_T2_minus_T1_alpha": null,
+          "n": 0,
+          "paired_alpha_n": 0
+        },
+        "sell->hold": {
+          "mean_T2_minus_T1_alpha": null,
+          "median_T2_minus_T1_alpha": null,
+          "n": 0,
+          "paired_alpha_n": 0
+        },
+        "sell->sell": {
+          "mean_T2_minus_T1_alpha": 0.0,
+          "median_T2_minus_T1_alpha": 0.0,
+          "n": 5,
+          "paired_alpha_n": 5
+        }
+      },
+      "unchanged": 16,
+      "valid_action_pairs": 20
     }
   },
-  "checkpoint_terminal_rows": 160,
-  "development_80": null,
-  "development_cumulative_usage": {
-    "failed_attempts": 2,
-    "http_attempts": 117,
-    "known_input_tokens": 204017,
-    "known_output_tokens": 10433,
-    "ledger_charged_tokens": 228952,
-    "provider_confirmed_tokens": 214450,
-    "succeeded_attempts": 115,
+  "arms": [
+    "T0",
+    "T1",
+    "T2"
+  ],
+  "budget": {
+    "all_arm_tokens_including_pilot_reuse": 1051272,
+    "new_child_limit": 1800000,
+    "new_glm_tokens_charged": 791491,
+    "new_http_requests": 357,
+    "provider_confirmed_tokens": 776989,
     "unknown_usage_conservative_tokens": 14502
   },
-  "planned_terminal_rows": 240,
-  "r1_failed_rows": 1,
-  "r1_successful_rows": 15,
-  "r1_terminal_rows": 16,
-  "r1_usage": {
-    "failed_attempts": 1,
-    "http_attempts": 46,
-    "known_input_tokens": 82476,
-    "known_output_tokens": 4275,
-    "ledger_charged_tokens": 91818,
-    "provider_confirmed_tokens": 86751,
-    "succeeded_attempts": 45,
-    "unknown_usage_conservative_tokens": 5067
+  "configuration_search_reopened": false,
+  "denominators": {
+    "additional_60": 60,
+    "development_80": 80,
+    "pilot_20": 20
   },
-  "score_status": "not_settled",
-  "status": "stopped_after_second_timeout"
+  "groups": {
+    "additional_60": {
+      "T0": {
+        "actions": {
+          "buy": 35,
+          "hold": 6,
+          "sell": 19
+        },
+        "alpha_denominator": 60,
+        "alpha_success_sum": -0.47655146777087953,
+        "alpha_sum_per_planned_task": -0.007942524462847992,
+        "cached_tokens": 0,
+        "citation_ids_attempted": 120,
+        "citation_task_validity": 1.0,
+        "citation_tasks": 60,
+        "citation_tasks_valid": 60,
+        "completed_n": 60,
+        "completion_rate": 1.0,
+        "conditional_direction_accuracy": 0.4444444444444444,
+        "debate_triggered_tasks": 60,
+        "direction_denominator": 54,
+        "direction_hit_count": 24,
+        "failed_n": 0,
+        "failure_rate": 0.0,
+        "http_requests": 0,
+        "input_tokens": 0,
+        "mean_alpha": -0.007942524462847992,
+        "mean_latency_seconds": 0.011040611983374523,
+        "mean_tokens_per_planned_task": 0.0,
+        "median_alpha": -0.008448829218280107,
+        "memory_injected_tasks": 0,
+        "nonhold_count": 54,
+        "nonhold_coverage": 0.9,
+        "observed_n": 60,
+        "output_tokens": 0,
+        "p50_latency_seconds": 0.010643952500231535,
+        "p95_latency_seconds": 0.014128453000012087,
+        "pit_violation_tasks": 0,
+        "planned_n": 60,
+        "rag_calls": 0,
+        "rag_evidence_delivered": 0,
+        "rag_mean_evidence_per_call": null,
+        "rag_mean_reranker_ms": null,
+        "rag_tasks_with_delivery": 0,
+        "reasoning_tokens": 0,
+        "recovery_events": 0,
+        "successful_recoveries": 0,
+        "successful_tool_calls": 60,
+        "tool_calls": 60,
+        "total_tokens": 0,
+        "total_tokens_charged": 0
+      },
+      "T1": {
+        "actions": {
+          "buy": 11,
+          "hold": 40,
+          "sell": 7
+        },
+        "alpha_denominator": 58,
+        "alpha_success_sum": -0.16071061285382438,
+        "alpha_sum_per_planned_task": -0.0026785102142304063,
+        "cached_tokens": 0,
+        "citation_ids_attempted": 316,
+        "citation_task_validity": 1.0,
+        "citation_tasks": 58,
+        "citation_tasks_valid": 58,
+        "completed_n": 58,
+        "completion_rate": 0.9666666666666667,
+        "conditional_direction_accuracy": 0.3888888888888889,
+        "debate_triggered_tasks": 60,
+        "direction_denominator": 18,
+        "direction_hit_count": 7,
+        "failed_n": 2,
+        "failure_rate": 0.03333333333333333,
+        "http_requests": 177,
+        "input_tokens": 316175,
+        "mean_alpha": -0.002770872635410765,
+        "mean_latency_seconds": 11.112565608216675,
+        "mean_tokens_per_planned_task": 5799.45,
+        "median_alpha": -0.0,
+        "memory_injected_tasks": 0,
+        "nonhold_count": 18,
+        "nonhold_coverage": 0.3,
+        "observed_n": 60,
+        "output_tokens": 17290,
+        "p50_latency_seconds": 10.68622749700009,
+        "p95_latency_seconds": 13.89774277100014,
+        "pit_violation_tasks": 0,
+        "planned_n": 60,
+        "rag_calls": 0,
+        "rag_evidence_delivered": 0,
+        "rag_mean_evidence_per_call": null,
+        "rag_mean_reranker_ms": null,
+        "rag_tasks_with_delivery": 0,
+        "reasoning_tokens": 1708,
+        "recovery_events": 2,
+        "successful_recoveries": 1,
+        "successful_tool_calls": 228,
+        "tool_calls": 229,
+        "total_tokens": 347967,
+        "total_tokens_charged": 347967
+      },
+      "T2": {
+        "actions": {
+          "buy": 14,
+          "hold": 38,
+          "sell": 8
+        },
+        "alpha_denominator": 60,
+        "alpha_success_sum": -0.17187072926090197,
+        "alpha_sum_per_planned_task": -0.002864512154348366,
+        "cached_tokens": 0,
+        "citation_ids_attempted": 332,
+        "citation_task_validity": 1.0,
+        "citation_tasks": 60,
+        "citation_tasks_valid": 60,
+        "completed_n": 60,
+        "completion_rate": 1.0,
+        "conditional_direction_accuracy": 0.45454545454545453,
+        "debate_triggered_tasks": 60,
+        "direction_denominator": 22,
+        "direction_hit_count": 10,
+        "failed_n": 0,
+        "failure_rate": 0.0,
+        "http_requests": 180,
+        "input_tokens": 426479,
+        "mean_alpha": -0.002864512154348366,
+        "mean_latency_seconds": 12.071055722700004,
+        "mean_tokens_per_planned_task": 7392.066666666667,
+        "median_alpha": 0.0,
+        "memory_injected_tasks": 0,
+        "nonhold_count": 22,
+        "nonhold_coverage": 0.36666666666666664,
+        "observed_n": 60,
+        "output_tokens": 17045,
+        "p50_latency_seconds": 11.74224612650005,
+        "p95_latency_seconds": 15.099161675999994,
+        "pit_violation_tasks": 0,
+        "planned_n": 60,
+        "rag_calls": 60,
+        "rag_evidence_delivered": 150,
+        "rag_mean_evidence_per_call": 2.5,
+        "rag_mean_reranker_ms": 908.0191387500008,
+        "rag_tasks_with_delivery": 51,
+        "reasoning_tokens": 1773,
+        "recovery_events": 18,
+        "successful_recoveries": 9,
+        "successful_tool_calls": 254,
+        "tool_calls": 254,
+        "total_tokens": 443524,
+        "total_tokens_charged": 443524
+      }
+    },
+    "development_80": {
+      "T0": {
+        "actions": {
+          "buy": 42,
+          "hold": 13,
+          "sell": 25
+        },
+        "alpha_denominator": 80,
+        "alpha_success_sum": -0.5488761768790366,
+        "alpha_sum_per_planned_task": -0.006860952210987957,
+        "cached_tokens": 0,
+        "citation_ids_attempted": 160,
+        "citation_task_validity": 1.0,
+        "citation_tasks": 80,
+        "citation_tasks_valid": 80,
+        "completed_n": 80,
+        "completion_rate": 1.0,
+        "conditional_direction_accuracy": 0.43283582089552236,
+        "debate_triggered_tasks": 80,
+        "direction_denominator": 67,
+        "direction_hit_count": 29,
+        "failed_n": 0,
+        "failure_rate": 0.0,
+        "http_requests": 0,
+        "input_tokens": 0,
+        "mean_alpha": -0.006860952210987957,
+        "mean_latency_seconds": 0.01067617430003125,
+        "mean_tokens_per_planned_task": 0.0,
+        "median_alpha": 0.0,
+        "memory_injected_tasks": 0,
+        "nonhold_count": 67,
+        "nonhold_coverage": 0.8375,
+        "observed_n": 80,
+        "output_tokens": 0,
+        "p50_latency_seconds": 0.010250307000205794,
+        "p95_latency_seconds": 0.013979034000044521,
+        "pit_violation_tasks": 0,
+        "planned_n": 80,
+        "rag_calls": 0,
+        "rag_evidence_delivered": 0,
+        "rag_mean_evidence_per_call": null,
+        "rag_mean_reranker_ms": null,
+        "rag_tasks_with_delivery": 0,
+        "reasoning_tokens": 0,
+        "recovery_events": 0,
+        "successful_recoveries": 0,
+        "successful_tool_calls": 80,
+        "tool_calls": 80,
+        "total_tokens": 0,
+        "total_tokens_charged": 0
+      },
+      "T1": {
+        "actions": {
+          "buy": 15,
+          "hold": 51,
+          "sell": 12
+        },
+        "alpha_denominator": 78,
+        "alpha_success_sum": -0.1107872151041247,
+        "alpha_sum_per_planned_task": -0.0013848401888015588,
+        "cached_tokens": 0,
+        "citation_ids_attempted": 427,
+        "citation_task_validity": 1.0,
+        "citation_tasks": 78,
+        "citation_tasks_valid": 78,
+        "completed_n": 78,
+        "completion_rate": 0.975,
+        "conditional_direction_accuracy": 0.4444444444444444,
+        "debate_triggered_tasks": 80,
+        "direction_denominator": 27,
+        "direction_hit_count": 12,
+        "failed_n": 2,
+        "failure_rate": 0.025,
+        "http_requests": 237,
+        "input_tokens": 425960,
+        "mean_alpha": -0.0014203489115913424,
+        "mean_latency_seconds": 11.119591728725009,
+        "mean_tokens_per_planned_task": 5797.9125,
+        "median_alpha": -0.0,
+        "memory_injected_tasks": 0,
+        "nonhold_count": 27,
+        "nonhold_coverage": 0.3375,
+        "observed_n": 80,
+        "output_tokens": 23371,
+        "p50_latency_seconds": 10.835880349499973,
+        "p95_latency_seconds": 13.89774277100014,
+        "pit_violation_tasks": 0,
+        "planned_n": 80,
+        "rag_calls": 0,
+        "rag_evidence_delivered": 0,
+        "rag_mean_evidence_per_call": null,
+        "rag_mean_reranker_ms": null,
+        "rag_tasks_with_delivery": 0,
+        "reasoning_tokens": 2140,
+        "recovery_events": 4,
+        "successful_recoveries": 2,
+        "successful_tool_calls": 300,
+        "tool_calls": 302,
+        "total_tokens": 463833,
+        "total_tokens_charged": 463833
+      },
+      "T2": {
+        "actions": {
+          "buy": 17,
+          "hold": 49,
+          "sell": 14
+        },
+        "alpha_denominator": 80,
+        "alpha_success_sum": -0.0788935976030497,
+        "alpha_sum_per_planned_task": -0.0009861699700381213,
+        "cached_tokens": 0,
+        "citation_ids_attempted": 445,
+        "citation_task_validity": 1.0,
+        "citation_tasks": 80,
+        "citation_tasks_valid": 80,
+        "completed_n": 80,
+        "completion_rate": 1.0,
+        "conditional_direction_accuracy": 0.4838709677419355,
+        "debate_triggered_tasks": 80,
+        "direction_denominator": 31,
+        "direction_hit_count": 15,
+        "failed_n": 0,
+        "failure_rate": 0.0,
+        "http_requests": 240,
+        "input_tokens": 564428,
+        "mean_alpha": -0.0009861699700381213,
+        "mean_latency_seconds": 12.368618389725,
+        "mean_tokens_per_planned_task": 7342.9875,
+        "median_alpha": -0.0,
+        "memory_injected_tasks": 0,
+        "nonhold_count": 31,
+        "nonhold_coverage": 0.3875,
+        "observed_n": 80,
+        "output_tokens": 23011,
+        "p50_latency_seconds": 11.844572641499951,
+        "p95_latency_seconds": 17.343929094000032,
+        "pit_violation_tasks": 0,
+        "planned_n": 80,
+        "rag_calls": 80,
+        "rag_evidence_delivered": 198,
+        "rag_mean_evidence_per_call": 2.475,
+        "rag_mean_reranker_ms": 959.5950542125038,
+        "rag_tasks_with_delivery": 67,
+        "reasoning_tokens": 2949,
+        "recovery_events": 26,
+        "successful_recoveries": 13,
+        "successful_tool_calls": 335,
+        "tool_calls": 335,
+        "total_tokens": 587439,
+        "total_tokens_charged": 587439
+      }
+    },
+    "pilot_20": {
+      "T0": {
+        "actions": {
+          "buy": 7,
+          "hold": 7,
+          "sell": 6
+        },
+        "alpha_denominator": 20,
+        "alpha_success_sum": -0.07232470910815703,
+        "alpha_sum_per_planned_task": -0.0036162354554078514,
+        "cached_tokens": 0,
+        "citation_ids_attempted": 40,
+        "citation_task_validity": 1.0,
+        "citation_tasks": 20,
+        "citation_tasks_valid": 20,
+        "completed_n": 20,
+        "completion_rate": 1.0,
+        "conditional_direction_accuracy": 0.38461538461538464,
+        "debate_triggered_tasks": 20,
+        "direction_denominator": 13,
+        "direction_hit_count": 5,
+        "failed_n": 0,
+        "failure_rate": 0.0,
+        "http_requests": 0,
+        "input_tokens": 0,
+        "mean_alpha": -0.0036162354554078514,
+        "mean_latency_seconds": 0.009582861250001429,
+        "mean_tokens_per_planned_task": 0.0,
+        "median_alpha": 0.0,
+        "memory_injected_tasks": 0,
+        "nonhold_count": 13,
+        "nonhold_coverage": 0.65,
+        "observed_n": 20,
+        "output_tokens": 0,
+        "p50_latency_seconds": 0.009290209500022684,
+        "p95_latency_seconds": 0.010304149999967649,
+        "pit_violation_tasks": 0,
+        "planned_n": 20,
+        "rag_calls": 0,
+        "rag_evidence_delivered": 0,
+        "rag_mean_evidence_per_call": null,
+        "rag_mean_reranker_ms": null,
+        "rag_tasks_with_delivery": 0,
+        "reasoning_tokens": 0,
+        "recovery_events": 0,
+        "successful_recoveries": 0,
+        "successful_tool_calls": 20,
+        "tool_calls": 20,
+        "total_tokens": 0,
+        "total_tokens_charged": 0
+      },
+      "T1": {
+        "actions": {
+          "buy": 4,
+          "hold": 11,
+          "sell": 5
+        },
+        "alpha_denominator": 20,
+        "alpha_success_sum": 0.04992339774969967,
+        "alpha_sum_per_planned_task": 0.0024961698874849834,
+        "cached_tokens": 0,
+        "citation_ids_attempted": 111,
+        "citation_task_validity": 1.0,
+        "citation_tasks": 20,
+        "citation_tasks_valid": 20,
+        "completed_n": 20,
+        "completion_rate": 1.0,
+        "conditional_direction_accuracy": 0.5555555555555556,
+        "debate_triggered_tasks": 20,
+        "direction_denominator": 9,
+        "direction_hit_count": 5,
+        "failed_n": 0,
+        "failure_rate": 0.0,
+        "http_requests": 60,
+        "input_tokens": 109785,
+        "mean_alpha": 0.0024961698874849834,
+        "mean_latency_seconds": 11.140670090250016,
+        "mean_tokens_per_planned_task": 5793.3,
+        "median_alpha": 0.0,
+        "memory_injected_tasks": 0,
+        "nonhold_count": 9,
+        "nonhold_coverage": 0.45,
+        "observed_n": 20,
+        "output_tokens": 6081,
+        "p50_latency_seconds": 11.619977935500003,
+        "p95_latency_seconds": 12.972566436000022,
+        "pit_violation_tasks": 0,
+        "planned_n": 20,
+        "rag_calls": 0,
+        "rag_evidence_delivered": 0,
+        "rag_mean_evidence_per_call": null,
+        "rag_mean_reranker_ms": null,
+        "rag_tasks_with_delivery": 0,
+        "reasoning_tokens": 432,
+        "recovery_events": 2,
+        "successful_recoveries": 1,
+        "successful_tool_calls": 72,
+        "tool_calls": 73,
+        "total_tokens": 115866,
+        "total_tokens_charged": 115866
+      },
+      "T2": {
+        "actions": {
+          "buy": 3,
+          "hold": 11,
+          "sell": 6
+        },
+        "alpha_denominator": 20,
+        "alpha_success_sum": 0.09297713165785226,
+        "alpha_sum_per_planned_task": 0.004648856582892613,
+        "cached_tokens": 0,
+        "citation_ids_attempted": 113,
+        "citation_task_validity": 1.0,
+        "citation_tasks": 20,
+        "citation_tasks_valid": 20,
+        "completed_n": 20,
+        "completion_rate": 1.0,
+        "conditional_direction_accuracy": 0.5555555555555556,
+        "debate_triggered_tasks": 20,
+        "direction_denominator": 9,
+        "direction_hit_count": 5,
+        "failed_n": 0,
+        "failure_rate": 0.0,
+        "http_requests": 60,
+        "input_tokens": 137949,
+        "mean_alpha": 0.004648856582892613,
+        "mean_latency_seconds": 13.26130639079999,
+        "mean_tokens_per_planned_task": 7195.75,
+        "median_alpha": 0.0,
+        "memory_injected_tasks": 0,
+        "nonhold_count": 9,
+        "nonhold_coverage": 0.45,
+        "observed_n": 20,
+        "output_tokens": 5966,
+        "p50_latency_seconds": 12.715635055999996,
+        "p95_latency_seconds": 18.33567236600004,
+        "pit_violation_tasks": 0,
+        "planned_n": 20,
+        "rag_calls": 20,
+        "rag_evidence_delivered": 48,
+        "rag_mean_evidence_per_call": 2.4,
+        "rag_mean_reranker_ms": 1114.322800600013,
+        "rag_tasks_with_delivery": 16,
+        "reasoning_tokens": 1176,
+        "recovery_events": 8,
+        "successful_recoveries": 4,
+        "successful_tool_calls": 81,
+        "tool_calls": 81,
+        "total_tokens": 143915,
+        "total_tokens_charged": 143915
+      }
+    }
+  },
+  "holdout_started": false,
+  "interpretation_limits": {
+    "alpha_is_not_portfolio_return": true,
+    "citation_legality_is_not_semantic_correctness": true,
+    "development_is_not_final_holdout": true,
+    "fixed_query_local_RAG_is_not_agentic_RAG_or_remote_MCP": true
+  },
+  "paired_comparisons": {
+    "additional_60": {
+      "T1-T0": {
+        "bootstrap_95_ci": [
+          -0.004985475513895651,
+          0.016732401561149732
+        ],
+        "bootstrap_draws": 2000,
+        "bootstrap_seed": 42031,
+        "common_successful_tasks": 58,
+        "comparison": "T1-T0",
+        "excluded_tasks": 2,
+        "full_plan_alpha_sum_difference_per_task": 0.005264014248617586,
+        "full_plan_note": "Sensitivity analysis assumes zero Alpha for failed tasks; primary inference uses common successful tasks",
+        "leave_one_task_out_mean_range": [
+          0.0036118716640288935,
+          0.008062661754383364
+        ],
+        "mean_alpha_difference": 0.005943792628688578,
+        "median_alpha_difference": 0.0,
+        "paired_deltas": [
+          {
+            "alpha_difference": -0.007819151305966665,
+            "task_hash": "05bf6c10fd78bffde307333a"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "1ef90caa501dd6d9ab763e7c"
+          },
+          {
+            "alpha_difference": 0.13886328761429056,
+            "task_hash": "9e3cb984687bbff0dfc95cc8"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "27324ac0f98811729585c51a"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "8417aafdec47dd627ea668e4"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "3dc06fe90d10692c58a66ae9"
+          },
+          {
+            "alpha_difference": -0.016576877642337506,
+            "task_hash": "26c4475af7c59ca7118e356a"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "513335624d231e6247c67ab1"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "edc73e2e4e37c0e96069ee9c"
+          },
+          {
+            "alpha_difference": -0.11483174753591419,
+            "task_hash": "dae504c9f1dfed291e09e589"
+          },
+          {
+            "alpha_difference": -0.008571517048243882,
+            "task_hash": "1f3191cecbaeac5dfe353326"
+          },
+          {
+            "alpha_difference": 0.016853672320500834,
+            "task_hash": "3b9b4fbfb46df17edc312b85"
+          },
+          {
+            "alpha_difference": 0.007796647666910461,
+            "task_hash": "26501afc71d7b95ac4a42324"
+          },
+          {
+            "alpha_difference": 0.0813195657474356,
+            "task_hash": "0b83cdc542454089bd3afe19"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "ede5911f543bd94e56695f53"
+          },
+          {
+            "alpha_difference": -0.03624353118949797,
+            "task_hash": "c826dd105d9f97e1b2d98007"
+          },
+          {
+            "alpha_difference": 0.009101010769649753,
+            "task_hash": "9f84d48acaecab27afc7144b"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "86cc507904616d0e10548def"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "9efc6f693e52b78c7b3ef2af"
+          },
+          {
+            "alpha_difference": -0.01733278252678072,
+            "task_hash": "66291ff33c2d84eb33ad85e6"
+          },
+          {
+            "alpha_difference": 0.02014323807276419,
+            "task_hash": "4514784e253359fc0a5457a2"
+          },
+          {
+            "alpha_difference": 0.02258928764979784,
+            "task_hash": "567dbbc17304a020dd5a4f6d"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "f45f11f64806d78e51e369d1"
+          },
+          {
+            "alpha_difference": 0.04052226296897221,
+            "task_hash": "4888dd0ba5ebdd4452dc6e69"
+          },
+          {
+            "alpha_difference": 0.012791203147512142,
+            "task_hash": "c3d00fd2b0522f2a91fde729"
+          },
+          {
+            "alpha_difference": 0.012411864515306181,
+            "task_hash": "ef87dbc7b615da80d74c2c30"
+          },
+          {
+            "alpha_difference": 0.02279014929529022,
+            "task_hash": "254d491e740b164a46daab34"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "5ba17f258c14976680a87107"
+          },
+          {
+            "alpha_difference": 0.01003795350937775,
+            "task_hash": "4986d4f0ee04f99c5b952e27"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "ee314616cc9e2629f41c4158"
+          },
+          {
+            "alpha_difference": 0.05383485535624588,
+            "task_hash": "9191d3e975adb4807f33574d"
+          },
+          {
+            "alpha_difference": 0.0312623090688916,
+            "task_hash": "8e33831b1fa6aad10c997be6"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "fc9dd123a9428672336a6d43"
+          },
+          {
+            "alpha_difference": -0.014861647116871657,
+            "task_hash": "58abdfc4c26f5029c05f191d"
+          },
+          {
+            "alpha_difference": 0.05095117277538452,
+            "task_hash": "68b30cf59a20571ea86275b1"
+          },
+          {
+            "alpha_difference": -0.012154341366558241,
+            "task_hash": "c4a806078d2d57cf70977d59"
+          },
+          {
+            "alpha_difference": 0.0003101744830495967,
+            "task_hash": "034e00387fe502bc301e945a"
+          },
+          {
+            "alpha_difference": 0.00022253606665545433,
+            "task_hash": "8b117517b50c294078664cd1"
+          },
+          {
+            "alpha_difference": 0.024819020408860193,
+            "task_hash": "e8225b11bf2be642228495f9"
+          },
+          {
+            "alpha_difference": 0.032955400781609634,
+            "task_hash": "09fd939f2fa9b7456de5f4e8"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "d46479ef57093b4253ca3b51"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "8e2f51cd397971ca3c299333"
+          },
+          {
+            "alpha_difference": -0.06892511473016083,
+            "task_hash": "c76f9e81405302f20a4c7ecf"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "09b5e800ef624ee41271e805"
+          },
+          {
+            "alpha_difference": -0.06317978478522612,
+            "task_hash": "88a7016ac384665d42efb70c"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "2c46f38a647060e3a0f1aeeb"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "1362cb32c4a8827d8bee382e"
+          },
+          {
+            "alpha_difference": -0.021765463605569746,
+            "task_hash": "10ba0bbb9ec6f962c91f0875"
+          },
+          {
+            "alpha_difference": -0.023396642871840623,
+            "task_hash": "5ab0ff1214390c38b40ea8b6"
+          },
+          {
+            "alpha_difference": 0.02038079845809504,
+            "task_hash": "f3b7a8e445cd0d814fd0d00b"
+          },
+          {
+            "alpha_difference": -0.00780633830716615,
+            "task_hash": "6b39c42e35615587f1540dde"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "9816cc49509c019751f823be"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "ba8609191ae5ff79da30f134"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "2f563671f9c86cce1bc2d2f3"
+          },
+          {
+            "alpha_difference": 0.07313419283124056,
+            "task_hash": "442a1310ff0f33fa9ddbaecf"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "da521649a8649063e43b3971"
+          },
+          {
+            "alpha_difference": 0.09292022537783917,
+            "task_hash": "3b906e4f2e958aaab883e84c"
+          },
+          {
+            "alpha_difference": -0.0178059163896076,
+            "task_hash": "fa75593c793f192bd708670b"
+          }
+        ],
+        "planned_denominator": 60,
+        "time_blocks": 16,
+        "top3_absolute_delta_share": 0.2871038836638875,
+        "win_loss_tie": {
+          "declined": 14,
+          "improved": 22,
+          "tied": 22
+        }
+      },
+      "T2-T0": {
+        "bootstrap_95_ci": [
+          -0.0047203191330960105,
+          0.014695366567786682
+        ],
+        "bootstrap_draws": 2000,
+        "bootstrap_seed": 42031,
+        "common_successful_tasks": 60,
+        "comparison": "T2-T0",
+        "excluded_tasks": 0,
+        "full_plan_alpha_sum_difference_per_task": 0.005078012308499626,
+        "full_plan_note": "Sensitivity analysis assumes zero Alpha for failed tasks; primary inference uses common successful tasks",
+        "leave_one_task_out_mean_range": [
+          0.0028104652694184236,
+          0.0075005248808525295
+        ],
+        "mean_alpha_difference": 0.005078012308499626,
+        "median_alpha_difference": 0.0,
+        "paired_deltas": [
+          {
+            "alpha_difference": -0.007819151305966665,
+            "task_hash": "05bf6c10fd78bffde307333a"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "1ef90caa501dd6d9ab763e7c"
+          },
+          {
+            "alpha_difference": 0.13886328761429056,
+            "task_hash": "9e3cb984687bbff0dfc95cc8"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "27324ac0f98811729585c51a"
+          },
+          {
+            "alpha_difference": -0.009239631813024007,
+            "task_hash": "8417aafdec47dd627ea668e4"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "3dc06fe90d10692c58a66ae9"
+          },
+          {
+            "alpha_difference": -0.016576877642337506,
+            "task_hash": "26c4475af7c59ca7118e356a"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "513335624d231e6247c67ab1"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "edc73e2e4e37c0e96069ee9c"
+          },
+          {
+            "alpha_difference": -0.05741587376795709,
+            "task_hash": "dae504c9f1dfed291e09e589"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "1f3191cecbaeac5dfe353326"
+          },
+          {
+            "alpha_difference": 0.016853672320500834,
+            "task_hash": "3b9b4fbfb46df17edc312b85"
+          },
+          {
+            "alpha_difference": 0.007796647666910461,
+            "task_hash": "26501afc71d7b95ac4a42324"
+          },
+          {
+            "alpha_difference": 0.0813195657474356,
+            "task_hash": "0b83cdc542454089bd3afe19"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "ede5911f543bd94e56695f53"
+          },
+          {
+            "alpha_difference": -0.03624353118949797,
+            "task_hash": "c826dd105d9f97e1b2d98007"
+          },
+          {
+            "alpha_difference": 0.009101010769649753,
+            "task_hash": "9f84d48acaecab27afc7144b"
+          },
+          {
+            "alpha_difference": 0.011761215751110554,
+            "task_hash": "86cc507904616d0e10548def"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "9efc6f693e52b78c7b3ef2af"
+          },
+          {
+            "alpha_difference": -0.01733278252678072,
+            "task_hash": "66291ff33c2d84eb33ad85e6"
+          },
+          {
+            "alpha_difference": 0.02014323807276419,
+            "task_hash": "4514784e253359fc0a5457a2"
+          },
+          {
+            "alpha_difference": 0.02258928764979784,
+            "task_hash": "567dbbc17304a020dd5a4f6d"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "f45f11f64806d78e51e369d1"
+          },
+          {
+            "alpha_difference": -0.07369391938686398,
+            "task_hash": "6f9825234c0cd69b629364fa"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "4888dd0ba5ebdd4452dc6e69"
+          },
+          {
+            "alpha_difference": 0.012791203147512142,
+            "task_hash": "c3d00fd2b0522f2a91fde729"
+          },
+          {
+            "alpha_difference": 0.012411864515306181,
+            "task_hash": "ef87dbc7b615da80d74c2c30"
+          },
+          {
+            "alpha_difference": 0.02279014929529022,
+            "task_hash": "254d491e740b164a46daab34"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "5ba17f258c14976680a87107"
+          },
+          {
+            "alpha_difference": 0.01003795350937775,
+            "task_hash": "4986d4f0ee04f99c5b952e27"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "ee314616cc9e2629f41c4158"
+          },
+          {
+            "alpha_difference": 0.05383485535624588,
+            "task_hash": "9191d3e975adb4807f33574d"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "8e33831b1fa6aad10c997be6"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "fc9dd123a9428672336a6d43"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "58abdfc4c26f5029c05f191d"
+          },
+          {
+            "alpha_difference": 0.05095117277538452,
+            "task_hash": "68b30cf59a20571ea86275b1"
+          },
+          {
+            "alpha_difference": -0.012154341366558241,
+            "task_hash": "c4a806078d2d57cf70977d59"
+          },
+          {
+            "alpha_difference": 0.0003101744830495967,
+            "task_hash": "034e00387fe502bc301e945a"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "8b117517b50c294078664cd1"
+          },
+          {
+            "alpha_difference": 0.044794801839981635,
+            "task_hash": "7e2126469d8353a6c57ccf53"
+          },
+          {
+            "alpha_difference": 0.024819020408860193,
+            "task_hash": "e8225b11bf2be642228495f9"
+          },
+          {
+            "alpha_difference": 0.032955400781609634,
+            "task_hash": "09fd939f2fa9b7456de5f4e8"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "d46479ef57093b4253ca3b51"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "8e2f51cd397971ca3c299333"
+          },
+          {
+            "alpha_difference": -0.13785022946032166,
+            "task_hash": "c76f9e81405302f20a4c7ecf"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "09b5e800ef624ee41271e805"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "88a7016ac384665d42efb70c"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "2c46f38a647060e3a0f1aeeb"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "1362cb32c4a8827d8bee382e"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "10ba0bbb9ec6f962c91f0875"
+          },
+          {
+            "alpha_difference": -0.023396642871840623,
+            "task_hash": "5ab0ff1214390c38b40ea8b6"
+          },
+          {
+            "alpha_difference": 0.02038079845809504,
+            "task_hash": "f3b7a8e445cd0d814fd0d00b"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "6b39c42e35615587f1540dde"
+          },
+          {
+            "alpha_difference": 0.016254989192216907,
+            "task_hash": "9816cc49509c019751f823be"
+          },
+          {
+            "alpha_difference": -0.0626050913337356,
+            "task_hash": "ba8609191ae5ff79da30f134"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "2f563671f9c86cce1bc2d2f3"
+          },
+          {
+            "alpha_difference": 0.07313419283124056,
+            "task_hash": "442a1310ff0f33fa9ddbaecf"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "da521649a8649063e43b3971"
+          },
+          {
+            "alpha_difference": 0.09292022537783917,
+            "task_hash": "3b906e4f2e958aaab883e84c"
+          },
+          {
+            "alpha_difference": -0.0178059163896076,
+            "task_hash": "fa75593c793f192bd708670b"
+          }
+        ],
+        "planned_denominator": 60,
+        "time_blocks": 16,
+        "top3_absolute_delta_share": 0.29595590077796774,
+        "win_loss_tie": {
+          "declined": 12,
+          "improved": 22,
+          "tied": 26
+        }
+      },
+      "T2-T1": {
+        "bootstrap_95_ci": [
+          -0.004971206828013552,
+          0.004476484656527911
+        ],
+        "bootstrap_draws": 2000,
+        "bootstrap_seed": 42031,
+        "common_successful_tasks": 58,
+        "comparison": "T2-T1",
+        "excluded_tasks": 2,
+        "full_plan_alpha_sum_difference_per_task": -0.00018600194011795986,
+        "full_plan_note": "Sensitivity analysis assumes zero Alpha for failed tasks; primary inference uses common successful tasks",
+        "leave_one_task_out_mean_range": [
+          -0.0013042087928474336,
+          0.0010134210232119866
+        ],
+        "mean_alpha_difference": -0.00019241580012202745,
+        "median_alpha_difference": 0.0,
+        "paired_deltas": [
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "05bf6c10fd78bffde307333a"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "1ef90caa501dd6d9ab763e7c"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "9e3cb984687bbff0dfc95cc8"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "27324ac0f98811729585c51a"
+          },
+          {
+            "alpha_difference": -0.009239631813024007,
+            "task_hash": "8417aafdec47dd627ea668e4"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "3dc06fe90d10692c58a66ae9"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "26c4475af7c59ca7118e356a"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "513335624d231e6247c67ab1"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "edc73e2e4e37c0e96069ee9c"
+          },
+          {
+            "alpha_difference": 0.05741587376795709,
+            "task_hash": "dae504c9f1dfed291e09e589"
+          },
+          {
+            "alpha_difference": 0.008571517048243882,
+            "task_hash": "1f3191cecbaeac5dfe353326"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "3b9b4fbfb46df17edc312b85"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "26501afc71d7b95ac4a42324"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "0b83cdc542454089bd3afe19"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "ede5911f543bd94e56695f53"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "c826dd105d9f97e1b2d98007"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "9f84d48acaecab27afc7144b"
+          },
+          {
+            "alpha_difference": 0.011761215751110554,
+            "task_hash": "86cc507904616d0e10548def"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "9efc6f693e52b78c7b3ef2af"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "66291ff33c2d84eb33ad85e6"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "4514784e253359fc0a5457a2"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "567dbbc17304a020dd5a4f6d"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "f45f11f64806d78e51e369d1"
+          },
+          {
+            "alpha_difference": -0.04052226296897221,
+            "task_hash": "4888dd0ba5ebdd4452dc6e69"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "c3d00fd2b0522f2a91fde729"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "ef87dbc7b615da80d74c2c30"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "254d491e740b164a46daab34"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "5ba17f258c14976680a87107"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "4986d4f0ee04f99c5b952e27"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "ee314616cc9e2629f41c4158"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "9191d3e975adb4807f33574d"
+          },
+          {
+            "alpha_difference": -0.0312623090688916,
+            "task_hash": "8e33831b1fa6aad10c997be6"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "fc9dd123a9428672336a6d43"
+          },
+          {
+            "alpha_difference": 0.014861647116871657,
+            "task_hash": "58abdfc4c26f5029c05f191d"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "68b30cf59a20571ea86275b1"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "c4a806078d2d57cf70977d59"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "034e00387fe502bc301e945a"
+          },
+          {
+            "alpha_difference": -0.00022253606665545433,
+            "task_hash": "8b117517b50c294078664cd1"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "e8225b11bf2be642228495f9"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "09fd939f2fa9b7456de5f4e8"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "d46479ef57093b4253ca3b51"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "8e2f51cd397971ca3c299333"
+          },
+          {
+            "alpha_difference": -0.06892511473016083,
+            "task_hash": "c76f9e81405302f20a4c7ecf"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "09b5e800ef624ee41271e805"
+          },
+          {
+            "alpha_difference": 0.06317978478522612,
+            "task_hash": "88a7016ac384665d42efb70c"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "2c46f38a647060e3a0f1aeeb"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "1362cb32c4a8827d8bee382e"
+          },
+          {
+            "alpha_difference": 0.021765463605569746,
+            "task_hash": "10ba0bbb9ec6f962c91f0875"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "5ab0ff1214390c38b40ea8b6"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "f3b7a8e445cd0d814fd0d00b"
+          },
+          {
+            "alpha_difference": 0.00780633830716615,
+            "task_hash": "6b39c42e35615587f1540dde"
+          },
+          {
+            "alpha_difference": 0.016254989192216907,
+            "task_hash": "9816cc49509c019751f823be"
+          },
+          {
+            "alpha_difference": -0.0626050913337356,
+            "task_hash": "ba8609191ae5ff79da30f134"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "2f563671f9c86cce1bc2d2f3"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "442a1310ff0f33fa9ddbaecf"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "da521649a8649063e43b3971"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "3b906e4f2e958aaab883e84c"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "fa75593c793f192bd708670b"
+          }
+        ],
+        "planned_denominator": 60,
+        "time_blocks": 16,
+        "top3_absolute_delta_share": 0.46986707410836365,
+        "win_loss_tie": {
+          "declined": 6,
+          "improved": 8,
+          "tied": 44
+        }
+      }
+    },
+    "development_80": {
+      "T1-T0": {
+        "bootstrap_95_ci": [
+          -0.003481455688876082,
+          0.014923063974054778
+        ],
+        "bootstrap_draws": 2000,
+        "bootstrap_seed": 42031,
+        "common_successful_tasks": 78,
+        "comparison": "T1-T0",
+        "excluded_tasks": 2,
+        "full_plan_alpha_sum_difference_per_task": 0.0054761120221863985,
+        "full_plan_note": "Sensitivity analysis assumes zero Alpha for failed tasks; primary inference uses common successful tasks",
+        "leave_one_task_out_mean_range": [
+          0.004261360931266281,
+          0.007556101647502706
+        ],
+        "mean_alpha_difference": 0.005987026657971721,
+        "median_alpha_difference": 0.0,
+        "paired_deltas": [
+          {
+            "alpha_difference": -0.007819151305966665,
+            "task_hash": "05bf6c10fd78bffde307333a"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "c46077cda9a2afe21cef6a51"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "1ef90caa501dd6d9ab763e7c"
+          },
+          {
+            "alpha_difference": 0.13886328761429056,
+            "task_hash": "9e3cb984687bbff0dfc95cc8"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "27324ac0f98811729585c51a"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "8417aafdec47dd627ea668e4"
+          },
+          {
+            "alpha_difference": 0.032495717673259206,
+            "task_hash": "b13b59169f16e5dbad9ac433"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "3dc06fe90d10692c58a66ae9"
+          },
+          {
+            "alpha_difference": -0.016576877642337506,
+            "task_hash": "26c4475af7c59ca7118e356a"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "513335624d231e6247c67ab1"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "edc73e2e4e37c0e96069ee9c"
+          },
+          {
+            "alpha_difference": -0.11483174753591419,
+            "task_hash": "dae504c9f1dfed291e09e589"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "4641aa6be456250f743eefea"
+          },
+          {
+            "alpha_difference": -0.008571517048243882,
+            "task_hash": "1f3191cecbaeac5dfe353326"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "ca67a256c0d32b479ff3be47"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "71f54662f0403131ec816234"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "ceaae0cd91ed0d9ecd8fac45"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "3348cbeb50fedef208bdfdd7"
+          },
+          {
+            "alpha_difference": 0.016853672320500834,
+            "task_hash": "3b9b4fbfb46df17edc312b85"
+          },
+          {
+            "alpha_difference": 0.007796647666910461,
+            "task_hash": "26501afc71d7b95ac4a42324"
+          },
+          {
+            "alpha_difference": 0.0813195657474356,
+            "task_hash": "0b83cdc542454089bd3afe19"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "ede5911f543bd94e56695f53"
+          },
+          {
+            "alpha_difference": 0.012863534008595967,
+            "task_hash": "f313a884fc963a018dbb1002"
+          },
+          {
+            "alpha_difference": -0.03624353118949797,
+            "task_hash": "c826dd105d9f97e1b2d98007"
+          },
+          {
+            "alpha_difference": 0.009101010769649753,
+            "task_hash": "9f84d48acaecab27afc7144b"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "86cc507904616d0e10548def"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "9efc6f693e52b78c7b3ef2af"
+          },
+          {
+            "alpha_difference": -0.01733278252678072,
+            "task_hash": "66291ff33c2d84eb33ad85e6"
+          },
+          {
+            "alpha_difference": 0.02014323807276419,
+            "task_hash": "4514784e253359fc0a5457a2"
+          },
+          {
+            "alpha_difference": 0.02258928764979784,
+            "task_hash": "567dbbc17304a020dd5a4f6d"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "f45f11f64806d78e51e369d1"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "ddd1584e14bbbe6d5c037658"
+          },
+          {
+            "alpha_difference": 0.04052226296897221,
+            "task_hash": "4888dd0ba5ebdd4452dc6e69"
+          },
+          {
+            "alpha_difference": 0.012791203147512142,
+            "task_hash": "c3d00fd2b0522f2a91fde729"
+          },
+          {
+            "alpha_difference": 0.012411864515306181,
+            "task_hash": "ef87dbc7b615da80d74c2c30"
+          },
+          {
+            "alpha_difference": 0.02279014929529022,
+            "task_hash": "254d491e740b164a46daab34"
+          },
+          {
+            "alpha_difference": 0.09142244430393776,
+            "task_hash": "190eca27466f5ca8943a1130"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "5ba17f258c14976680a87107"
+          },
+          {
+            "alpha_difference": 0.01003795350937775,
+            "task_hash": "4986d4f0ee04f99c5b952e27"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "277f00a8bfc0c28fd0f2fe22"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "ee314616cc9e2629f41c4158"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "e5d78fed39be1f220bcce1e5"
+          },
+          {
+            "alpha_difference": 0.05383485535624588,
+            "task_hash": "9191d3e975adb4807f33574d"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "0ce20cc9f5688197569bc06e"
+          },
+          {
+            "alpha_difference": 0.0312623090688916,
+            "task_hash": "8e33831b1fa6aad10c997be6"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "fc9dd123a9428672336a6d43"
+          },
+          {
+            "alpha_difference": -0.014861647116871657,
+            "task_hash": "58abdfc4c26f5029c05f191d"
+          },
+          {
+            "alpha_difference": 0.05095117277538452,
+            "task_hash": "68b30cf59a20571ea86275b1"
+          },
+          {
+            "alpha_difference": -0.012154341366558241,
+            "task_hash": "c4a806078d2d57cf70977d59"
+          },
+          {
+            "alpha_difference": 0.0003101744830495967,
+            "task_hash": "034e00387fe502bc301e945a"
+          },
+          {
+            "alpha_difference": 0.00022253606665545433,
+            "task_hash": "8b117517b50c294078664cd1"
+          },
+          {
+            "alpha_difference": 0.024819020408860193,
+            "task_hash": "e8225b11bf2be642228495f9"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "c7a06329f85d8c6d2ec7f259"
+          },
+          {
+            "alpha_difference": 0.032955400781609634,
+            "task_hash": "09fd939f2fa9b7456de5f4e8"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "d46479ef57093b4253ca3b51"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "8e2f51cd397971ca3c299333"
+          },
+          {
+            "alpha_difference": -0.06892511473016083,
+            "task_hash": "c76f9e81405302f20a4c7ecf"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "ef46c01f6a02d12ecf42919f"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "d07f1116571c11a501836184"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "09b5e800ef624ee41271e805"
+          },
+          {
+            "alpha_difference": -0.005637603124379664,
+            "task_hash": "04eed059e4727d75d0669a96"
+          },
+          {
+            "alpha_difference": -0.06317978478522612,
+            "task_hash": "88a7016ac384665d42efb70c"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "2c46f38a647060e3a0f1aeeb"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "1362cb32c4a8827d8bee382e"
+          },
+          {
+            "alpha_difference": -0.021765463605569746,
+            "task_hash": "10ba0bbb9ec6f962c91f0875"
+          },
+          {
+            "alpha_difference": -0.023396642871840623,
+            "task_hash": "5ab0ff1214390c38b40ea8b6"
+          },
+          {
+            "alpha_difference": 0.02038079845809504,
+            "task_hash": "f3b7a8e445cd0d814fd0d00b"
+          },
+          {
+            "alpha_difference": -0.00780633830716615,
+            "task_hash": "6b39c42e35615587f1540dde"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "9816cc49509c019751f823be"
+          },
+          {
+            "alpha_difference": -0.02060620186370532,
+            "task_hash": "f3f3e51c9e066c4df878828e"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "ba8609191ae5ff79da30f134"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "2f563671f9c86cce1bc2d2f3"
+          },
+          {
+            "alpha_difference": 0.011710215860148754,
+            "task_hash": "1643f0c739eb59ed468f5826"
+          },
+          {
+            "alpha_difference": 0.07313419283124056,
+            "task_hash": "442a1310ff0f33fa9ddbaecf"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "da521649a8649063e43b3971"
+          },
+          {
+            "alpha_difference": 0.09292022537783917,
+            "task_hash": "3b906e4f2e958aaab883e84c"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "fcff90ec5116da8c07f2cd09"
+          },
+          {
+            "alpha_difference": -0.0178059163896076,
+            "task_hash": "fa75593c793f192bd708670b"
+          }
+        ],
+        "planned_denominator": 80,
+        "time_blocks": 16,
+        "top3_absolute_delta_share": 0.2508038321304497,
+        "win_loss_tie": {
+          "declined": 16,
+          "improved": 26,
+          "tied": 36
+        }
+      },
+      "T2-T0": {
+        "bootstrap_95_ci": [
+          -0.0027572330545103108,
+          0.013990058420475673
+        ],
+        "bootstrap_draws": 2000,
+        "bootstrap_seed": 42031,
+        "common_successful_tasks": 80,
+        "comparison": "T2-T0",
+        "excluded_tasks": 0,
+        "full_plan_alpha_sum_difference_per_task": 0.005874782240949836,
+        "full_plan_note": "Sensitivity analysis assumes zero Alpha for failed tasks; primary inference uses common successful tasks",
+        "leave_one_task_out_mean_range": [
+          0.004191383438755649,
+          0.007694086186535551
+        ],
+        "mean_alpha_difference": 0.005874782240949836,
+        "median_alpha_difference": 0.0,
+        "paired_deltas": [
+          {
+            "alpha_difference": -0.007819151305966665,
+            "task_hash": "05bf6c10fd78bffde307333a"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "c46077cda9a2afe21cef6a51"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "1ef90caa501dd6d9ab763e7c"
+          },
+          {
+            "alpha_difference": 0.13886328761429056,
+            "task_hash": "9e3cb984687bbff0dfc95cc8"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "27324ac0f98811729585c51a"
+          },
+          {
+            "alpha_difference": -0.009239631813024007,
+            "task_hash": "8417aafdec47dd627ea668e4"
+          },
+          {
+            "alpha_difference": 0.032495717673259206,
+            "task_hash": "b13b59169f16e5dbad9ac433"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "3dc06fe90d10692c58a66ae9"
+          },
+          {
+            "alpha_difference": -0.016576877642337506,
+            "task_hash": "26c4475af7c59ca7118e356a"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "513335624d231e6247c67ab1"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "edc73e2e4e37c0e96069ee9c"
+          },
+          {
+            "alpha_difference": -0.05741587376795709,
+            "task_hash": "dae504c9f1dfed291e09e589"
+          },
+          {
+            "alpha_difference": -0.039117088222684226,
+            "task_hash": "4641aa6be456250f743eefea"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "1f3191cecbaeac5dfe353326"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "ca67a256c0d32b479ff3be47"
+          },
+          {
+            "alpha_difference": 0.06850484338250373,
+            "task_hash": "71f54662f0403131ec816234"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "ceaae0cd91ed0d9ecd8fac45"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "3348cbeb50fedef208bdfdd7"
+          },
+          {
+            "alpha_difference": 0.016853672320500834,
+            "task_hash": "3b9b4fbfb46df17edc312b85"
+          },
+          {
+            "alpha_difference": 0.007796647666910461,
+            "task_hash": "26501afc71d7b95ac4a42324"
+          },
+          {
+            "alpha_difference": 0.0813195657474356,
+            "task_hash": "0b83cdc542454089bd3afe19"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "ede5911f543bd94e56695f53"
+          },
+          {
+            "alpha_difference": 0.012863534008595967,
+            "task_hash": "f313a884fc963a018dbb1002"
+          },
+          {
+            "alpha_difference": -0.03624353118949797,
+            "task_hash": "c826dd105d9f97e1b2d98007"
+          },
+          {
+            "alpha_difference": 0.009101010769649753,
+            "task_hash": "9f84d48acaecab27afc7144b"
+          },
+          {
+            "alpha_difference": 0.011761215751110554,
+            "task_hash": "86cc507904616d0e10548def"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "9efc6f693e52b78c7b3ef2af"
+          },
+          {
+            "alpha_difference": -0.01733278252678072,
+            "task_hash": "66291ff33c2d84eb33ad85e6"
+          },
+          {
+            "alpha_difference": 0.02014323807276419,
+            "task_hash": "4514784e253359fc0a5457a2"
+          },
+          {
+            "alpha_difference": 0.02258928764979784,
+            "task_hash": "567dbbc17304a020dd5a4f6d"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "f45f11f64806d78e51e369d1"
+          },
+          {
+            "alpha_difference": -0.07369391938686398,
+            "task_hash": "6f9825234c0cd69b629364fa"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "ddd1584e14bbbe6d5c037658"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "4888dd0ba5ebdd4452dc6e69"
+          },
+          {
+            "alpha_difference": 0.012791203147512142,
+            "task_hash": "c3d00fd2b0522f2a91fde729"
+          },
+          {
+            "alpha_difference": 0.012411864515306181,
+            "task_hash": "ef87dbc7b615da80d74c2c30"
+          },
+          {
+            "alpha_difference": 0.02279014929529022,
+            "task_hash": "254d491e740b164a46daab34"
+          },
+          {
+            "alpha_difference": 0.09142244430393776,
+            "task_hash": "190eca27466f5ca8943a1130"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "5ba17f258c14976680a87107"
+          },
+          {
+            "alpha_difference": 0.01003795350937775,
+            "task_hash": "4986d4f0ee04f99c5b952e27"
+          },
+          {
+            "alpha_difference": -0.029286685417493796,
+            "task_hash": "277f00a8bfc0c28fd0f2fe22"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "ee314616cc9e2629f41c4158"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "e5d78fed39be1f220bcce1e5"
+          },
+          {
+            "alpha_difference": 0.05383485535624588,
+            "task_hash": "9191d3e975adb4807f33574d"
+          },
+          {
+            "alpha_difference": 0.04295266416582688,
+            "task_hash": "0ce20cc9f5688197569bc06e"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "8e33831b1fa6aad10c997be6"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "fc9dd123a9428672336a6d43"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "58abdfc4c26f5029c05f191d"
+          },
+          {
+            "alpha_difference": 0.05095117277538452,
+            "task_hash": "68b30cf59a20571ea86275b1"
+          },
+          {
+            "alpha_difference": -0.012154341366558241,
+            "task_hash": "c4a806078d2d57cf70977d59"
+          },
+          {
+            "alpha_difference": 0.0003101744830495967,
+            "task_hash": "034e00387fe502bc301e945a"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "8b117517b50c294078664cd1"
+          },
+          {
+            "alpha_difference": 0.044794801839981635,
+            "task_hash": "7e2126469d8353a6c57ccf53"
+          },
+          {
+            "alpha_difference": 0.024819020408860193,
+            "task_hash": "e8225b11bf2be642228495f9"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "c7a06329f85d8c6d2ec7f259"
+          },
+          {
+            "alpha_difference": 0.032955400781609634,
+            "task_hash": "09fd939f2fa9b7456de5f4e8"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "d46479ef57093b4253ca3b51"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "8e2f51cd397971ca3c299333"
+          },
+          {
+            "alpha_difference": -0.13785022946032166,
+            "task_hash": "c76f9e81405302f20a4c7ecf"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "ef46c01f6a02d12ecf42919f"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "d07f1116571c11a501836184"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "09b5e800ef624ee41271e805"
+          },
+          {
+            "alpha_difference": -0.005637603124379664,
+            "task_hash": "04eed059e4727d75d0669a96"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "88a7016ac384665d42efb70c"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "2c46f38a647060e3a0f1aeeb"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "1362cb32c4a8827d8bee382e"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "10ba0bbb9ec6f962c91f0875"
+          },
+          {
+            "alpha_difference": -0.023396642871840623,
+            "task_hash": "5ab0ff1214390c38b40ea8b6"
+          },
+          {
+            "alpha_difference": 0.02038079845809504,
+            "task_hash": "f3b7a8e445cd0d814fd0d00b"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "6b39c42e35615587f1540dde"
+          },
+          {
+            "alpha_difference": 0.016254989192216907,
+            "task_hash": "9816cc49509c019751f823be"
+          },
+          {
+            "alpha_difference": -0.02060620186370532,
+            "task_hash": "f3f3e51c9e066c4df878828e"
+          },
+          {
+            "alpha_difference": -0.0626050913337356,
+            "task_hash": "ba8609191ae5ff79da30f134"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "2f563671f9c86cce1bc2d2f3"
+          },
+          {
+            "alpha_difference": 0.011710215860148754,
+            "task_hash": "1643f0c739eb59ed468f5826"
+          },
+          {
+            "alpha_difference": 0.07313419283124056,
+            "task_hash": "442a1310ff0f33fa9ddbaecf"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "da521649a8649063e43b3971"
+          },
+          {
+            "alpha_difference": 0.09292022537783917,
+            "task_hash": "3b906e4f2e958aaab883e84c"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "fcff90ec5116da8c07f2cd09"
+          },
+          {
+            "alpha_difference": -0.0178059163896076,
+            "task_hash": "fa75593c793f192bd708670b"
+          }
+        ],
+        "planned_denominator": 80,
+        "time_blocks": 16,
+        "top3_absolute_delta_share": 0.2305102617764098,
+        "win_loss_tie": {
+          "declined": 16,
+          "improved": 28,
+          "tied": 36
+        }
+      },
+      "T2-T1": {
+        "bootstrap_95_ci": [
+          -0.003260332240287051,
+          0.004230763322268991
+        ],
+        "bootstrap_draws": 2000,
+        "bootstrap_seed": 42031,
+        "common_successful_tasks": 78,
+        "comparison": "T2-T1",
+        "excluded_tasks": 2,
+        "full_plan_alpha_sum_difference_per_task": 0.0003986702187634375,
+        "full_plan_note": "Sensitivity analysis assumes zero Alpha for failed tasks; primary inference uses common successful tasks",
+        "leave_one_task_out_mean_range": [
+          -0.0004754704659925809,
+          0.0013093341848212446
+        ],
+        "mean_alpha_difference": 0.0004088925320650641,
+        "median_alpha_difference": 0.0,
+        "paired_deltas": [
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "05bf6c10fd78bffde307333a"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "c46077cda9a2afe21cef6a51"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "1ef90caa501dd6d9ab763e7c"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "9e3cb984687bbff0dfc95cc8"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "27324ac0f98811729585c51a"
+          },
+          {
+            "alpha_difference": -0.009239631813024007,
+            "task_hash": "8417aafdec47dd627ea668e4"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "b13b59169f16e5dbad9ac433"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "3dc06fe90d10692c58a66ae9"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "26c4475af7c59ca7118e356a"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "513335624d231e6247c67ab1"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "edc73e2e4e37c0e96069ee9c"
+          },
+          {
+            "alpha_difference": 0.05741587376795709,
+            "task_hash": "dae504c9f1dfed291e09e589"
+          },
+          {
+            "alpha_difference": -0.039117088222684226,
+            "task_hash": "4641aa6be456250f743eefea"
+          },
+          {
+            "alpha_difference": 0.008571517048243882,
+            "task_hash": "1f3191cecbaeac5dfe353326"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "ca67a256c0d32b479ff3be47"
+          },
+          {
+            "alpha_difference": 0.06850484338250373,
+            "task_hash": "71f54662f0403131ec816234"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "ceaae0cd91ed0d9ecd8fac45"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "3348cbeb50fedef208bdfdd7"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "3b9b4fbfb46df17edc312b85"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "26501afc71d7b95ac4a42324"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "0b83cdc542454089bd3afe19"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "ede5911f543bd94e56695f53"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "f313a884fc963a018dbb1002"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "c826dd105d9f97e1b2d98007"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "9f84d48acaecab27afc7144b"
+          },
+          {
+            "alpha_difference": 0.011761215751110554,
+            "task_hash": "86cc507904616d0e10548def"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "9efc6f693e52b78c7b3ef2af"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "66291ff33c2d84eb33ad85e6"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "4514784e253359fc0a5457a2"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "567dbbc17304a020dd5a4f6d"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "f45f11f64806d78e51e369d1"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "ddd1584e14bbbe6d5c037658"
+          },
+          {
+            "alpha_difference": -0.04052226296897221,
+            "task_hash": "4888dd0ba5ebdd4452dc6e69"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "c3d00fd2b0522f2a91fde729"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "ef87dbc7b615da80d74c2c30"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "254d491e740b164a46daab34"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "190eca27466f5ca8943a1130"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "5ba17f258c14976680a87107"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "4986d4f0ee04f99c5b952e27"
+          },
+          {
+            "alpha_difference": -0.029286685417493796,
+            "task_hash": "277f00a8bfc0c28fd0f2fe22"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "ee314616cc9e2629f41c4158"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "e5d78fed39be1f220bcce1e5"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "9191d3e975adb4807f33574d"
+          },
+          {
+            "alpha_difference": 0.04295266416582688,
+            "task_hash": "0ce20cc9f5688197569bc06e"
+          },
+          {
+            "alpha_difference": -0.0312623090688916,
+            "task_hash": "8e33831b1fa6aad10c997be6"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "fc9dd123a9428672336a6d43"
+          },
+          {
+            "alpha_difference": 0.014861647116871657,
+            "task_hash": "58abdfc4c26f5029c05f191d"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "68b30cf59a20571ea86275b1"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "c4a806078d2d57cf70977d59"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "034e00387fe502bc301e945a"
+          },
+          {
+            "alpha_difference": -0.00022253606665545433,
+            "task_hash": "8b117517b50c294078664cd1"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "e8225b11bf2be642228495f9"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "c7a06329f85d8c6d2ec7f259"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "09fd939f2fa9b7456de5f4e8"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "d46479ef57093b4253ca3b51"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "8e2f51cd397971ca3c299333"
+          },
+          {
+            "alpha_difference": -0.06892511473016083,
+            "task_hash": "c76f9e81405302f20a4c7ecf"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "ef46c01f6a02d12ecf42919f"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "d07f1116571c11a501836184"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "09b5e800ef624ee41271e805"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "04eed059e4727d75d0669a96"
+          },
+          {
+            "alpha_difference": 0.06317978478522612,
+            "task_hash": "88a7016ac384665d42efb70c"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "2c46f38a647060e3a0f1aeeb"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "1362cb32c4a8827d8bee382e"
+          },
+          {
+            "alpha_difference": 0.021765463605569746,
+            "task_hash": "10ba0bbb9ec6f962c91f0875"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "5ab0ff1214390c38b40ea8b6"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "f3b7a8e445cd0d814fd0d00b"
+          },
+          {
+            "alpha_difference": 0.00780633830716615,
+            "task_hash": "6b39c42e35615587f1540dde"
+          },
+          {
+            "alpha_difference": 0.016254989192216907,
+            "task_hash": "9816cc49509c019751f823be"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "f3f3e51c9e066c4df878828e"
+          },
+          {
+            "alpha_difference": -0.0626050913337356,
+            "task_hash": "ba8609191ae5ff79da30f134"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "2f563671f9c86cce1bc2d2f3"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "1643f0c739eb59ed468f5826"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "442a1310ff0f33fa9ddbaecf"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "da521649a8649063e43b3971"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "3b906e4f2e958aaab883e84c"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "fcff90ec5116da8c07f2cd09"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "fa75593c793f192bd708670b"
+          }
+        ],
+        "planned_denominator": 80,
+        "time_blocks": 16,
+        "top3_absolute_delta_share": 0.337581886129758,
+        "win_loss_tie": {
+          "declined": 8,
+          "improved": 10,
+          "tied": 60
+        }
+      }
+    },
+    "pilot_20": {
+      "T1-T0": {
+        "bootstrap_95_ci": [
+          -0.0013686132313163947,
+          0.016598774556584452
+        ],
+        "bootstrap_draws": 2000,
+        "bootstrap_seed": 42031,
+        "common_successful_tasks": 20,
+        "comparison": "T1-T0",
+        "excluded_tasks": 0,
+        "full_plan_alpha_sum_difference_per_task": 0.006112405342892835,
+        "full_plan_note": "Sensitivity analysis assumes zero Alpha for failed tasks; primary inference uses common successful tasks",
+        "leave_one_task_out_mean_range": [
+          0.0016224032923115232,
+          0.007518647827450632
+        ],
+        "mean_alpha_difference": 0.006112405342892835,
+        "median_alpha_difference": 0.0,
+        "paired_deltas": [
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "c46077cda9a2afe21cef6a51"
+          },
+          {
+            "alpha_difference": 0.032495717673259206,
+            "task_hash": "b13b59169f16e5dbad9ac433"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "4641aa6be456250f743eefea"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "ca67a256c0d32b479ff3be47"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "71f54662f0403131ec816234"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "ceaae0cd91ed0d9ecd8fac45"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "3348cbeb50fedef208bdfdd7"
+          },
+          {
+            "alpha_difference": 0.012863534008595967,
+            "task_hash": "f313a884fc963a018dbb1002"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "ddd1584e14bbbe6d5c037658"
+          },
+          {
+            "alpha_difference": 0.09142244430393776,
+            "task_hash": "190eca27466f5ca8943a1130"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "277f00a8bfc0c28fd0f2fe22"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "e5d78fed39be1f220bcce1e5"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "0ce20cc9f5688197569bc06e"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "c7a06329f85d8c6d2ec7f259"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "ef46c01f6a02d12ecf42919f"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "d07f1116571c11a501836184"
+          },
+          {
+            "alpha_difference": -0.005637603124379664,
+            "task_hash": "04eed059e4727d75d0669a96"
+          },
+          {
+            "alpha_difference": -0.02060620186370532,
+            "task_hash": "f3f3e51c9e066c4df878828e"
+          },
+          {
+            "alpha_difference": 0.011710215860148754,
+            "task_hash": "1643f0c739eb59ed468f5826"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "fcff90ec5116da8c07f2cd09"
+          }
+        ],
+        "planned_denominator": 20,
+        "time_blocks": 12,
+        "top3_absolute_delta_share": 0.8271025893245355,
+        "win_loss_tie": {
+          "declined": 2,
+          "improved": 4,
+          "tied": 14
+        }
+      },
+      "T2-T0": {
+        "bootstrap_95_ci": [
+          -0.0049293148128935855,
+          0.019941469422257548
+        ],
+        "bootstrap_draws": 2000,
+        "bootstrap_seed": 42031,
+        "common_successful_tasks": 20,
+        "comparison": "T2-T0",
+        "excluded_tasks": 0,
+        "full_plan_alpha_sum_difference_per_task": 0.008265092038300465,
+        "full_plan_note": "Sensitivity analysis assumes zero Alpha for failed tasks; primary inference uses common successful tasks",
+        "leave_one_task_out_mean_range": [
+          0.0038883892874774493,
+          0.010758890999404922
+        ],
+        "mean_alpha_difference": 0.008265092038300465,
+        "median_alpha_difference": 0.0,
+        "paired_deltas": [
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "c46077cda9a2afe21cef6a51"
+          },
+          {
+            "alpha_difference": 0.032495717673259206,
+            "task_hash": "b13b59169f16e5dbad9ac433"
+          },
+          {
+            "alpha_difference": -0.039117088222684226,
+            "task_hash": "4641aa6be456250f743eefea"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "ca67a256c0d32b479ff3be47"
+          },
+          {
+            "alpha_difference": 0.06850484338250373,
+            "task_hash": "71f54662f0403131ec816234"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "ceaae0cd91ed0d9ecd8fac45"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "3348cbeb50fedef208bdfdd7"
+          },
+          {
+            "alpha_difference": 0.012863534008595967,
+            "task_hash": "f313a884fc963a018dbb1002"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "ddd1584e14bbbe6d5c037658"
+          },
+          {
+            "alpha_difference": 0.09142244430393776,
+            "task_hash": "190eca27466f5ca8943a1130"
+          },
+          {
+            "alpha_difference": -0.029286685417493796,
+            "task_hash": "277f00a8bfc0c28fd0f2fe22"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "e5d78fed39be1f220bcce1e5"
+          },
+          {
+            "alpha_difference": 0.04295266416582688,
+            "task_hash": "0ce20cc9f5688197569bc06e"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "c7a06329f85d8c6d2ec7f259"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "ef46c01f6a02d12ecf42919f"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "d07f1116571c11a501836184"
+          },
+          {
+            "alpha_difference": -0.005637603124379664,
+            "task_hash": "04eed059e4727d75d0669a96"
+          },
+          {
+            "alpha_difference": -0.02060620186370532,
+            "task_hash": "f3f3e51c9e066c4df878828e"
+          },
+          {
+            "alpha_difference": 0.011710215860148754,
+            "task_hash": "1643f0c739eb59ed468f5826"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "fcff90ec5116da8c07f2cd09"
+          }
+        ],
+        "planned_denominator": 20,
+        "time_blocks": 12,
+        "top3_absolute_delta_share": 0.572142327723189,
+        "win_loss_tie": {
+          "declined": 4,
+          "improved": 6,
+          "tied": 10
+        }
+      },
+      "T2-T1": {
+        "bootstrap_95_ci": [
+          -0.007200397225281897,
+          0.010797071415610766
+        ],
+        "bootstrap_draws": 2000,
+        "bootstrap_seed": 42031,
+        "common_successful_tasks": 20,
+        "comparison": "T2-T1",
+        "excluded_tasks": 0,
+        "full_plan_alpha_sum_difference_per_task": 0.0021526866954076295,
+        "full_plan_note": "Sensitivity analysis assumes zero Alpha for failed tasks; primary inference uses common successful tasks",
+        "leave_one_task_out_mean_range": [
+          -0.0013395320775974285,
+          0.004324780112149307
+        ],
+        "mean_alpha_difference": 0.0021526866954076295,
+        "median_alpha_difference": 0.0,
+        "paired_deltas": [
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "c46077cda9a2afe21cef6a51"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "b13b59169f16e5dbad9ac433"
+          },
+          {
+            "alpha_difference": -0.039117088222684226,
+            "task_hash": "4641aa6be456250f743eefea"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "ca67a256c0d32b479ff3be47"
+          },
+          {
+            "alpha_difference": 0.06850484338250373,
+            "task_hash": "71f54662f0403131ec816234"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "ceaae0cd91ed0d9ecd8fac45"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "3348cbeb50fedef208bdfdd7"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "f313a884fc963a018dbb1002"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "ddd1584e14bbbe6d5c037658"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "190eca27466f5ca8943a1130"
+          },
+          {
+            "alpha_difference": -0.029286685417493796,
+            "task_hash": "277f00a8bfc0c28fd0f2fe22"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "e5d78fed39be1f220bcce1e5"
+          },
+          {
+            "alpha_difference": 0.04295266416582688,
+            "task_hash": "0ce20cc9f5688197569bc06e"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "c7a06329f85d8c6d2ec7f259"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "ef46c01f6a02d12ecf42919f"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "d07f1116571c11a501836184"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "04eed059e4727d75d0669a96"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "f3f3e51c9e066c4df878828e"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "1643f0c739eb59ed468f5826"
+          },
+          {
+            "alpha_difference": 0.0,
+            "task_hash": "fcff90ec5116da8c07f2cd09"
+          }
+        ],
+        "planned_denominator": 20,
+        "time_blocks": 12,
+        "top3_absolute_delta_share": 0.8371707060909954,
+        "win_loss_tie": {
+          "declined": 2,
+          "improved": 2,
+          "tied": 16
+        }
+      }
+    }
+  },
+  "pilot_selected_arm": "T2",
+  "prediction_rows": 240,
+  "r2": {
+    "baseline": "16bdf71928bc8e5c80e143ceb915936b94538e7e",
+    "budget_audit_sha256": "bd60cd36d73f4a24adbde1bcad0562a8522a337bdfb48d2b0a6e47c438ba8827",
+    "development_total_usage": {
+      "ledger_charged_tokens": 791491,
+      "provider_confirmed_tokens": 776989,
+      "requests": 357,
+      "successful_requests": 355,
+      "unknown_usage_conservative_tokens": 14502
+    },
+    "fault_events_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical_timeouts": 2,
+    "pending_reservations": 0,
+    "policy_sha256": "6958d2ebef4574e58fb5d9702372745462855379ae823870d4624b706c87eb7c",
+    "r2_freeze_sha256": "77b7b72db6b6a063f97be8557f06993ea56b20feda5102f419774f3ffbd57d59",
+    "r2_terminal_rows": 80,
+    "r2_timeouts": 0,
+    "r2_usage": {
+      "ledger_charged_tokens": 562539,
+      "provider_confirmed_tokens": 562539,
+      "requests": 240,
+      "successful_requests": 240,
+      "unknown_usage_conservative_tokens": 0
+    }
+  },
+  "status": "complete",
+  "study": "Phase 3.2 V3 Development 80"
 }

@@ -1,0 +1,9 @@
+{
+  "backend_retries": 0,
+  "consecutive_timeout_stop": 3,
+  "cumulative_r2_timeout_stop": 5,
+  "only_reconciled_provider_timeout_is_tolerated": true,
+  "retry_terminal_failure": false,
+  "sdk_retries": 0,
+  "timeout_seconds": 25
+}

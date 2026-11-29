@@ -1,0 +1,68 @@
+{
+  "amount_refunded": 0,
+  "authorized_at_utc": "2026-11-29T04:12:47.691879+00:00",
+  "baseline": "16bdf71928bc8e5c80e143ceb915936b94538e7e",
+  "event": "authorize_continuation_past_r1_timeout_only",
+  "historical_terminal_failures": {
+    "T1:v3-development-pfe-02": {
+      "ledger_receipt": {
+        "attempt_number": 1,
+        "cached_tokens": null,
+        "charged_tokens": 9435,
+        "created_at": "2026-11-28T20:05:32.279290+00:00",
+        "deny_reason": null,
+        "error_code": "timeout",
+        "experiment_id": "final-agent-development-001",
+        "id": 1180,
+        "input_tokens": null,
+        "is_retry": 0,
+        "logical_call": 2,
+        "model": "glm-5.3-flash",
+        "output_tokens": null,
+        "phase": "B2",
+        "reasoning_in_output": null,
+        "reasoning_tokens": null,
+        "request_bytes": 7771,
+        "request_sha256": "0299bdd520008e1be09fac67fefaca5faa71bc47005f9d14cc921000274006ef",
+        "reservation_tokens": 9435,
+        "status": "failed",
+        "task_id": "T1:v3-development-pfe-02",
+        "usage_known": 0,
+        "usage_missing": 1
+      },
+      "row_sha256": "473f5321ea991c337771cee9f446870f36571347ca4a1217945d986978f98f2c"
+    },
+    "T1:v3-development-tsla-03": {
+      "ledger_receipt": {
+        "attempt_number": 1,
+        "cached_tokens": null,
+        "charged_tokens": 5067,
+        "created_at": "2026-11-29T03:27:07.342683+00:00",
+        "deny_reason": null,
+        "error_code": "timeout",
+        "experiment_id": "final-agent-development-001",
+        "id": 1226,
+        "input_tokens": null,
+        "is_retry": 0,
+        "logical_call": 1,
+        "model": "glm-5.3-flash",
+        "output_tokens": null,
+        "phase": "B2",
+        "reasoning_in_output": null,
+        "reasoning_tokens": null,
+        "request_bytes": 3403,
+        "request_sha256": "459848a8a2df07d2276ae1720150e96ff1305c955b4ac333ff163699636755d6",
+        "reservation_tokens": 5067,
+        "status": "failed",
+        "task_id": "T1:v3-development-tsla-03",
+        "usage_known": 0,
+        "usage_missing": 1
+      },
+      "row_sha256": "501a8567632234f010240ca14d72a4e6da958ec8f3f4df3838a7dd782abd9239"
+    }
+  },
+  "provider_usage": "UNKNOWN",
+  "r1_resume_freeze_sha256": "cfdc2e23080fb7f96289ddee8b0c746ba28865fe1c866c08f658c4938e50db84",
+  "r1_stop_sha256": "9921a223924c6b87c94c3bfec8a55f06f7cf38a3b9ef78508c55f95a8264f514",
+  "retry_authorized": false
+}

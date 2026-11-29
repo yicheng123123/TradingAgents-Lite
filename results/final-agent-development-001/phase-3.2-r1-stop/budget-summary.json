@@ -1,0 +1,38 @@
+{
+  "B2_limit": 2500000,
+  "B3_limit": 4000000,
+  "B3_remaining": 4000000,
+  "at_stop": {
+    "B2_remaining": 1655039,
+    "child_remaining": 1571048,
+    "child_used": 228952,
+    "global_remaining": 13536700
+  },
+  "child_limit": 1800000,
+  "child_stress_shortfall": 1302,
+  "development_cumulative_usage": {
+    "failed_attempts": 2,
+    "http_attempts": 117,
+    "known_input_tokens": 204017,
+    "known_output_tokens": 10433,
+    "ledger_charged_tokens": 228952,
+    "provider_confirmed_tokens": 214450,
+    "succeeded_attempts": 115,
+    "unknown_usage_conservative_tokens": 14502
+  },
+  "global_limit": 15000000,
+  "migration_id": "phase-3.2-r1-development-child",
+  "pending_reservations": 0,
+  "r1_usage": {
+    "failed_attempts": 1,
+    "http_attempts": 46,
+    "known_input_tokens": 82476,
+    "known_output_tokens": 4275,
+    "ledger_charged_tokens": 91818,
+    "provider_confirmed_tokens": 86751,
+    "succeeded_attempts": 45,
+    "unknown_usage_conservative_tokens": 5067
+  },
+  "status": "stopped_after_second_timeout",
+  "stress_requirement": 1572350
+}

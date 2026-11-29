@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="500" viewBox="0 0 1000 500">
+<rect width="100%" height="100%" fill="#f7f9fc"/>
+<text x="25.0" y="30.0" text-anchor="start" font-family="sans-serif" font-size="21" fill="#24364b">Conditional Direction Accuracy</text>
+<text x="25.0" y="53.0" text-anchor="start" font-family="sans-serif" font-size="12" fill="#52667d">Settled non-HOLD decisions only; denominator in summary.json</text>
+<text x="79.0" y="389.0" text-anchor="end" font-family="sans-serif" font-size="10" fill="#52667d">-4%</text>
+<line x1="88" x2="965" y1="385.0" y2="385.0" stroke="#d6dee8"/>
+<text x="79.0" y="313.2" text-anchor="end" font-family="sans-serif" font-size="10" fill="#52667d">12%</text>
+<line x1="88" x2="965" y1="309.2" y2="309.2" stroke="#d6dee8"/>
+<text x="79.0" y="237.5" text-anchor="end" font-family="sans-serif" font-size="10" fill="#52667d">28%</text>
+<line x1="88" x2="965" y1="233.5" y2="233.5" stroke="#d6dee8"/>
+<text x="79.0" y="161.8" text-anchor="end" font-family="sans-serif" font-size="10" fill="#52667d">44%</text>
+<line x1="88" x2="965" y1="157.8" y2="157.8" stroke="#d6dee8"/>
+<text x="79.0" y="86.0" text-anchor="end" font-family="sans-serif" font-size="10" fill="#52667d">60%</text>
+<line x1="88" x2="965" y1="82.0" y2="82.0" stroke="#d6dee8"/>
+<line x1="88" x2="965" y1="364.1" y2="364.1" stroke="#718096"/>
+<text x="234.2" y="405.0" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#24364b">Pilot 20</text>
+<rect x="130.9" y="183.3" width="66.2" height="180.8" fill="#2171a6"><title>T0 0.38461538461538464</title></rect>
+<rect x="201.1" y="102.9" width="66.2" height="261.2" fill="#289482"><title>T1 0.5555555555555556</title></rect>
+<rect x="271.2" y="102.9" width="66.2" height="261.2" fill="#b46736"><title>T2 0.5555555555555556</title></rect>
+<text x="526.5" y="405.0" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#24364b">Additional 60</text>
+<rect x="423.3" y="155.1" width="66.2" height="209.0" fill="#2171a6"><title>T0 0.4444444444444444</title></rect>
+<rect x="493.4" y="181.3" width="66.2" height="182.8" fill="#289482"><title>T1 0.3888888888888889</title></rect>
+<rect x="563.6" y="150.4" width="66.2" height="213.7" fill="#b46736"><title>T2 0.45454545454545453</title></rect>
+<text x="818.8" y="405.0" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#24364b">Development 80</text>
+<rect x="715.6" y="160.6" width="66.2" height="203.5" fill="#2171a6"><title>T0 0.43283582089552236</title></rect>
+<rect x="785.8" y="155.1" width="66.2" height="209.0" fill="#289482"><title>T1 0.4444444444444444</title></rect>
+<rect x="855.9" y="136.6" width="66.2" height="227.5" fill="#b46736"><title>T2 0.4838709677419355</title></rect>
+<rect x="88" y="435" width="12" height="10" fill="#2171a6"/>
+<text x="107.0" y="444.0" text-anchor="start" font-family="sans-serif" font-size="11" fill="#24364b">T0</text>
+<rect x="293" y="435" width="12" height="10" fill="#289482"/>
+<text x="312.0" y="444.0" text-anchor="start" font-family="sans-serif" font-size="11" fill="#24364b">T1</text>
+<rect x="498" y="435" width="12" height="10" fill="#b46736"/>
+<text x="517.0" y="444.0" text-anchor="start" font-family="sans-serif" font-size="11" fill="#24364b">T2</text>
+<text x="25.0" y="480.0" text-anchor="start" font-family="sans-serif" font-size="10" fill="#52667d">Source: sealed Development predictions and post-seal settlements</text>
+</svg>

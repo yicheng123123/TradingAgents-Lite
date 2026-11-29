@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="430" viewBox="0 0 960 430">
+<rect width="100%" height="100%" fill="#f7f9fc"/>
+<text x="24" y="32" font-family="sans-serif" font-size="21" fill="#24364b">T2 S3/C1 Evidence Delivered</text>
+<text x="24" y="54" font-family="sans-serif" font-size="12" fill="#52667d">Real prediction trace counts, separate from retrieval candidates</text>
+<rect x="145" y="279.1" width="78" height="50.9" fill="#2171a6"/>
+<text x="184" y="271.1" text-anchor="middle" font-family="sans-serif" font-size="11">48 evidence</text>
+<text x="184" y="350" text-anchor="middle" font-family="sans-serif" font-size="11">pilot_20</text>
+<text x="184" y="370" text-anchor="middle" font-family="sans-serif" font-size="10">16/20 tasks delivered</text>
+<rect x="405" y="170.9" width="78" height="159.1" fill="#2171a6"/>
+<text x="444" y="162.9" text-anchor="middle" font-family="sans-serif" font-size="11">150 evidence</text>
+<text x="444" y="350" text-anchor="middle" font-family="sans-serif" font-size="11">additional_60</text>
+<text x="444" y="370" text-anchor="middle" font-family="sans-serif" font-size="10">51/60 tasks delivered</text>
+<rect x="665" y="120.0" width="78" height="210.0" fill="#2171a6"/>
+<text x="704" y="112.0" text-anchor="middle" font-family="sans-serif" font-size="11">198 evidence</text>
+<text x="704" y="350" text-anchor="middle" font-family="sans-serif" font-size="11">development_80</text>
+<text x="704" y="370" text-anchor="middle" font-family="sans-serif" font-size="10">67/80 tasks delivered</text>
+<text x="24" y="410" font-family="sans-serif" font-size="10" fill="#52667d">Source: actual archived T2 retrieval traces</text>
+</svg>

@@ -1,28 +1,28 @@
-# Phase 3.2-R1 commands
+# Phase 3.2-R2 run commands
 
-Run from `/home/gaoyi/projects/tradingagents-final-pilot` on `experiment/final-agent-pilot`. These commands document the run. The frozen authorization and existing checkpoint govern which commands can run again.
-
-Validate the original checkpoint, ledger, corpus and immutable configuration, then record the child-cap migration and freeze.
+Use the experiment worktree at `/home/gaoyi/projects/tradingagents-final-pilot` and the existing `experiment/final-agent-pilot` branch. Audit and authorization are one-time steps on the original R2 baseline before any R2 task runs.
 
 ```bash
-.venv/bin/python -m scripts.final_agent_development_resume audit
-.venv/bin/python -m scripts.final_agent_development_resume authorize
+.venv/bin/python -m scripts.final_agent_development_r2 audit
+.venv/bin/python -m scripts.final_agent_development_r2 authorize
 ```
 
-With the official BigModel configuration available in the process environment, execute the frozen continuation.
+With the official BigModel configuration available to the process, the frozen execution entry point loads the checkpoint and calculates remaining budget before dispatching a request.
 
 ```bash
-.venv/bin/python -m scripts.final_agent_development_resume execute
+.venv/bin/python -m scripts.final_agent_development_r2 execute
 ```
 
-After all 240 instances reach verified terminal status, seal predictions in one process and run settlement in a separate process.
+After successful execution, seal and settle in separate invocations.
 
 ```bash
-.venv/bin/python -m scripts.final_agent_development_resume seal
-.venv/bin/python -m scripts.final_agent_development_resume settle
+.venv/bin/python -m scripts.final_agent_development_r2 seal
+.venv/bin/python -m scripts.final_agent_development_r2_export
 ```
 
-Run the offline regression suite and the Streamlit modules in their respective environments.
+The post-seal export entry point supplies a legacy Token field alias and the persisted seal metadata required by the frozen report renderer. It verifies the prediction seal through the R2 settlement entry point before reading outcomes. See [the export audit](post-seal-export-audit.json).
+
+Offline regression and Streamlit checks ran before the official provider requests.
 
 ```bash
 .venv/bin/python -m pytest -q

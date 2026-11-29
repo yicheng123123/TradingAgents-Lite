@@ -1,0 +1,15 @@
+{
+  "adapter_sha256": "a3a3c68b1bd5e15f7bd95149fee09adce78ff88234d0496b6885f1c91ea6fa3a",
+  "compatibility_alias": {
+    "total_tokens": "total_tokens_charged"
+  },
+  "frozen_report_sha256": "8a20a6c69a9cee9ad3d5bb52913f0fc377964cf0679ad134c44d7214b98dddc4",
+  "prediction_rows_modified": false,
+  "prediction_seal_sha256": "e736979936395c9b245ef9192c14d630d99594df3a29650c530337bbee1a2aba",
+  "r2_freeze_sha256": "77b7b72db6b6a063f97be8557f06993ea56b20feda5102f419774f3ffbd57d59",
+  "report_render_bindings": [
+    "sealed prediction metadata",
+    "JSON artifact reader"
+  ],
+  "scoring_formulas_changed": false
+}

@@ -1,23 +1,45 @@
 {
-  "faults": [
-    {
-      "audit": "timeout-resolution.json",
-      "conservative_tokens": 9435,
-      "stage": "original Phase 3.2",
-      "type": "timeout"
-    },
-    {
-      "audit": "r1-stop-audit.json",
-      "conservative_tokens": 5067,
-      "stage": "Phase 3.2-R1",
-      "type": "timeout"
-    }
+  "failed_by_arm": {
+    "T0": 0,
+    "T1": 2,
+    "T2": 0
+  },
+  "historical_timeout_charges": [
+    9435,
+    5067
   ],
-  "included_in_successful_action_metrics": false,
-  "included_in_task_failure_count": true,
-  "observed_terminal_failures": 2,
-  "provider_usage_for_both": "UNKNOWN",
-  "status": "stopped_after_second_timeout",
-  "terminal_failure_arm": "T1",
-  "unstarted": 80
+  "observed_predictions": 240,
+  "ordinary_failures_retained_in_denominator": true,
+  "planned_predictions": 240,
+  "r2": {
+    "baseline": "16bdf71928bc8e5c80e143ceb915936b94538e7e",
+    "budget_audit_sha256": "bd60cd36d73f4a24adbde1bcad0562a8522a337bdfb48d2b0a6e47c438ba8827",
+    "development_total_usage": {
+      "ledger_charged_tokens": 791491,
+      "provider_confirmed_tokens": 776989,
+      "requests": 357,
+      "successful_requests": 355,
+      "unknown_usage_conservative_tokens": 14502
+    },
+    "fault_events_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical_timeouts": 2,
+    "pending_reservations": 0,
+    "policy_sha256": "6958d2ebef4574e58fb5d9702372745462855379ae823870d4624b706c87eb7c",
+    "r2_freeze_sha256": "77b7b72db6b6a063f97be8557f06993ea56b20feda5102f419774f3ffbd57d59",
+    "r2_terminal_rows": 80,
+    "r2_timeouts": 0,
+    "r2_usage": {
+      "ledger_charged_tokens": 562539,
+      "provider_confirmed_tokens": 562539,
+      "requests": 240,
+      "successful_requests": 240,
+      "unknown_usage_conservative_tokens": 0
+    }
+  },
+  "r2_timeout_charges": [],
+  "system_faults": 2,
+  "task_error_counts": {
+    "T1:model:timeout": 2
+  },
+  "unexecuted": 0
 }

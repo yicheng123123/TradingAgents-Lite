@@ -1,0 +1,23 @@
+{
+  "count": 240,
+  "experiment": "final-agent-development-001",
+  "ledger_receipts": {
+    "authorized_system_faults": 2,
+    "ledger_receipts_match": true,
+    "new_requests": 357,
+    "new_rows": 180,
+    "reused_rows": 60
+  },
+  "original_freeze_sha256": "c8bea95297f6f1cdf0b7b9f95f5cdcfa3ef8a5589853c4c9bc1ac5598a598ce0",
+  "origins_sha256": "ff87a49708f6758feff2648617ef6eedf2efd319eebca0a5c595fdd655745155",
+  "r2_freeze_sha256": "77b7b72db6b6a063f97be8557f06993ea56b20feda5102f419774f3ffbd57d59",
+  "records_sha256": "e15585b5c36df1a68daf38f95a50a6c7cfd7eb9995f8dc06be001a1507d9e23e",
+  "resume_freeze_sha256": "cfdc2e23080fb7f96289ddee8b0c746ba28865fe1c866c08f658c4938e50db84",
+  "sealed_at_utc": "2026-11-29T04:29:21.677482+00:00",
+  "status": "sealed",
+  "status_counts": {
+    "failed": 2,
+    "ok": 238
+  },
+  "timeout_failed_rows": 2
+}

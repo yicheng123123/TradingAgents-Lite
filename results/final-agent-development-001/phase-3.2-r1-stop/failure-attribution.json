@@ -1,0 +1,23 @@
+{
+  "faults": [
+    {
+      "audit": "timeout-resolution.json",
+      "conservative_tokens": 9435,
+      "stage": "original Phase 3.2",
+      "type": "timeout"
+    },
+    {
+      "audit": "r1-stop-audit.json",
+      "conservative_tokens": 5067,
+      "stage": "Phase 3.2-R1",
+      "type": "timeout"
+    }
+  ],
+  "included_in_successful_action_metrics": false,
+  "included_in_task_failure_count": true,
+  "observed_terminal_failures": 2,
+  "provider_usage_for_both": "UNKNOWN",
+  "status": "stopped_after_second_timeout",
+  "terminal_failure_arm": "T1",
+  "unstarted": 80
+}

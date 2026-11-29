@@ -1,0 +1,146 @@
+{
+  "Pilot_20_existing_settled_metrics": {
+    "T0": {
+      "actions": {
+        "buy": 7,
+        "hold": 7,
+        "sell": 6
+      },
+      "citation_task_denominator": 20,
+      "citation_task_passed": 20,
+      "citation_validity": 1.0,
+      "completion_rate": 1.0,
+      "conditional_direction_accuracy": 0.38461538461538464,
+      "direction_denominator": 13,
+      "future_evidence_violations": 0,
+      "latency_mean_seconds": 0.009582861250001429,
+      "latency_median_seconds": 0.009290209500022684,
+      "latency_p95_seconds": 0.010304149999967649,
+      "mean_alpha": -0.0036162354554078514,
+      "median_alpha": 0.0,
+      "n": 20,
+      "nonhold_coverage": 0.65,
+      "ok": 20,
+      "rag_delivered": 0,
+      "recovery_events": 0,
+      "requests": 0,
+      "successful_recoveries": 0,
+      "tools": 20,
+      "total_tokens": 0
+    },
+    "T1": {
+      "actions": {
+        "buy": 4,
+        "hold": 11,
+        "sell": 5
+      },
+      "citation_task_denominator": 20,
+      "citation_task_passed": 20,
+      "citation_validity": 1.0,
+      "completion_rate": 1.0,
+      "conditional_direction_accuracy": 0.5555555555555556,
+      "direction_denominator": 9,
+      "future_evidence_violations": 0,
+      "latency_mean_seconds": 11.140670090250016,
+      "latency_median_seconds": 11.619977935500003,
+      "latency_p95_seconds": 12.972566436000022,
+      "mean_alpha": 0.0024961698874849834,
+      "median_alpha": 0.0,
+      "n": 20,
+      "nonhold_coverage": 0.45,
+      "ok": 20,
+      "rag_delivered": 0,
+      "recovery_events": 2,
+      "requests": 60,
+      "successful_recoveries": 1,
+      "tools": 73,
+      "total_tokens": 115866
+    },
+    "T2": {
+      "actions": {
+        "buy": 3,
+        "hold": 11,
+        "sell": 6
+      },
+      "citation_task_denominator": 20,
+      "citation_task_passed": 20,
+      "citation_validity": 1.0,
+      "completion_rate": 1.0,
+      "conditional_direction_accuracy": 0.5555555555555556,
+      "direction_denominator": 9,
+      "future_evidence_violations": 0,
+      "latency_mean_seconds": 13.26130639079999,
+      "latency_median_seconds": 12.715635055999996,
+      "latency_p95_seconds": 18.33567236600004,
+      "mean_alpha": 0.004648856582892613,
+      "median_alpha": 0.0,
+      "n": 20,
+      "nonhold_coverage": 0.45,
+      "ok": 20,
+      "rag_delivered": 48,
+      "recovery_events": 8,
+      "requests": 60,
+      "successful_recoveries": 4,
+      "tools": 81,
+      "total_tokens": 143915
+    }
+  },
+  "additional_60": null,
+  "by_arm": {
+    "T0": {
+      "failed": 0,
+      "pilot_reused": 20,
+      "planned": 80,
+      "r1_new_terminal": 0,
+      "success": 80,
+      "terminal": 80,
+      "unstarted": 0
+    },
+    "T1": {
+      "failed": 2,
+      "pilot_reused": 20,
+      "planned": 80,
+      "r1_new_terminal": 16,
+      "success": 58,
+      "terminal": 60,
+      "unstarted": 20
+    },
+    "T2": {
+      "failed": 0,
+      "pilot_reused": 20,
+      "planned": 80,
+      "r1_new_terminal": 0,
+      "success": 20,
+      "terminal": 20,
+      "unstarted": 60
+    }
+  },
+  "checkpoint_terminal_rows": 160,
+  "development_80": null,
+  "development_cumulative_usage": {
+    "failed_attempts": 2,
+    "http_attempts": 117,
+    "known_input_tokens": 204017,
+    "known_output_tokens": 10433,
+    "ledger_charged_tokens": 228952,
+    "provider_confirmed_tokens": 214450,
+    "succeeded_attempts": 115,
+    "unknown_usage_conservative_tokens": 14502
+  },
+  "planned_terminal_rows": 240,
+  "r1_failed_rows": 1,
+  "r1_successful_rows": 15,
+  "r1_terminal_rows": 16,
+  "r1_usage": {
+    "failed_attempts": 1,
+    "http_attempts": 46,
+    "known_input_tokens": 82476,
+    "known_output_tokens": 4275,
+    "ledger_charged_tokens": 91818,
+    "provider_confirmed_tokens": 86751,
+    "succeeded_attempts": 45,
+    "unknown_usage_conservative_tokens": 5067
+  },
+  "score_status": "not_settled",
+  "status": "stopped_after_second_timeout"
+}

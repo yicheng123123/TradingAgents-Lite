@@ -1,74 +1,76 @@
 {
-  "by_arm": {
-    "T0": {
-      "failed": 0,
-      "pilot_reused": 20,
-      "planned": 80,
-      "r1_new_terminal": 0,
-      "success": 80,
-      "terminal": 80,
-      "unstarted": 0
+  "T2_reselected": false,
+  "actual_model": "glm-5.3-flash",
+  "arm_counts": {
+    "T0": 80,
+    "T1": 80,
+    "T2": 80
+  },
+  "autonomous_multi_round_RAG_validated": false,
+  "baseline_sha": "0f618961c20a4e6bcff2975b846b117c3830e7a9",
+  "citation_validity_is_not_semantic_fact_accuracy": true,
+  "debate_active": false,
+  "final_holdout_started": false,
+  "fixed_query": "Recent financial results, risks and company outlook",
+  "freeze_sha256": "c8bea95297f6f1cdf0b7b9f95f5cdcfa3ef8a5589853c4c9bc1ac5598a598ce0",
+  "future_evidence_violations": 0,
+  "holdout_agent_executed": false,
+  "holdout_task_file_opened": false,
+  "ledger_receipts_reconciled": true,
+  "manifest_sha256": "ad78cc122a925ec3405faca3e39ac63f31639c0a13e7041d1587c7b58eae55d8",
+  "memory_active": false,
+  "new_http_requests": 357,
+  "new_predictions": 180,
+  "new_real_llm_instances": 120,
+  "outcome_count": 80,
+  "outcome_fingerprint_sha256": "dbfce806e6cc44e4e99ede1893e42038adb30d968eff686088ca254c831afc52",
+  "pilot_reused": 60,
+  "prediction_count": 240,
+  "prediction_seal_sha256": "e736979936395c9b245ef9192c14d630d99594df3a29650c530337bbee1a2aba",
+  "predictions_sealed_before_settlement": true,
+  "r2": {
+    "baseline": "16bdf71928bc8e5c80e143ceb915936b94538e7e",
+    "budget_audit_sha256": "bd60cd36d73f4a24adbde1bcad0562a8522a337bdfb48d2b0a6e47c438ba8827",
+    "development_total_usage": {
+      "ledger_charged_tokens": 791491,
+      "provider_confirmed_tokens": 776989,
+      "requests": 357,
+      "successful_requests": 355,
+      "unknown_usage_conservative_tokens": 14502
     },
-    "T1": {
-      "failed": 2,
-      "pilot_reused": 20,
-      "planned": 80,
-      "r1_new_terminal": 16,
-      "success": 58,
-      "terminal": 60,
-      "unstarted": 20
-    },
-    "T2": {
-      "failed": 0,
-      "pilot_reused": 20,
-      "planned": 80,
-      "r1_new_terminal": 0,
-      "success": 20,
-      "terminal": 20,
-      "unstarted": 60
+    "fault_events_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical_timeouts": 2,
+    "pending_reservations": 0,
+    "policy_sha256": "6958d2ebef4574e58fb5d9702372745462855379ae823870d4624b706c87eb7c",
+    "r2_freeze_sha256": "77b7b72db6b6a063f97be8557f06993ea56b20feda5102f419774f3ffbd57d59",
+    "r2_terminal_rows": 80,
+    "r2_timeouts": 0,
+    "r2_usage": {
+      "ledger_charged_tokens": 562539,
+      "provider_confirmed_tokens": 562539,
+      "requests": 240,
+      "successful_requests": 240,
+      "unknown_usage_conservative_tokens": 0
     }
   },
-  "denied_attempts": 0,
-  "development_cumulative_usage": {
-    "failed_attempts": 2,
-    "http_attempts": 117,
-    "known_input_tokens": 204017,
-    "known_output_tokens": 10433,
-    "ledger_charged_tokens": 228952,
-    "provider_confirmed_tokens": 214450,
-    "succeeded_attempts": 115,
-    "unknown_usage_conservative_tokens": 14502
+  "receipt_audit": {
+    "authorized_system_faults": 2,
+    "ledger_receipts_match": true,
+    "new_requests": 357,
+    "new_rows": 180,
+    "reused_rows": 60
   },
-  "holdout_accessed": false,
-  "ledger_receipts_match": true,
-  "ledger_receipts_sha256": "db2fa7e8de1be670ddb9fdc91a212ba752e56bd29d6fede0fe648fabf5a30ebf",
-  "observed_checkpoint_sha256": "516fd7d8d9e10383823ebe8b817a2ba53f75fb905afdc2bec3e8c17b3de27f5b",
-  "observed_terminal_rows": 160,
-  "original_144_checkpoint_rows_verified": true,
-  "original_71_ledger_receipts_verified": true,
-  "original_freeze_sha256": "c8bea95297f6f1cdf0b7b9f95f5cdcfa3ef8a5589853c4c9bc1ac5598a598ce0",
-  "original_index_and_embedding_cache_unchanged": true,
-  "original_stop_event_sha256": "e45fd02f641473c33bfa98d73c42a62b3d502032f1ed6de38b64902833f78ab1",
-  "pending_reservations": 0,
-  "predictions_sealed": false,
-  "r1_stop_event_sha256": "9921a223924c6b87c94c3bfec8a55f06f7cf38a3b9ef78508c55f95a8264f514",
-  "r1_usage": {
-    "failed_attempts": 1,
-    "http_attempts": 46,
-    "known_input_tokens": 82476,
-    "known_output_tokens": 4275,
-    "ledger_charged_tokens": 91818,
-    "provider_confirmed_tokens": 86751,
-    "succeeded_attempts": 45,
-    "unknown_usage_conservative_tokens": 5067
-  },
-  "remaining_order_matches_freeze": true,
-  "resume_baseline": "ac1b3b86978a7b1550508139e77b9dac988a1b27",
+  "remote_MCP_end_to_end_validated": false,
+  "resume_baseline_sha": "ac1b3b86978a7b1550508139e77b9dac988a1b27",
   "resume_freeze_sha256": "cfdc2e23080fb7f96289ddee8b0c746ba28865fe1c866c08f658c4938e50db84",
-  "settlement_executed": false,
-  "status": "stopped_after_second_timeout",
-  "terminal_statuses": {
+  "settlement_modified_prediction_rows": false,
+  "status": "complete",
+  "statuses": {
     "failed": 2,
-    "ok": 158
-  }
+    "ok": 238
+  },
+  "system_faults": 2,
+  "system_faults_after_resume": 0,
+  "timeout_resolution_sha256": "7cdc7be1e53bcee6c38f9d1ab7268d478459b6f6c622bcb6145d174cb18d7d11",
+  "transport": "local"
 }

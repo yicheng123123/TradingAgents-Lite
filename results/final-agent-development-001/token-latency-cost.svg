@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="520" viewBox="0 0 1120 520">
+<rect width="100%" height="100%" fill="#f7f9fc"/>
+<text x="24" y="32" font-family="sans-serif" font-size="21" fill="#24364b">Token and Latency Cost</text>
+<text x="24" y="54" font-family="sans-serif" font-size="12" fill="#52667d">Token bars per scheduled task · red X is task P95 latency on right axis</text>
+<line x1="80" x2="1060" y1="415.0" y2="415.0" stroke="#d6dee8"/>
+<text x="72" y="419.0" text-anchor="end" font-family="sans-serif" font-size="9">0</text>
+<text x="1067" y="419.0" font-family="sans-serif" font-size="9" fill="#9c3d46">0.0s</text>
+<line x1="80" x2="1060" y1="333.8" y2="333.8" stroke="#d6dee8"/>
+<text x="72" y="337.8" text-anchor="end" font-family="sans-serif" font-size="9">2033</text>
+<text x="1067" y="337.8" font-family="sans-serif" font-size="9" fill="#9c3d46">5.0s</text>
+<line x1="80" x2="1060" y1="252.5" y2="252.5" stroke="#d6dee8"/>
+<text x="72" y="256.5" text-anchor="end" font-family="sans-serif" font-size="9">4066</text>
+<text x="1067" y="256.5" font-family="sans-serif" font-size="9" fill="#9c3d46">10.1s</text>
+<line x1="80" x2="1060" y1="171.2" y2="171.2" stroke="#d6dee8"/>
+<text x="72" y="175.2" text-anchor="end" font-family="sans-serif" font-size="9">6098</text>
+<text x="1067" y="175.2" font-family="sans-serif" font-size="9" fill="#9c3d46">15.1s</text>
+<line x1="80" x2="1060" y1="90.0" y2="90.0" stroke="#d6dee8"/>
+<text x="72" y="94.0" text-anchor="end" font-family="sans-serif" font-size="9">8131</text>
+<text x="1067" y="94.0" font-family="sans-serif" font-size="9" fill="#9c3d46">20.2s</text>
+<rect x="121.4" y="415.0" width="26" height="0.0" fill="#2171a6"/>
+<path d="M130.4 410.8L138.4 418.8M130.4 418.8L138.4 410.8" stroke="#9c3d46" stroke-width="2"/>
+<text x="134.4" y="432" text-anchor="middle" font-family="sans-serif" font-size="9">P/T0</text>
+<rect x="230.3" y="183.4" width="26" height="231.6" fill="#289482"/>
+<path d="M239.3 202.0L247.3 210.0M239.3 210.0L247.3 202.0" stroke="#9c3d46" stroke-width="2"/>
+<text x="243.3" y="432" text-anchor="middle" font-family="sans-serif" font-size="9">P/T1</text>
+<rect x="339.2" y="127.4" width="26" height="287.6" fill="#b46736"/>
+<path d="M348.2 115.5L356.2 123.5M348.2 123.5L356.2 115.5" stroke="#9c3d46" stroke-width="2"/>
+<text x="352.2" y="432" text-anchor="middle" font-family="sans-serif" font-size="9">P/T2</text>
+<rect x="448.1" y="415.0" width="26" height="0.0" fill="#2171a6"/>
+<path d="M457.1 410.8L465.1 418.8M457.1 418.8L465.1 410.8" stroke="#9c3d46" stroke-width="2"/>
+<text x="461.1" y="432" text-anchor="middle" font-family="sans-serif" font-size="9">A/T0</text>
+<rect x="557.0" y="183.2" width="26" height="231.8" fill="#289482"/>
+<path d="M566.0 187.1L574.0 195.1M566.0 195.1L574.0 187.1" stroke="#9c3d46" stroke-width="2"/>
+<text x="570.0" y="432" text-anchor="middle" font-family="sans-serif" font-size="9">A/T1</text>
+<rect x="665.9" y="119.5" width="26" height="295.5" fill="#b46736"/>
+<path d="M674.9 167.7L682.9 175.7M674.9 175.7L682.9 167.7" stroke="#9c3d46" stroke-width="2"/>
+<text x="678.9" y="432" text-anchor="middle" font-family="sans-serif" font-size="9">A/T2</text>
+<rect x="774.8" y="415.0" width="26" height="0.0" fill="#2171a6"/>
+<path d="M783.8 410.8L791.8 418.8M783.8 418.8L791.8 410.8" stroke="#9c3d46" stroke-width="2"/>
+<text x="787.8" y="432" text-anchor="middle" font-family="sans-serif" font-size="9">D/T0</text>
+<rect x="883.7" y="183.3" width="26" height="231.7" fill="#289482"/>
+<path d="M892.7 187.1L900.7 195.1M892.7 195.1L900.7 187.1" stroke="#9c3d46" stroke-width="2"/>
+<text x="896.7" y="432" text-anchor="middle" font-family="sans-serif" font-size="9">D/T1</text>
+<rect x="992.6" y="121.5" width="26" height="293.5" fill="#b46736"/>
+<path d="M1001.6 131.5L1009.6 139.5M1001.6 139.5L1009.6 131.5" stroke="#9c3d46" stroke-width="2"/>
+<text x="1005.6" y="432" text-anchor="middle" font-family="sans-serif" font-size="9">D/T2</text>
+<text x="28" y="505" font-family="sans-serif" font-size="10" fill="#52667d">Source: TokenBudget ledger and archived execution traces</text>
+</svg>

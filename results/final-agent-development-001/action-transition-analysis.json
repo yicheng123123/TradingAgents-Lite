@@ -1,7 +1,334 @@
 {
-  "additional_60": null,
-  "development_80": null,
-  "pilot_20_transition_analysis": "not_recomputed",
-  "reason": "T2 continuation had not started before the R1 stop and Development was not settled.",
-  "status": "not_computed"
+  "RAG_cost": {
+    "T1_tokens": 463833,
+    "T2_evidence_items": 198,
+    "T2_rag_calls": 80,
+    "T2_tasks_with_evidence": 67,
+    "T2_tokens": 587439,
+    "autonomous_multi_round_rag": false,
+    "fixed_query": "Recent financial results, risks and company outlook",
+    "incremental_tokens_T2_minus_T1": 123606,
+    "paired_task_latency_T2_minus_T1_mean": 1.2490266609999907,
+    "reranker_ms_mean_per_task": 959.5950542125038,
+    "reranker_ms_total": 76767.6043370003,
+    "transport": "local"
+  },
+  "T2_evidence_conditioned_descriptive": {
+    "additional_60": {
+      "evidence_items": 150,
+      "tasks_with_delivery": 51,
+      "with_evidence": {
+        "completed_n": 51,
+        "direction_accuracy": 0.4117647058823529,
+        "direction_denominator": 17,
+        "mean_alpha": -0.003845389546683381,
+        "planned_n": 51
+      },
+      "without_evidence": {
+        "completed_n": 9,
+        "direction_accuracy": 0.6,
+        "direction_denominator": 5,
+        "mean_alpha": 0.0026937930688833867,
+        "planned_n": 9
+      }
+    },
+    "development_80": {
+      "evidence_items": 198,
+      "tasks_with_delivery": 67,
+      "with_evidence": {
+        "completed_n": 67,
+        "direction_accuracy": 0.4583333333333333,
+        "direction_denominator": 24,
+        "mean_alpha": -0.002872525865845443,
+        "planned_n": 67
+      },
+      "without_evidence": {
+        "completed_n": 13,
+        "direction_accuracy": 0.5714285714285714,
+        "direction_denominator": 7,
+        "mean_alpha": 0.008735818108353461,
+        "planned_n": 13
+      }
+    },
+    "pilot_20": {
+      "evidence_items": 48,
+      "tasks_with_delivery": 16,
+      "with_evidence": {
+        "completed_n": 16,
+        "direction_accuracy": 0.5714285714285714,
+        "direction_denominator": 7,
+        "mean_alpha": 0.00022847711682548455,
+        "planned_n": 16
+      },
+      "without_evidence": {
+        "completed_n": 4,
+        "direction_accuracy": 0.5,
+        "direction_denominator": 2,
+        "mean_alpha": 0.022330374447161128,
+        "planned_n": 4
+      }
+    }
+  },
+  "debate_triggered": 0,
+  "matrix_orientation": "rows T1 action, columns T2 action",
+  "memory_injected": 0,
+  "subsets": {
+    "additional_60": {
+      "buy_sell_reversals": 0,
+      "excluded_failure_pairs": 2,
+      "hold_to_nonhold": 9,
+      "matrix_rows_T1_columns_T2": {
+        "buy": {
+          "buy": 7,
+          "hold": 4,
+          "sell": 0
+        },
+        "hold": {
+          "buy": 7,
+          "hold": 31,
+          "sell": 2
+        },
+        "sell": {
+          "buy": 0,
+          "hold": 1,
+          "sell": 6
+        }
+      },
+      "nonhold_to_hold": 5,
+      "planned_denominator": 60,
+      "status_pairs": {
+        "failed|ok": 2,
+        "ok|ok": 58
+      },
+      "transition_summary": {
+        "buy->buy": {
+          "mean_T2_minus_T1_alpha": 0.0,
+          "median_T2_minus_T1_alpha": 0.0,
+          "n": 7,
+          "paired_alpha_n": 7
+        },
+        "buy->hold": {
+          "mean_T2_minus_T1_alpha": -0.010957129550858036,
+          "median_T2_minus_T1_alpha": 0.0012607919690432734,
+          "n": 4,
+          "paired_alpha_n": 4
+        },
+        "buy->sell": {
+          "mean_T2_minus_T1_alpha": null,
+          "median_T2_minus_T1_alpha": null,
+          "n": 0,
+          "paired_alpha_n": 0
+        },
+        "hold->buy": {
+          "mean_T2_minus_T1_alpha": -0.006612914215788119,
+          "median_T2_minus_T1_alpha": 0.00780633830716615,
+          "n": 7,
+          "paired_alpha_n": 7
+        },
+        "hold->hold": {
+          "mean_T2_minus_T1_alpha": 0.0,
+          "median_T2_minus_T1_alpha": 0.0,
+          "n": 31,
+          "paired_alpha_n": 31
+        },
+        "hold->sell": {
+          "mean_T2_minus_T1_alpha": 0.010771463769457146,
+          "median_T2_minus_T1_alpha": 0.010771463769457146,
+          "n": 2,
+          "paired_alpha_n": 2
+        },
+        "sell->buy": {
+          "mean_T2_minus_T1_alpha": null,
+          "median_T2_minus_T1_alpha": null,
+          "n": 0,
+          "paired_alpha_n": 0
+        },
+        "sell->hold": {
+          "mean_T2_minus_T1_alpha": 0.05741587376795709,
+          "median_T2_minus_T1_alpha": 0.05741587376795709,
+          "n": 1,
+          "paired_alpha_n": 1
+        },
+        "sell->sell": {
+          "mean_T2_minus_T1_alpha": 0.0,
+          "median_T2_minus_T1_alpha": 0.0,
+          "n": 6,
+          "paired_alpha_n": 6
+        }
+      },
+      "unchanged": 44,
+      "valid_action_pairs": 58
+    },
+    "development_80": {
+      "buy_sell_reversals": 0,
+      "excluded_failure_pairs": 2,
+      "hold_to_nonhold": 11,
+      "matrix_rows_T1_columns_T2": {
+        "buy": {
+          "buy": 9,
+          "hold": 6,
+          "sell": 0
+        },
+        "hold": {
+          "buy": 8,
+          "hold": 40,
+          "sell": 3
+        },
+        "sell": {
+          "buy": 0,
+          "hold": 1,
+          "sell": 11
+        }
+      },
+      "nonhold_to_hold": 7,
+      "planned_denominator": 80,
+      "status_pairs": {
+        "failed|ok": 2,
+        "ok|ok": 78
+      },
+      "transition_summary": {
+        "buy->buy": {
+          "mean_T2_minus_T1_alpha": 0.0,
+          "median_T2_minus_T1_alpha": 0.0,
+          "n": 9,
+          "paired_alpha_n": 9
+        },
+        "buy->hold": {
+          "mean_T2_minus_T1_alpha": -0.002406793840602106,
+          "median_T2_minus_T1_alpha": 0.0012607919690432734,
+          "n": 6,
+          "paired_alpha_n": 6
+        },
+        "buy->sell": {
+          "mean_T2_minus_T1_alpha": null,
+          "median_T2_minus_T1_alpha": null,
+          "n": 0,
+          "paired_alpha_n": 0
+        },
+        "hold->buy": {
+          "mean_T2_minus_T1_alpha": -0.009447135616001329,
+          "median_T2_minus_T1_alpha": -0.010740173555163823,
+          "n": 8,
+          "paired_alpha_n": 8
+        },
+        "hold->hold": {
+          "mean_T2_minus_T1_alpha": 0.0,
+          "median_T2_minus_T1_alpha": 0.0,
+          "n": 40,
+          "paired_alpha_n": 40
+        },
+        "hold->sell": {
+          "mean_T2_minus_T1_alpha": 0.02149853056824706,
+          "median_T2_minus_T1_alpha": 0.021765463605569746,
+          "n": 3,
+          "paired_alpha_n": 3
+        },
+        "sell->buy": {
+          "mean_T2_minus_T1_alpha": null,
+          "median_T2_minus_T1_alpha": null,
+          "n": 0,
+          "paired_alpha_n": 0
+        },
+        "sell->hold": {
+          "mean_T2_minus_T1_alpha": 0.05741587376795709,
+          "median_T2_minus_T1_alpha": 0.05741587376795709,
+          "n": 1,
+          "paired_alpha_n": 1
+        },
+        "sell->sell": {
+          "mean_T2_minus_T1_alpha": 0.0,
+          "median_T2_minus_T1_alpha": 0.0,
+          "n": 11,
+          "paired_alpha_n": 11
+        }
+      },
+      "unchanged": 60,
+      "valid_action_pairs": 78
+    },
+    "pilot_20": {
+      "buy_sell_reversals": 0,
+      "excluded_failure_pairs": 0,
+      "hold_to_nonhold": 2,
+      "matrix_rows_T1_columns_T2": {
+        "buy": {
+          "buy": 2,
+          "hold": 2,
+          "sell": 0
+        },
+        "hold": {
+          "buy": 1,
+          "hold": 9,
+          "sell": 1
+        },
+        "sell": {
+          "buy": 0,
+          "hold": 0,
+          "sell": 5
+        }
+      },
+      "nonhold_to_hold": 2,
+      "planned_denominator": 20,
+      "status_pairs": {
+        "ok|ok": 20
+      },
+      "transition_summary": {
+        "buy->buy": {
+          "mean_T2_minus_T1_alpha": 0.0,
+          "median_T2_minus_T1_alpha": 0.0,
+          "n": 2,
+          "paired_alpha_n": 2
+        },
+        "buy->hold": {
+          "mean_T2_minus_T1_alpha": 0.014693877579909753,
+          "median_T2_minus_T1_alpha": 0.014693877579909753,
+          "n": 2,
+          "paired_alpha_n": 2
+        },
+        "buy->sell": {
+          "mean_T2_minus_T1_alpha": null,
+          "median_T2_minus_T1_alpha": null,
+          "n": 0,
+          "paired_alpha_n": 0
+        },
+        "hold->buy": {
+          "mean_T2_minus_T1_alpha": -0.029286685417493796,
+          "median_T2_minus_T1_alpha": -0.029286685417493796,
+          "n": 1,
+          "paired_alpha_n": 1
+        },
+        "hold->hold": {
+          "mean_T2_minus_T1_alpha": 0.0,
+          "median_T2_minus_T1_alpha": 0.0,
+          "n": 9,
+          "paired_alpha_n": 9
+        },
+        "hold->sell": {
+          "mean_T2_minus_T1_alpha": 0.04295266416582688,
+          "median_T2_minus_T1_alpha": 0.04295266416582688,
+          "n": 1,
+          "paired_alpha_n": 1
+        },
+        "sell->buy": {
+          "mean_T2_minus_T1_alpha": null,
+          "median_T2_minus_T1_alpha": null,
+          "n": 0,
+          "paired_alpha_n": 0
+        },
+        "sell->hold": {
+          "mean_T2_minus_T1_alpha": null,
+          "median_T2_minus_T1_alpha": null,
+          "n": 0,
+          "paired_alpha_n": 0
+        },
+        "sell->sell": {
+          "mean_T2_minus_T1_alpha": 0.0,
+          "median_T2_minus_T1_alpha": 0.0,
+          "n": 5,
+          "paired_alpha_n": 5
+        }
+      },
+      "unchanged": 16,
+      "valid_action_pairs": 20
+    }
+  }
 }
