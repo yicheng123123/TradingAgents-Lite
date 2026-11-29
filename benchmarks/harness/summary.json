@@ -1,0 +1,12 @@
+{
+  "fault_success_F0": [
+    5,
+    60
+  ],
+  "fault_success_F1": [
+    45,
+    60
+  ],
+  "role_calls_D1": 40,
+  "role_calls_D2": 18
+}

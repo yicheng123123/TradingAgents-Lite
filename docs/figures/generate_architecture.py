@@ -42,7 +42,7 @@ PALETTES = {
 DIAGRAM = Template("""\
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1240" viewBox="0 0 1000 1240" role="img" aria-labelledby="title description">
   <title id="title">TradingAgents-Lite 系统架构</title>
-  <desc id="description">用户研究任务经 Analyst 生成 MarketReport，直接交给 Trader。条件式辩论与历史经验提供可选信息。Verifier 与 Risk Manager 处理提案，最终决策经独立历史结算后更新 Memory。Agent Harness 贯穿整个生命周期。</desc>
+  <desc id="description">用户研究任务经 Analyst 生成 MarketReport，直接交给 Trader。固定查询 S3、条件式辩论和历史经验均可选。Verifier 与 Risk Manager 处理提案，最终决策经独立历史结算后更新 Memory。Agent Harness 贯穿整个生命周期。</desc>
   <style>
     text {
       font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif;
@@ -93,8 +93,8 @@ DIAGRAM = Template("""\
   <rect class="rag" x="512" y="222" width="400" height="74" rx="14"/>
   <text class="module" x="288" y="252">Function Calling</text>
   <text class="detail" x="288" y="281">行情 · XBRL · 金融工具</text>
-  <text class="module" x="712" y="252">Agentic RAG</text>
-  <text class="detail" x="712" y="281">BM25 · Dense · RRF</text>
+  <text class="module" x="712" y="252">S3 RAG · 可选</text>
+  <text class="detail" x="712" y="281">固定 Query · Hybrid · Rerank</text>
   <rect class="subtle" x="88" y="306" width="824" height="44" rx="14"/>
   <text class="module" x="500" y="336">Context Engineering</text>
   <text class="detail" x="500" y="376">生成 MarketReport 与引用证据</text>
@@ -117,17 +117,17 @@ DIAGRAM = Template("""\
 
   <!-- Trader and checks -->
   <text class="stage" x="500" y="704">④ Trader · 综合决策</text>
-  <text class="detail" x="500" y="735">当前研究报告 + 历史经验 + 辩论结果</text>
+  <text class="detail" x="500" y="735">当前报告 · 可选历史经验和辩论</text>
   <text class="module" x="500" y="765">Buy / Sell / Hold</text>
 
   <rect class="panel" x="64" y="808" width="872" height="106" rx="20"/>
   <text class="stage" x="500" y="845">⑤ Verifier &amp; Risk Manager</text>
   <text class="detail" x="500" y="874">结构校验 · 引用合法性 · 时点约束 · 风险规则</text>
-  <text class="small" x="500" y="901">Verifier 可选 · Risk Manager 使用确定性规则</text>
+  <text class="small" x="500" y="901">默认启用 Verifier · Risk Manager 使用确定性规则</text>
 
   <!-- Decision and independent settlement -->
   <text class="stage" x="500" y="973">Final Decision · 最终决策</text>
-  <text class="detail" x="500" y="1004">独立历史结算 → Reflection → Memory 更新</text>
+  <text class="detail" x="500" y="1004">独立历史结算 · 启用 Memory 时才写反思</text>
   <text class="small" x="500" y="1031">结果成熟后才生成 Reflection</text>
 
   <!-- Shared infrastructure -->
@@ -145,7 +145,7 @@ DIAGRAM = Template("""\
   <text class="module" x="220" y="1174">Token Budget</text>
   <text class="module" x="500" y="1174">Trace</text>
   <text class="module" x="780" y="1174">Recovery</text>
-  <text class="small" x="500" y="1211">贯穿整个 Agent 生命周期</text>
+  <text class="small" x="500" y="1211">LangGraph · 预算预留 · 可复核轨迹</text>
 </svg>
 """)
 

@@ -8,15 +8,15 @@ V2 保留 A0–A3、B0、B1 的协议、归档和索引。新数据使用独立�
 
 29 个 Yahoo Finance 日线序列全部可用。各有 1,330 个 XNYS 交易日，合计 38,570 条 OHLCV 和 38,570 条 Adjusted Close，记录 10 次拆股及 499 次股息事件。样本从 2020-10-01 到 2026-01-16，第一个 V2 任务前有指标预热，2025 年底后仍有结算缓冲。所有序列与 SPY 和交易日历对齐。校验发现 META 在 2022-02-03 收盘下跌约 26.39%，保留该 bar 并标记。未观察到重复、缺失或零成交量日，日线粒度无法排除盘中停牌。[Yahoo Finance 历史数据](https://finance.yahoo.com/quote/AAPL/history/) · [NYSE 特殊休市](https://www.nyse.com/publicdocs/nyse/markets/american-options/rule-interpretations/2025/National_Day_of_Mourning_20250102.pdf)
 
-原始行情、供应商 Adjusted Close 与公司行为保存在本机。Yahoo OHLC 的拆股回溯量纲按任务时点还原后，仅将决策日及之前的 bars 交给工具。结算用同一快照的拆股尺度和 OHLC 价格收益。Adjusted Close 专用于审计，股息现金流、交易成本、借券和执行摩擦均未建模。历史快照可能包含供应商修订，量价也缺少当时可见性的独立认证。[行情版本与 SHA256](../results/data-expansion-v2-001/market-manifest.json)
+原始行情、供应商 Adjusted Close 与公司行为保存在本机。Yahoo OHLC 的拆股回溯量纲按任务时点还原后，仅将决策日及之前的 bars 交给工具。结算用同一快照的拆股尺度和 OHLC 价格收益。Adjusted Close 专用于审计，股息现金流、交易成本、借券和执行摩擦均未建模。历史快照可能包含供应商修订，量价也缺少当时可见性的独立认证。[行情版本与 SHA256](https://github.com/yicheng123123/TradingAgents-Lite/blob/341c4414cb9e4cccc12dc2909e98183ef8479f94/results/data-expansion-v2-001/market-manifest.json)
 
 ## SEC、新闻和基本面
 
-- 当前发布首先回放官方历史缓存，恢复 **11 份**不同版本的 SEC 原文。AAPL 5 份、MSFT 6 份。表单为 1 份 10-K、2 份 10-Q、7 份 8-K 和 1 份 8-K/A。Exhibit 99.1 原文与 SEC Company Facts 下载数量均为 0。实时批量采集命令已实现，本次执行环境无法读取配置了真实联系人邮箱的 `SEC_USER_AGENT`，所以未达到 400–600 份目标。[SEC 访问规则](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data) · [原文版本清单](../results/data-expansion-v2-001/sec-documents.jsonl)
-- 有网络配置时，采集器先读取官方 submissions 与 Company Facts，再优先下载 10-K、10-Q 及修订版，余量用于 Item 2.02 的 8-K 和同一 accession 的 Exhibit 99.1。单进程按至少 0.45 秒间隔发请求。403 或 429 后停止新 SEC 请求，缓存读取仍可继续。新抓取约束为最多 600 份原文。快照文件记录 URL、下载时间、SHA256 和缺失原因。[SEC 快照清单](../results/data-expansion-v2-001/sec-manifest.json)
+- 当前发布首先回放官方历史缓存，恢复 **11 份**不同版本的 SEC 原文。AAPL 5 份、MSFT 6 份。表单为 1 份 10-K、2 份 10-Q、7 份 8-K 和 1 份 8-K/A。Exhibit 99.1 原文与 SEC Company Facts 下载数量均为 0。实时批量采集命令已实现，本次执行环境无法读取配置了真实联系人邮箱的 `SEC_USER_AGENT`，所以未达到 400–600 份目标。[SEC 访问规则](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data) · [原文版本清单](https://github.com/yicheng123123/TradingAgents-Lite/blob/341c4414cb9e4cccc12dc2909e98183ef8479f94/results/data-expansion-v2-001/sec-documents.jsonl)
+- 有网络配置时，采集器先读取官方 submissions 与 Company Facts，再优先下载 10-K、10-Q 及修订版，余量用于 Item 2.02 的 8-K 和同一 accession 的 Exhibit 99.1。单进程按至少 0.45 秒间隔发请求。403 或 429 后停止新 SEC 请求，缓存读取仍可继续。新抓取约束为最多 600 份原文。快照文件记录 URL、下载时间、SHA256 和缺失原因。[SEC 快照清单](https://github.com/yicheng123123/TradingAgents-Lite/blob/341c4414cb9e4cccc12dc2909e98183ef8479f94/results/data-expansion-v2-001/sec-manifest.json)
 - 原文按 accession、表单、文件日期和 acceptance 时间归档。eligibility 采用文件日期与纽约时区 acceptance 日期较晚者之后的第一个交易日 16:15 ET。版本历史初见时间仍为空。11 份原文以及进入 RAG 的 65 条资料均为 `historical_proxy`，`verified_known_at` 为 0。
 - 新闻新增 20 家公司的官方 IR 或 Newsroom 标题和链接，发布日取发行人页面，保留标题级内容版本，发布时间时分和历史正文版本无法验证时留空。加上源自 Legacy 的可用标题，研究版共有 54 条新闻。20/20 是发行人来源覆盖，30 日时点覆盖率见下文。[官方新闻来源投影](../tasks/data-expansion-v2/issuer-news.json)
-- 基本面模块可消费 Company Facts，并可从官方原文内联 XBRL 提取同一 issuer 的无维度 US GAAP 数字。本次从 AAPL 和 MSFT 文档分别恢复 81、68 行原始字段，绑定原始 accession、来源 URL、SHA256 和有效时点。Development V2 的季报口径中，列出的 14 个指标里有 12 个各覆盖 8/80 题，Total Debt 与 Debt / Assets 均为 0/80。年初至今和年度覆盖逐项可查。已有的最近缓存报表可能落后于任务期当时实际最新的公司披露。[基本面来源清单](../results/data-expansion-v2-001/fundamentals-manifest.json) · [分字段覆盖](../results/data-expansion-v2-001/summary.json)
+- 基本面模块可消费 Company Facts，并可从官方原文内联 XBRL 提取同一 issuer 的无维度 US GAAP 数字。本次从 AAPL 和 MSFT 文档分别恢复 81、68 行原始字段，绑定原始 accession、来源 URL、SHA256 和有效时点。Development V2 的季报口径中，列出的 14 个指标里有 12 个各覆盖 8/80 题，Total Debt 与 Debt / Assets 均为 0/80。年初至今和年度覆盖逐项可查。已有的最近缓存报表可能落后于任务期当时实际最新的公司披露。[基本面来源清单](https://github.com/yicheng123123/TradingAgents-Lite/blob/341c4414cb9e4cccc12dc2909e98183ef8479f94/results/data-expansion-v2-001/fundamentals-manifest.json) · [分字段覆盖](../results/data-expansion-v2-001/summary.json)
 
 ## 冻结任务与隔离
 
@@ -30,11 +30,11 @@ V2 保留 A0–A3、B0、B1 的协议、归档和索引。新数据使用独立�
 
 ## 本地 RAG 与离线评测
 
-独立 A1 兼容索引使用 HTML 结构感知分块、现有 BGE 本地权重和向量缓存、Qdrant、BM25 与 RRF。65 份可用材料产生 362 个 chunk，覆盖 20 只股票和 8 个行业。每份文档最多取均匀分布的 72 个 chunk。索引占 2,139,137 字节，实测构建 4.489 秒，峰值 RSS 298,936 KiB。600 份源文档的构建耗时需要采集完成后另测。未重跑 FinanceBench 或修改原有冻结索引。[RAG 清单](../results/data-expansion-v2-001/rag-manifest.json)
+独立 A1 兼容索引使用 HTML 结构感知分块、现有 BGE 本地权重和向量缓存、Qdrant、BM25 与 RRF。65 份可用材料产生 362 个 chunk，覆盖 20 只股票和 8 个行业。每份文档最多取均匀分布的 72 个 chunk。索引占 2,139,137 字节，实测构建 4.489 秒，峰值 RSS 298,936 KiB。600 份源文档的构建耗时需要采集完成后另测。未重跑 FinanceBench 或修改原有冻结索引。[RAG 清单](https://github.com/yicheng123123/TradingAgents-Lite/blob/341c4414cb9e4cccc12dc2909e98183ef8479f94/results/data-expansion-v2-001/rag-manifest.json)
 
 行情本地快照占 13,177,127 字节，SEC 缓存回放读取 8,774,820 字节，耗时 2.876 秒。评测和输入审计耗时 4.997 秒，峰值 RSS 316,252 KiB。
 
-覆盖计数使用既有 SEC 180 日、新闻 30 日和合规 cutoff。Offline Extended 的合规财报、新闻、RAG 候选覆盖分别为 **0/200、6/200、6/200**。Development V2 为 **6/80、2/80、6/80**。逐题候选数以及模型入口前的 PIT 审计已归档，两组共 **0/280** 题发现泄漏。[Offline 覆盖](../results/data-expansion-v2-001/offline-coverage.jsonl) · [Development 覆盖](../results/data-expansion-v2-001/development-coverage.jsonl)
+覆盖计数使用既有 SEC 180 日、新闻 30 日和合规 cutoff。Offline Extended 的合规财报、新闻、RAG 候选覆盖分别为 **0/200、6/200、6/200**。Development V2 为 **6/80、2/80、6/80**。逐题候选数以及模型入口前的 PIT 审计已归档，两组共 **0/280** 题发现泄漏。[Offline 覆盖](https://github.com/yicheng123123/TradingAgents-Lite/blob/341c4414cb9e4cccc12dc2909e98183ef8479f94/results/data-expansion-v2-001/offline-coverage.jsonl) · [Development 覆盖](https://github.com/yicheng123123/TradingAgents-Lite/blob/341c4414cb9e4cccc12dc2909e98183ef8479f94/results/data-expansion-v2-001/development-coverage.jsonl)
 
 所有基线都在 Offline Extended 完成 200/200。共同规则为下一个共享交易日开盘进入，第五个共享交易日收盘结束，以方向乘以相对 SPY 超额价格收益记 Alpha，非 Hold 方向受同一 4% 日波动率风险门约束。主动方向的命中率以个股价格收益方向为准。置信区间从 117 个决策日聚类中固定种子重采样 5,000 次。
 
@@ -42,7 +42,7 @@ V2 保留 A0–A3、B0、B1 的协议、归档和索引。新数据使用独立�
 - 20 日均线覆盖 193/200，方向命中 94/193，平均 Alpha +0.136%，区间约为 [−0.350%，0.633%]。
 - Always Hold 覆盖 0/200，平均 Alpha 0%。随机方向用 5 个固定种子，覆盖各为 193/200，平均 Alpha 约在 −0.293% 到 +0.044%。
 
-逐题结果、行业分组、随机对照及置信区间均公开。独立任务的结果没有拼接为组合净值。Holdout 实际结算 0 题。[评测摘要](../results/data-expansion-v2-001/summary.json) · [逐题基线](../results/data-expansion-v2-001/offline-cases.jsonl) · [测试记录](../results/data-expansion-v2-001/tests.txt)
+逐题结果、行业分组、随机对照及置信区间均公开。独立任务的结果没有拼接为组合净值。Holdout 实际结算 0 题。[评测摘要](../results/data-expansion-v2-001/summary.json) · [逐题基线](https://github.com/yicheng123123/TradingAgents-Lite/blob/341c4414cb9e4cccc12dc2909e98183ef8479f94/results/data-expansion-v2-001/offline-cases.jsonl) · [测试记录](https://github.com/yicheng123123/TradingAgents-Lite/blob/341c4414cb9e4cccc12dc2909e98183ef8479f94/results/data-expansion-v2-001/tests.txt)
 
 ## 复现
 

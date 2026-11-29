@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "tradingagents-lite"
-version = "0.1.0"
+version = "1.0.0"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "langgraph>=1,<2",
@@ -23,6 +23,7 @@ dependencies = [
 
 [project.scripts]
 talite = "tradingagents_lite.cli:main"
+talite-demo = "tradingagents_lite.demo:main"
 
 [project.optional-dependencies]
 pdfium = ["pypdfium2>=4.30,<6"]

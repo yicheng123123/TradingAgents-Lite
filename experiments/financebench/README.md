@@ -1,0 +1,3 @@
+# FinanceBench QA
+
+The separate `python -m tradingagents_lite.financebench --help` entry retains the QA runner, tool bounds and Agentic RAG flow. Start with the [pinned original report and protocol](../../benchmarks/financebench/REPORT.md). Bundle preparation requires the original public questions and PDFs, Qdrant index, and the pinned [retrieval fixture](https://github.com/yicheng123123/TradingAgents-Lite/blob/341c4414cb9e4cccc12dc2909e98183ef8479f94/results/a1-rag-local-001/public-four-mode-queries.jsonl). The full fixture stays in its original commit. If reproducing at the original FinanceBench commit, the fixture is already tracked there. No paid run is part of the release Quick Start.

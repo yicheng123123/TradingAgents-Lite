@@ -1,0 +1,12 @@
+{
+  "holdout_retriever": "V3/S3",
+  "protocol": "FinanceBench 99 public page-anchor Test",
+  "recall_at_5_percent": {
+    "V1/R3": 39.9,
+    "V2": 41.92,
+    "V3/S3": 53.54,
+    "V4": 55.05,
+    "V6": 59.09
+  },
+  "target_v6": 70
+}
