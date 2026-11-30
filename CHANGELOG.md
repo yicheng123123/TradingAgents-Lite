@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0 candidate
+## 1.0.0 (2026-11-30)
 
 - Organize core runtime, user entry points, experiment sources and curated benchmark reports.
 - Expose Basic and fixed-query S3 decision profiles with offline equivalence checks. Keep Memory and D2 optional and preserve the independent FinanceBench workflow.

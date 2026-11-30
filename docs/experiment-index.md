@@ -120,6 +120,6 @@ H1 default; H2 research. RAG increment not established.
 - [R1 second timeout](https://github.com/yicheng123123/TradingAgents-Lite/blob/16bdf71928bc8e5c80e143ceb915936b94538e7e/results/final-agent-development-001/REPORT.md)
 - [R2 remaining-work budget and timeout policy](https://github.com/yicheng123123/TradingAgents-Lite/blob/b13fd5e24599a4df941d858031cf5b04568e8edf/results/final-agent-development-001/r2-protocol-amendment.md)
 
-## Archive branch policy
+## Archived branch tips
 
-Keep all experiment branches. The SHA links above independently pin exact versions as long as their Git objects remain reachable. A future branch cleanup should first verify a retained archive ref or tag for every commit, then ask for explicit approval. No archive tag or release tag was created in this organization pass.
+The [remote branch archive register](archive/experiment-branches.md) lists every former experiment branch, its annotated tag, full SHA and exact reproduction entry. The original frozen reports and adjacent artifacts above remain available by SHA and through their archive tag histories.

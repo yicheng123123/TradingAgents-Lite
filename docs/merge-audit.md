@@ -1,6 +1,6 @@
 # v1.0 merge audit
 
-Candidate branch `release/v1.0` starts from `origin/main` at `341c4414cb9e4cccc12dc2909e98183ef8479f94`. The final experiment remains reachable on its original branch at `d87f0f88912858c904779e5f4ed1645ec2daba94`.
+Candidate branch `release/v1.0` starts from `origin/main` at `341c4414cb9e4cccc12dc2909e98183ef8479f94`. The final experiment is preserved at the annotated `archive/final-agent-pilot` tag, which peels to `d87f0f88912858c904779e5f4ed1645ec2daba94`.
 
 ## Checks
 
@@ -10,8 +10,8 @@ Candidate branch `release/v1.0` starts from `origin/main` at `341c4414cb9e4cccc1
 - History scan covered known credential formats, SQLite magic and prohibited private-label/model path names. It found no matching blobs in the fetched remote/tag scope. This is a signature check with the usual limitations. No local ledger, cache, weights, credential file, raw private output or scoring labels enter the release index.
 - [Test verification](release-test-report.md), [path inventory](repository-inventory.md), and [asset and experiment index](experiment-index.md) provide the reviewed evidence. A few exact archived protocol and sandbox source strings still describe the original machine layout; those bytes remain scoped to historical reproduction.
 
-## Merge and tag recommendation
+## Publication procedure
 
-Review the draft PR while `main` remains stable. If its base moves, recheck the candidate against the new tip before merging. Prefer a squash merge into `main` so the stable branch records one organization change and the original experiments remain on their existing refs. Run the locked portable and full configured tests on the reviewed merge result.
+The release uses the existing pull request and a regular merge commit. All former experiment tips are protected by their individually verified annotated tags. The [archive register](archive/experiment-branches.md) records the original SHAs, reports and reproduction paths. Remote branch cleanup is conditional on the merge result, the current source branch tips and those verified tag destinations.
 
-After user approval, create annotated tag `v1.0.0` on the approved `main` commit and use [release notes](../RELEASE-NOTES.md). Keep all eight experiment branches. A later archiving pass may tag their exact SHAs before removing obsolete branch names, only after separate approval. This pass creates neither a merge nor a release.
+Tag `v1.0.0` belongs to the final reviewed `main` commit. See the [release notes](../RELEASE-NOTES.md).

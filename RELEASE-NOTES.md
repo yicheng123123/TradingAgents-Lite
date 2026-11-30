@@ -1,9 +1,20 @@
-# TradingAgents-Lite 1.0.0 candidate
+# TradingAgents-Lite v1.0.0
 
-Start at [README](README.md) for offline installation and the Mock demo. See [source navigation](docs/source-code-guide.md), [benchmark results](docs/benchmark-results.md) and [migration](docs/repository-migration.md) for the curated layout.
+A reproducible financial research agent with point-in-time inputs, a documented decision pipeline and a credential-free Mock Quick Start.
 
-The final study evaluated 580 distinct planned financial-decision instances with 576 successes. Holdout sealed and scored all 300 instances. Fixed-query H2 had a positive point estimate versus H1, with a 95% interval crossing zero and higher cost. The default remains H1. FinanceBench Agentic QA, offline Memory and fault recovery are separate findings.
+## Capabilities
 
-The proposed tag is `v1.0.0` on the reviewed merge commit. It should be created only after review and user approval. Original benchmark archives remain pinned and reproducible under their own commands and local asset requirements.
+- Hybrid S3 RAG combines BM25, BGE-small dense retrieval, cross-encoder reranking and C1 context selection. The H2 decision configuration uses a fixed retrieval query.
+- The separate FinanceBench Agentic RAG evaluation used 99 public questions per arm. Accuracy was 46.5% for fixed RAG and 68.7% for Agentic RAG.
+- Episodic Memory and Conditional Debate are optional research modules. Offline replay measured 37.4% fewer memory-context bytes and 55% fewer debate role calls.
+- MCP tooling and the Agent Harness support scoped tools, trace, verification, atomic TokenBudget metering and bounded recovery.
 
-For draft review before merge, check out `release/v1.0` when cloning. The [test report](docs/release-test-report.md) records the tested lockfile and optional regression assets.
+## Financial-decision results
+
+- Development used 80 tasks. Across 240 instances, 238 succeeded. The two reconciled timeouts remained failures. H2−H1 Alpha was +4.1 basis points with an interval spanning zero.
+- Final Holdout used 100 tasks and 300/300 successful instances. The audit recorded zero PIT violations. H2−H1 was +7.4 basis points, 95% CI [−20.3, +32.0], with 33.4% more charged Tokens.
+- H1 (`basic`) remains the cost-first default. H2 (`rag`) is available as a research profile. Holdout did not establish a reliable incremental Alpha gain.
+
+These are historical research measurements. Citation legality is distinct from factual correctness. Vendor revisions and model knowledge exposure remain possible, and the study did not measure actual portfolio execution or live trading profitability.
+
+[Quick Start](README.md) · [Benchmark navigator](benchmarks/README.md) · [Historical experiment index](docs/experiment-index.md) · [Annotated archive tags](docs/archive/experiment-branches.md) · [Limitations](docs/limitations.md)

@@ -50,7 +50,7 @@ uv run --locked --group ui streamlit run streamlit_app.py --server.address 127.0
 
 - [系统架构](docs/architecture.md)与[源码导航](docs/source-code-guide.md)
 - [Benchmark 总览](benchmarks/README.md)、[主要结果](docs/benchmark-results.md)与[评测方法](docs/evaluation-methodology.md)
-- [历史实验及复现](docs/experiment-index.md)与[目录迁移](docs/repository-migration.md)
+- [历史实验及复现](docs/experiment-index.md)、[归档标签](docs/archive/experiment-branches.md)与[目录迁移](docs/repository-migration.md)
 - [局限性](docs/limitations.md)、[Apache-2.0](LICENSE) 与 [NOTICE](NOTICE)
 
 引用合法性只验证来源与时点范围。五日历史 Alpha 衡量方向调节后的个股相对 SPY 价格收益，评测不包含实盘执行或投资组合收益。
