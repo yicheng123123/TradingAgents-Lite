@@ -16,7 +16,7 @@ No period met the preregistered sustained-decline rule. In 85.5% of format-strat
 
 All 60 attempts are accounted for in the existing SQLite ledger. The audit used 8,384 Tokens, including 5,742 input and 2,642 output. The 2,371 reasoning Tokens are part of output. The prior 31,986 Tokens remain recorded and project cumulative use is 40,370 Tokens. The audit used the Reserve phase, applied the 60,000-token cap atomically per request, and preserved the original B1 experiment caps.
 
-The [result directory](../results/temporal-knowledge-audit-001/) contains the frozen inputs, scores, budget snapshot and source receipts. The local `attempts.jsonl` adds request hashes, provider response IDs and usage. Its SHA-256 is in the summary.
+The [result directory](../results/temporal-knowledge-audit-001) contains the frozen inputs, scores, budget snapshot and source receipts. The local `attempts.jsonl` adds request hashes, provider response IDs and usage. Its SHA-256 is in the summary.
 
 ## Projection and controls
 

@@ -71,6 +71,11 @@ def prepare(out=BUNDLE, gold_out=GOLD, *, source=SOURCE, pdfs=PDFS, archive=RETR
         raise ValueError("Use a new bundle and a separate new scoring path")
     summary_path = archive / "public-four-mode-summary.json"
     queries_path = archive / "public-four-mode-queries.jsonl"
+    if not queries_path.is_file():
+        raise FileNotFoundError(
+            f"Missing {queries_path}. Use the pinned historical checkout or supply the archived "
+            "retrieval fixture. See experiments/financebench/README.md."
+        )
     summary = json.loads(summary_path.read_text())
     questions = source / "data/financebench_open_source.jsonl"
     documents = source / "data/financebench_document_information.jsonl"

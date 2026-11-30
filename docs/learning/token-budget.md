@@ -63,7 +63,7 @@ The actual prompt may exceed the 5,000-byte cap and be rejected before network I
 After setting `TALITE_API_KEY` in the WSL environment without printing it, run:
 
 ```sh
-cd /home/gaoyi/projects/tradingagents-lite
+cd /path/to/TradingAgents-Lite
 uv run --locked talite b1 --scope smoke --output results/b1-smoke-004
 ```
 

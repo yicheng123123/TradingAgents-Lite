@@ -2,7 +2,7 @@
 
 基线提交为 `c52b494a0954e22b20f4d28ad2ef71160ecaf761`。本文件中的任务设计、实验组、数据分区和预算约束为冻结协议；Phase 2.1 已补齐离线 Runner、独立评分器及进程隔离验收。正式 Private Test 仍未生成，真实模型评测仍未执行。
 
-Phase 2.3 为该冻结协议新增正式 Private Test 本地生成器和显式确认 Runner。当前仍未生成正式私有数据或运行正式评测；实现、freeze 指纹及 WSL 命令见 [Phase 2.3 生成与执行说明](counterfactual-phase2.3.md)。
+Phase 2.3 为该冻结协议新增正式 Private Test 本地生成器和显式确认 Runner。当前仍未生成正式私有数据或运行正式评测；实现、freeze 指纹及 WSL 命令见 [Phase 2.3 生成与执行说明](archive/counterfactual-phase2.3.md)。
 
 ## 任务设计与分区
 
@@ -96,8 +96,8 @@ uv run --locked python -m tradingagents_lite.counterfactual_score \
 须由用户在含有已配置凭据的 WSL Shell 里执行。命令固定 Flash，不启用自动重试；首次真实运行会校验原 TokenBudget 账本，并把 300,000 Token 阶段上限原子用于预算预留，不会初始化或清空缺失账本。
 
 ```bash
-cd /home/gaoyi/projects/tradingagents-lite
-source /home/gaoyi/.config/tradingagents-lite/glm.env
+cd /path/to/TradingAgents-Lite
+source ~/.config/tradingagents-lite/glm.env
 export TALITE_MODEL=glm-5.3-flash
 uv run --locked python -m tradingagents_lite.counterfactual_runner run \
   --data data/counterfactual-development-v1-001 \
