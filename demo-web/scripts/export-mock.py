@@ -68,7 +68,7 @@ def mock_search(task):
     return ProductionS3(Store(), Reranker())
 
 
-def event(node, *, output=None, error=None, elapsed=0):
+def event(node, *, output=None, error=None, elapsed=None):
     return {"node": node, "kind": "node", "tool": None, "error": error,
             "recovery": "not_needed", "retry": 0, "latencyMs": elapsed, "tokens": 0,
             "input": {}, "output": output or {}, "state": {}, "evidenceIds": []}

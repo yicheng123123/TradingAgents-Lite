@@ -7,7 +7,7 @@
     "type": "synthetic",
     "url": "https://github.com/yicheng123123/TradingAgents-Lite/blob/3590531e36be1ed59195490f895267f11cc57782/tradingagents_lite/demo.py"
   },
-  "exporterSha256": "5c3f9e3d765988529a16c724dfe3de56fe69df212b41d05795e5f8e8112b8c61",
+  "exporterSha256": "a113860765d6e01729ac114097c808e73fe4c7053f18e66f4980b8028c0eeb14",
   "realHttpRequests": 0,
   "replays": {
     "basic": {
@@ -19,7 +19,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 0,
+          "latencyMs": null,
           "tokens": 0,
           "input": {},
           "output": {
@@ -38,7 +38,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 0,
+          "latencyMs": null,
           "tokens": 0,
           "input": {},
           "output": {
@@ -55,7 +55,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 0.807,
+          "latencyMs": 0.129,
           "tokens": 0,
           "input": {
             "bytes": 2
@@ -74,7 +74,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 0.865,
+          "latencyMs": 0.178,
           "tokens": 0,
           "input": {
             "context_bytes": 0
@@ -109,7 +109,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 27.572,
+          "latencyMs": 22.357,
           "tokens": 190,
           "input": {
             "context_bytes": 0
@@ -150,7 +150,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 0.453,
+          "latencyMs": 0.304,
           "tokens": 0,
           "input": {
             "bytes": 2
@@ -169,7 +169,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 0.574,
+          "latencyMs": 0.391,
           "tokens": 0,
           "input": {
             "context_bytes": 0
@@ -202,7 +202,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 21.881,
+          "latencyMs": 18.886,
           "tokens": 190,
           "input": {
             "context_bytes": 0
@@ -252,7 +252,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 0.127,
+          "latencyMs": 0.128,
           "tokens": 0,
           "input": {
             "context_bytes": 0
@@ -287,7 +287,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 23.345,
+          "latencyMs": 22.163,
           "tokens": 190,
           "input": {
             "context_bytes": 0
@@ -337,7 +337,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 0.217,
+          "latencyMs": 0.191,
           "tokens": 0,
           "input": {
             "context_bytes": 0
@@ -376,7 +376,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 0.15,
+          "latencyMs": 0.128,
           "tokens": 0,
           "input": {
             "context_bytes": 0
@@ -415,7 +415,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 0,
+          "latencyMs": null,
           "tokens": 0,
           "input": {},
           "output": {
@@ -431,7 +431,7 @@
         }
       ],
       "decision": "BUY",
-      "latencyMs": 124.021,
+      "latencyMs": 108.695,
       "tokens": 570,
       "attempts": 3,
       "tools": 2,
@@ -449,7 +449,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 0,
+          "latencyMs": null,
           "tokens": 0,
           "input": {},
           "output": {
@@ -468,7 +468,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 0,
+          "latencyMs": null,
           "tokens": 0,
           "input": {},
           "output": {
@@ -485,7 +485,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 0.084,
+          "latencyMs": 0.077,
           "tokens": 0,
           "input": {
             "bytes": 2
@@ -504,7 +504,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 1.448,
+          "latencyMs": 1.717,
           "tokens": 0,
           "input": {
             "bytes": 64
@@ -523,7 +523,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 1.621,
+          "latencyMs": 1.875,
           "tokens": 0,
           "input": {
             "context_bytes": 0
@@ -560,7 +560,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 24.473,
+          "latencyMs": 18.688,
           "tokens": 190,
           "input": {
             "context_bytes": 0
@@ -603,7 +603,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 0.189,
+          "latencyMs": 0.187,
           "tokens": 0,
           "input": {
             "bytes": 2
@@ -622,7 +622,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 0.248,
+          "latencyMs": 0.244,
           "tokens": 0,
           "input": {
             "context_bytes": 0
@@ -656,7 +656,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 20.88,
+          "latencyMs": 22.229,
           "tokens": 190,
           "input": {
             "context_bytes": 0
@@ -709,7 +709,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 0.1,
+          "latencyMs": 0.121,
           "tokens": 0,
           "input": {
             "context_bytes": 0
@@ -745,7 +745,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 20.759,
+          "latencyMs": 21.219,
           "tokens": 190,
           "input": {
             "context_bytes": 0
@@ -796,7 +796,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 0.292,
+          "latencyMs": 0.25,
           "tokens": 0,
           "input": {
             "context_bytes": 0
@@ -836,7 +836,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 0.166,
+          "latencyMs": 0.154,
           "tokens": 0,
           "input": {
             "context_bytes": 0
@@ -876,7 +876,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 0,
+          "latencyMs": null,
           "tokens": 0,
           "input": {},
           "output": {
@@ -892,7 +892,7 @@
         }
       ],
       "decision": "BUY",
-      "latencyMs": 114.375,
+      "latencyMs": 102.786,
       "tokens": 570,
       "attempts": 3,
       "tools": 3,
@@ -911,7 +911,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 0,
+          "latencyMs": null,
           "tokens": 0,
           "input": {},
           "output": {
@@ -930,7 +930,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 0,
+          "latencyMs": null,
           "tokens": 0,
           "input": {},
           "output": {
@@ -947,7 +947,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 0.077,
+          "latencyMs": 0.06,
           "tokens": 0,
           "input": {
             "bytes": 2
@@ -966,7 +966,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 0.125,
+          "latencyMs": 0.099,
           "tokens": 0,
           "input": {
             "context_bytes": 0
@@ -1001,7 +1001,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 26.37,
+          "latencyMs": 18.968,
           "tokens": 190,
           "input": {
             "context_bytes": 0
@@ -1042,7 +1042,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 0.294,
+          "latencyMs": 0.218,
           "tokens": 0,
           "input": {
             "bytes": 2
@@ -1061,7 +1061,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 0.361,
+          "latencyMs": 0.291,
           "tokens": 0,
           "input": {
             "context_bytes": 0
@@ -1094,7 +1094,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 23.197,
+          "latencyMs": 18.837,
           "tokens": 190,
           "input": {
             "context_bytes": 0
@@ -1144,7 +1144,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 0.058,
+          "latencyMs": 0.077,
           "tokens": 0,
           "input": {
             "context_bytes": 0
@@ -1179,7 +1179,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 24.98,
+          "latencyMs": 17.627,
           "tokens": 190,
           "input": {
             "context_bytes": 0
@@ -1243,7 +1243,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 0.193,
+          "latencyMs": 0.245,
           "tokens": 0,
           "input": {
             "context_bytes": 0
@@ -1282,7 +1282,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 0.175,
+          "latencyMs": 0.264,
           "tokens": 0,
           "input": {
             "context_bytes": 0
@@ -1321,7 +1321,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 0,
+          "latencyMs": null,
           "tokens": 0,
           "input": {},
           "output": {
@@ -1337,7 +1337,7 @@
         }
       ],
       "decision": "BUY",
-      "latencyMs": 120.255,
+      "latencyMs": 99.552,
       "tokens": 570,
       "attempts": 3,
       "tools": 2,
@@ -1355,7 +1355,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 0,
+          "latencyMs": null,
           "tokens": 0,
           "input": {},
           "output": {
@@ -1374,7 +1374,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 0,
+          "latencyMs": null,
           "tokens": 0,
           "input": {},
           "output": {
@@ -1391,7 +1391,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 0.089,
+          "latencyMs": 0.062,
           "tokens": 0,
           "input": {
             "bytes": 2
@@ -1410,7 +1410,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 0.142,
+          "latencyMs": 0.101,
           "tokens": 0,
           "input": {
             "context_bytes": 0
@@ -1445,7 +1445,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 20.445,
+          "latencyMs": 19.731,
           "tokens": 190,
           "input": {
             "context_bytes": 0
@@ -1486,7 +1486,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 0.207,
+          "latencyMs": 0.179,
           "tokens": 0,
           "input": {
             "bytes": 2
@@ -1505,7 +1505,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 0.261,
+          "latencyMs": 0.23,
           "tokens": 0,
           "input": {
             "context_bytes": 0
@@ -1538,7 +1538,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 22.301,
+          "latencyMs": 20.466,
           "tokens": 190,
           "input": {
             "context_bytes": 0
@@ -1588,7 +1588,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 1.366,
+          "latencyMs": 1.271,
           "tokens": 0,
           "input": {
             "context_bytes": 0
@@ -1627,7 +1627,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 22.671,
+          "latencyMs": 20.015,
           "tokens": 190,
           "input": {
             "context_bytes": 336
@@ -1681,7 +1681,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 22.428,
+          "latencyMs": 21.738,
           "tokens": 190,
           "input": {
             "context_bytes": 336
@@ -1748,7 +1748,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 0.027,
+          "latencyMs": 0.023,
           "tokens": 0,
           "input": {
             "context_bytes": 0
@@ -1792,7 +1792,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 22.239,
+          "latencyMs": 18.817,
           "tokens": 190,
           "input": {
             "context_bytes": 0
@@ -1842,7 +1842,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 0.295,
+          "latencyMs": 0.211,
           "tokens": 0,
           "input": {
             "context_bytes": 0
@@ -1881,7 +1881,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 0.137,
+          "latencyMs": 0.188,
           "tokens": 0,
           "input": {
             "context_bytes": 0
@@ -1920,7 +1920,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 0,
+          "latencyMs": null,
           "tokens": 0,
           "input": {},
           "output": {
@@ -1936,7 +1936,7 @@
         }
       ],
       "decision": "BUY",
-      "latencyMs": 154.907,
+      "latencyMs": 151.499,
       "tokens": 950,
       "attempts": 5,
       "tools": 2,
@@ -1954,7 +1954,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 0,
+          "latencyMs": null,
           "tokens": 0,
           "input": {},
           "output": {
@@ -1973,7 +1973,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 0,
+          "latencyMs": null,
           "tokens": 0,
           "input": {},
           "output": {
@@ -1990,7 +1990,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 0.071,
+          "latencyMs": 0.066,
           "tokens": 0,
           "input": {
             "bytes": 2
@@ -2009,7 +2009,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 0.111,
+          "latencyMs": 0.108,
           "tokens": 0,
           "input": {
             "context_bytes": 0
@@ -2044,7 +2044,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 26.801,
+          "latencyMs": 19.064,
           "tokens": 190,
           "input": {
             "context_bytes": 0
@@ -2085,7 +2085,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 0.203,
+          "latencyMs": 0.232,
           "tokens": 0,
           "input": {
             "bytes": 2
@@ -2104,7 +2104,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 0.343,
+          "latencyMs": 0.299,
           "tokens": 0,
           "input": {
             "context_bytes": 0
@@ -2137,7 +2137,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 42.213,
+          "latencyMs": 39.436,
           "tokens": 380,
           "input": {
             "context_bytes": 0
@@ -2196,7 +2196,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 0.077,
+          "latencyMs": 0.07,
           "tokens": 0,
           "input": {
             "context_bytes": 0
@@ -2231,7 +2231,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 23.274,
+          "latencyMs": 19.215,
           "tokens": 190,
           "input": {
             "context_bytes": 0
@@ -2281,7 +2281,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 0.249,
+          "latencyMs": 0.202,
           "tokens": 0,
           "input": {
             "context_bytes": 0
@@ -2320,7 +2320,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 0.157,
+          "latencyMs": 0.127,
           "tokens": 0,
           "input": {
             "context_bytes": 0
@@ -2359,7 +2359,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 0,
+          "latencyMs": null,
           "tokens": 0,
           "input": {},
           "output": {
@@ -2375,7 +2375,7 @@
         }
       ],
       "decision": "BUY",
-      "latencyMs": 133.178,
+      "latencyMs": 114.471,
       "tokens": 760,
       "attempts": 4,
       "tools": 2,
@@ -2393,7 +2393,7 @@
           "error": null,
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 0,
+          "latencyMs": null,
           "tokens": 0,
           "input": {},
           "output": {
@@ -2412,7 +2412,7 @@
           "error": "Unexpected future bar in prediction packet",
           "recovery": "not_needed",
           "retry": 0,
-          "latencyMs": 0,
+          "latencyMs": null,
           "tokens": 0,
           "input": {},
           "output": {

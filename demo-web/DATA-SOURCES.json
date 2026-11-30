@@ -84,7 +84,7 @@
     {
       "path": "demo-web/src/data/mock.json",
       "type": "synthetic_mock_outputs",
-      "sha256": "84be93d3df59e6360751fe164b1b131f8576536462bcd2c4a7da6f401b58f80b",
+      "sha256": "8edff7781c91353c8783b34c97800d356fba6935840d612cd968fd2cba3d8ed5",
       "sources": [
         {
           "type": "synthetic",

@@ -45,7 +45,9 @@ test('research plays, pauses, steps, resets and inspects real Mock chronology', 
   await page.getByRole('button', { name: 'Step Forward' }).click()
   await expect(page.getByRole('progressbar', { name: 'Replay progress' })).toHaveAttribute('value', '1')
   await page.getByText('JSON Schema', { exact: true }).click()
-  await expect(page.getByText(/horizon_sessions/)).toBeVisible()
+  const schema = page.locator('details').filter({ has: page.getByText('JSON Schema', { exact: true }) })
+  await expect(schema.locator('pre')).toBeVisible()
+  await expect(schema.locator('pre')).toContainText('horizon_sessions')
   await page.getByRole('button', { name: 'Run Demo' }).click()
   await page.getByRole('button', { name: 'Pause', exact: true }).click()
   await expect(page.getByRole('button', { name: 'Run Demo' })).toBeEnabled()
@@ -152,7 +154,7 @@ test('mobile navigation, light theme, persistence and page width', async ({ page
   await page.setViewportSize({ width: 390, height: 844 })
   await english(page)
   await page.getByRole('button', { name: 'Open navigation' }).click()
-  await page.getByRole('link', { name: 'Retrieval Lab', exact: true }).click()
+  await page.getByRole('navigation', { name: 'Workspace navigation' }).getByRole('link', { name: 'Retrieval Lab', exact: true }).click()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Retrieval Lab')
   await page.getByRole('button', { name: 'Switch to light theme' }).click()
   await page.reload()
@@ -180,13 +182,16 @@ test('1280px and 1920px workstation layouts keep charts and tables in the viewpo
 
 test('capture actual desktop and mobile previews', async ({ page }) => {
   test.skip(!process.env.DEMO_CAPTURE, 'Set DEMO_CAPTURE=1 to refresh checked-in screenshots.')
+  test.setTimeout(60000)
   await page.setViewportSize({ width: 1440, height: 900 })
   for (const route of routes) {
     await page.goto('./#/' + route)
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
     if (route === 'research' || route === 'trace') {
+      await page.getByRole('combobox', { name: '演示案例' }).selectOption(route === 'research' ? 'rag' : 'debate')
       await page.getByRole('button', { name: '运行演示' }).click()
       await expect(page.getByRole('button', { name: '步进', exact: true })).toBeDisabled({ timeout: 12000 })
+      if (route === 'trace') await page.getByRole('button', { name: 'Bull', exact: true }).click()
     }
     if (route === 'harness') {
       await page.getByRole('combobox', { name: '故障类型' }).selectOption('Provider Timeout')
@@ -197,6 +202,12 @@ test('capture actual desktop and mobile previews', async ({ page }) => {
     if (route === 'benchmark') await page.getByRole('button', { name: '金融决策', exact: true }).click()
     await page.screenshot({ path: 'screenshots/' + route + '.png', animations: 'disabled' })
   }
+  await page.goto('./#/overview')
+  await page.getByRole('button', { name: '开始面试导览' }).click()
+  await page.getByRole('button', { name: '下一步' }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('研究工作区')
+  await page.screenshot({ path: 'screenshots/interview.png', animations: 'disabled' })
+  await page.getByRole('button', { name: '退出导览' }).click()
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('./#/overview')
   await page.screenshot({ path: 'screenshots/mobile.png', animations: 'disabled' })

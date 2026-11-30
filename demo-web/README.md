@@ -1,6 +1,6 @@
 # TradingAgents-Lite Interview Demo
 
-[打开公开演示](https://yicheng123123.github.io/TradingAgents-Lite/) · [数据与口径](#数据与口径) · [验收记录](TESTS.md)
+[打开公开演示](https://yicheng123123.github.io/TradingAgents-Lite/) · [数据与口径](#数据与口径) · [验收记录与截图](TESTS.md)
 
 本站是浏览器内运行的研究终端。默认中文和深色主题。右上角可以切换语言、主题和回放案例。侧栏的面试模式提供七步共五分钟的中文讲解提示。
 
@@ -22,12 +22,12 @@ npm run typecheck
 npm run lint
 npm test
 npm run build
-npx playwright install chromium
+npx playwright install --only-shell chromium
 npm run test:e2e
 DEMO_CAPTURE=1 npm run test:e2e -- --grep 'capture actual'
 ```
 
-Linux 缺少 Chromium 系统库时，使用 `npx playwright install --with-deps chromium`。用 `DEMO_BASE_URL=https://yicheng123123.github.io/TradingAgents-Lite/ npm run test:e2e` 可以对公开站执行相同验收。
+Linux 缺少 Chromium 系统库时，使用 `npx playwright install --with-deps --only-shell chromium`。用 `DEMO_BASE_URL=https://yicheng123123.github.io/TradingAgents-Lite/ npm run test:e2e` 可以对公开站执行相同验收。
 
 ## 数据与口径
 

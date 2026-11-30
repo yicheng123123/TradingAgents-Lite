@@ -46,7 +46,7 @@ export function Slider({ label, value, min, max, step = 1, unit = '', onChange }
 }) {
   const decimals = step < 1 ? (step.toString().split('.')[1]?.length ?? 0) : 0
   return <label className="slider"><span>{label}<output>{number(value, decimals)}{unit}</output></span>
-    <input type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(e.currentTarget.valueAsNumber)} />
+    <input type="range" aria-label={label} min={min} max={max} step={step} value={value} onChange={(e) => onChange(e.currentTarget.valueAsNumber)} />
   </label>
 }
 export function Flow({ nodes }: { nodes: string[] }) {
