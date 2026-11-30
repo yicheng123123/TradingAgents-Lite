@@ -25,6 +25,12 @@
 | `full-demo` | 可选 Memory 与 D2 Debate 的系统展示 | `talite-demo --profile full-demo --debate`；Memory 通过 Python API 显式接入 |
 | `financebench` | 独立问答评测，可用动态 Agentic RAG | 原 FinanceBench 入口和固定版本见[复现指南](experiments/financebench/README.md) |
 
+## 面试演示网站
+
+[Live Demo](https://yicheng123123.github.io/TradingAgents-Lite/) · [使用与复现](demo-web/README.md)
+
+在浏览器运行离线 Agent 回放、检查执行轨迹、调整检索和记忆参数，并查看公开 Benchmark。面试模式提供五分钟讲解路径。
+
 ## Streamlit
 
 本地研究终端展示任务、轨迹、证据、Memory、预算和已归档 Benchmark。启动与浏览不需要 API Key。本地行情或向量资产缺失时，真实任务显示不可用。

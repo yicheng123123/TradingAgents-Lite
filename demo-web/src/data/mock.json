@@ -1,0 +1,3231 @@
+{
+  "provenance": {
+    "path": "tradingagents_lite/demo.py",
+    "commit": "3590531e36be1ed59195490f895267f11cc57782",
+    "sha256": "2356587ca0ec88c4960df3b56168931db2debbafe2dd9c04702f85429f4a2410",
+    "definition": "Actual local Mock graph events, synthetic inputs and token receipts; latency varies by local run.",
+    "type": "synthetic",
+    "url": "https://github.com/yicheng123123/TradingAgents-Lite/blob/3590531e36be1ed59195490f895267f11cc57782/tradingagents_lite/demo.py"
+  },
+  "exporterSha256": "a113860765d6e01729ac114097c808e73fe4c7053f18e66f4980b8028c0eeb14",
+  "realHttpRequests": 0,
+  "replays": {
+    "basic": {
+      "events": [
+        {
+          "node": "task",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": null,
+          "tokens": 0,
+          "input": {},
+          "output": {
+            "task_id": "mock-example",
+            "symbol": "DEMO",
+            "decision_date": "2024-02-01",
+            "horizon_sessions": 5
+          },
+          "state": {},
+          "evidenceIds": []
+        },
+        {
+          "node": "pit",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": null,
+          "tokens": 0,
+          "input": {},
+          "output": {
+            "cutoff": "2024-02-01T21:15:00+00:00",
+            "eligibleBars": 23
+          },
+          "state": {},
+          "evidenceIds": []
+        },
+        {
+          "node": "tools",
+          "kind": "tool",
+          "tool": "xbrl_fundamentals",
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": 0.129,
+          "tokens": 0,
+          "input": {
+            "bytes": 2
+          },
+          "output": {
+            "items": 0,
+            "bytes": 105
+          },
+          "state": {},
+          "evidenceIds": []
+        },
+        {
+          "node": "prepare",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": 0.178,
+          "tokens": 0,
+          "input": {
+            "context_bytes": 0
+          },
+          "output": {
+            "fields": [
+              "citation_trace",
+              "context_ids",
+              "errors",
+              "evidence",
+              "messages",
+              "pending",
+              "rounds",
+              "structured_output_trace",
+              "tool_trace"
+            ],
+            "round": 0,
+            "provider_attempts": []
+          },
+          "state": {
+            "rounds": 0,
+            "pending": 0,
+            "errors": [],
+            "context_ids": []
+          },
+          "evidenceIds": []
+        },
+        {
+          "node": "analyst",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": 22.357,
+          "tokens": 190,
+          "input": {
+            "context_bytes": 0
+          },
+          "output": {
+            "fields": [
+              "messages",
+              "pending",
+              "rounds"
+            ],
+            "round": 0,
+            "provider_attempts": [
+              {
+                "logical_call": 1,
+                "status": "ok",
+                "structured_stage": "market_report",
+                "structured_repair": false,
+                "tool_names": [
+                  "market_indicators"
+                ],
+                "charged_tokens": 190,
+                "error_code": null
+              }
+            ]
+          },
+          "state": {
+            "rounds": 1,
+            "pending": 1,
+            "errors": [],
+            "context_ids": []
+          },
+          "evidenceIds": []
+        },
+        {
+          "node": "tools",
+          "kind": "tool",
+          "tool": "market_indicators",
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": 0.304,
+          "tokens": 0,
+          "input": {
+            "bytes": 2
+          },
+          "output": {
+            "items": 0,
+            "bytes": 168
+          },
+          "state": {},
+          "evidenceIds": []
+        },
+        {
+          "node": "tools",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": 0.391,
+          "tokens": 0,
+          "input": {
+            "context_bytes": 0
+          },
+          "output": {
+            "fields": [
+              "context_ids",
+              "evidence",
+              "messages",
+              "pending",
+              "tool_trace"
+            ],
+            "round": 0,
+            "provider_attempts": []
+          },
+          "state": {
+            "rounds": 1,
+            "pending": 0,
+            "errors": [],
+            "context_ids": [
+              "DEMO:2024-02-01:indicators"
+            ]
+          },
+          "evidenceIds": []
+        },
+        {
+          "node": "analyst",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": 18.886,
+          "tokens": 190,
+          "input": {
+            "context_bytes": 0
+          },
+          "output": {
+            "fields": [
+              "citation_trace",
+              "pending",
+              "report",
+              "structured_output_trace"
+            ],
+            "round": 0,
+            "report": {
+              "view": "Offline mock retrieval and volatility check.",
+              "evidence_ids": [
+                "DEMO:2024-02-01:indicators"
+              ]
+            },
+            "provider_attempts": [
+              {
+                "logical_call": 2,
+                "status": "ok",
+                "structured_stage": "market_report",
+                "structured_repair": false,
+                "tool_names": [],
+                "charged_tokens": 190,
+                "error_code": null
+              }
+            ]
+          },
+          "state": {
+            "rounds": 1,
+            "pending": 0,
+            "errors": [],
+            "context_ids": [
+              "DEMO:2024-02-01:indicators"
+            ]
+          },
+          "evidenceIds": [
+            "DEMO:2024-02-01:indicators"
+          ]
+        },
+        {
+          "node": "route",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": 0.128,
+          "tokens": 0,
+          "input": {
+            "context_bytes": 0
+          },
+          "output": {
+            "fields": [
+              "debate_trace"
+            ],
+            "round": 0,
+            "debate_trace": [
+              {
+                "reason": "disabled",
+                "triggered": false
+              }
+            ],
+            "provider_attempts": []
+          },
+          "state": {
+            "rounds": 1,
+            "pending": 0,
+            "errors": [],
+            "context_ids": [
+              "DEMO:2024-02-01:indicators"
+            ]
+          },
+          "evidenceIds": []
+        },
+        {
+          "node": "trader",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": 22.163,
+          "tokens": 190,
+          "input": {
+            "context_bytes": 0
+          },
+          "output": {
+            "fields": [
+              "citation_trace",
+              "proposal",
+              "structured_output_trace"
+            ],
+            "round": 0,
+            "proposal": {
+              "action": "buy",
+              "rationale": "Synthetic workflow test only.",
+              "evidence_ids": [
+                "DEMO:2024-02-01:indicators"
+              ]
+            },
+            "provider_attempts": [
+              {
+                "logical_call": 3,
+                "status": "ok",
+                "structured_stage": "proposal",
+                "structured_repair": false,
+                "tool_names": [],
+                "charged_tokens": 190,
+                "error_code": null
+              }
+            ]
+          },
+          "state": {
+            "rounds": 1,
+            "pending": 0,
+            "errors": [],
+            "context_ids": [
+              "DEMO:2024-02-01:indicators"
+            ]
+          },
+          "evidenceIds": [
+            "DEMO:2024-02-01:indicators"
+          ]
+        },
+        {
+          "node": "verifier",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": 0.191,
+          "tokens": 0,
+          "input": {
+            "context_bytes": 0
+          },
+          "output": {
+            "fields": [
+              "a3_verify_retry",
+              "verification"
+            ],
+            "round": 0,
+            "verification": {
+              "passed": true,
+              "violations": [],
+              "error_code": null,
+              "repairable": false,
+              "suggested_action": "risk_review",
+              "citation_validity": "passed",
+              "citation_entailment": "not_assessed"
+            },
+            "provider_attempts": []
+          },
+          "state": {
+            "rounds": 1,
+            "pending": 0,
+            "errors": [],
+            "context_ids": [
+              "DEMO:2024-02-01:indicators"
+            ]
+          },
+          "evidenceIds": []
+        },
+        {
+          "node": "risk",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": 0.128,
+          "tokens": 0,
+          "input": {
+            "context_bytes": 0
+          },
+          "output": {
+            "fields": [
+              "decision"
+            ],
+            "round": 0,
+            "decision": {
+              "action": "buy",
+              "rationale": "Synthetic workflow test only.",
+              "evidence_ids": [
+                "DEMO:2024-02-01:indicators"
+              ],
+              "risk_veto": null
+            },
+            "provider_attempts": []
+          },
+          "state": {
+            "rounds": 1,
+            "pending": 0,
+            "errors": [],
+            "context_ids": [
+              "DEMO:2024-02-01:indicators"
+            ]
+          },
+          "evidenceIds": [
+            "DEMO:2024-02-01:indicators"
+          ]
+        },
+        {
+          "node": "decision",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": null,
+          "tokens": 0,
+          "input": {},
+          "output": {
+            "action": "buy",
+            "rationale": "Synthetic workflow test only.",
+            "evidence_ids": [
+              "DEMO:2024-02-01:indicators"
+            ],
+            "risk_veto": null
+          },
+          "state": {},
+          "evidenceIds": []
+        }
+      ],
+      "decision": "BUY",
+      "latencyMs": 108.695,
+      "tokens": 570,
+      "attempts": 3,
+      "tools": 2,
+      "evidence": {
+        "DEMO:2024-02-01:indicators": "market_indicators · synthetic OHLC bars"
+      },
+      "errors": []
+    },
+    "rag": {
+      "events": [
+        {
+          "node": "task",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": null,
+          "tokens": 0,
+          "input": {},
+          "output": {
+            "task_id": "mock-example",
+            "symbol": "DEMO",
+            "decision_date": "2024-02-01",
+            "horizon_sessions": 5
+          },
+          "state": {},
+          "evidenceIds": []
+        },
+        {
+          "node": "pit",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": null,
+          "tokens": 0,
+          "input": {},
+          "output": {
+            "cutoff": "2024-02-01T21:15:00+00:00",
+            "eligibleBars": 23
+          },
+          "state": {},
+          "evidenceIds": []
+        },
+        {
+          "node": "tools",
+          "kind": "tool",
+          "tool": "xbrl_fundamentals",
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": 0.077,
+          "tokens": 0,
+          "input": {
+            "bytes": 2
+          },
+          "output": {
+            "items": 0,
+            "bytes": 105
+          },
+          "state": {},
+          "evidenceIds": []
+        },
+        {
+          "node": "tools",
+          "kind": "tool",
+          "tool": "rag_search",
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": 1.717,
+          "tokens": 0,
+          "input": {
+            "bytes": 64
+          },
+          "output": {
+            "items": 1,
+            "bytes": 918
+          },
+          "state": {},
+          "evidenceIds": []
+        },
+        {
+          "node": "prepare",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": 1.875,
+          "tokens": 0,
+          "input": {
+            "context_bytes": 0
+          },
+          "output": {
+            "fields": [
+              "citation_trace",
+              "context_ids",
+              "errors",
+              "evidence",
+              "messages",
+              "pending",
+              "rounds",
+              "structured_output_trace",
+              "tool_trace"
+            ],
+            "round": 0,
+            "provider_attempts": []
+          },
+          "state": {
+            "rounds": 0,
+            "pending": 0,
+            "errors": [],
+            "context_ids": [
+              "chunk:d73fc5f0-f559-551c-9ed2-626ff54649e1"
+            ]
+          },
+          "evidenceIds": []
+        },
+        {
+          "node": "analyst",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": 18.688,
+          "tokens": 190,
+          "input": {
+            "context_bytes": 0
+          },
+          "output": {
+            "fields": [
+              "messages",
+              "pending",
+              "rounds"
+            ],
+            "round": 0,
+            "provider_attempts": [
+              {
+                "logical_call": 1,
+                "status": "ok",
+                "structured_stage": "market_report",
+                "structured_repair": false,
+                "tool_names": [
+                  "market_indicators"
+                ],
+                "charged_tokens": 190,
+                "error_code": null
+              }
+            ]
+          },
+          "state": {
+            "rounds": 1,
+            "pending": 1,
+            "errors": [],
+            "context_ids": [
+              "chunk:d73fc5f0-f559-551c-9ed2-626ff54649e1"
+            ]
+          },
+          "evidenceIds": []
+        },
+        {
+          "node": "tools",
+          "kind": "tool",
+          "tool": "market_indicators",
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": 0.187,
+          "tokens": 0,
+          "input": {
+            "bytes": 2
+          },
+          "output": {
+            "items": 0,
+            "bytes": 168
+          },
+          "state": {},
+          "evidenceIds": []
+        },
+        {
+          "node": "tools",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": 0.244,
+          "tokens": 0,
+          "input": {
+            "context_bytes": 0
+          },
+          "output": {
+            "fields": [
+              "context_ids",
+              "evidence",
+              "messages",
+              "pending",
+              "tool_trace"
+            ],
+            "round": 0,
+            "provider_attempts": []
+          },
+          "state": {
+            "rounds": 1,
+            "pending": 0,
+            "errors": [],
+            "context_ids": [
+              "DEMO:2024-02-01:indicators",
+              "chunk:d73fc5f0-f559-551c-9ed2-626ff54649e1"
+            ]
+          },
+          "evidenceIds": []
+        },
+        {
+          "node": "analyst",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": 22.229,
+          "tokens": 190,
+          "input": {
+            "context_bytes": 0
+          },
+          "output": {
+            "fields": [
+              "citation_trace",
+              "pending",
+              "report",
+              "structured_output_trace"
+            ],
+            "round": 0,
+            "report": {
+              "view": "Offline mock retrieval and volatility check.",
+              "evidence_ids": [
+                "chunk:d73fc5f0-f559-551c-9ed2-626ff54649e1",
+                "DEMO:2024-02-01:indicators"
+              ]
+            },
+            "provider_attempts": [
+              {
+                "logical_call": 2,
+                "status": "ok",
+                "structured_stage": "market_report",
+                "structured_repair": false,
+                "tool_names": [],
+                "charged_tokens": 190,
+                "error_code": null
+              }
+            ]
+          },
+          "state": {
+            "rounds": 1,
+            "pending": 0,
+            "errors": [],
+            "context_ids": [
+              "DEMO:2024-02-01:indicators",
+              "chunk:d73fc5f0-f559-551c-9ed2-626ff54649e1"
+            ]
+          },
+          "evidenceIds": [
+            "chunk:d73fc5f0-f559-551c-9ed2-626ff54649e1",
+            "DEMO:2024-02-01:indicators"
+          ]
+        },
+        {
+          "node": "route",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": 0.121,
+          "tokens": 0,
+          "input": {
+            "context_bytes": 0
+          },
+          "output": {
+            "fields": [
+              "debate_trace"
+            ],
+            "round": 0,
+            "debate_trace": [
+              {
+                "reason": "disabled",
+                "triggered": false
+              }
+            ],
+            "provider_attempts": []
+          },
+          "state": {
+            "rounds": 1,
+            "pending": 0,
+            "errors": [],
+            "context_ids": [
+              "DEMO:2024-02-01:indicators",
+              "chunk:d73fc5f0-f559-551c-9ed2-626ff54649e1"
+            ]
+          },
+          "evidenceIds": []
+        },
+        {
+          "node": "trader",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": 21.219,
+          "tokens": 190,
+          "input": {
+            "context_bytes": 0
+          },
+          "output": {
+            "fields": [
+              "citation_trace",
+              "proposal",
+              "structured_output_trace"
+            ],
+            "round": 0,
+            "proposal": {
+              "action": "buy",
+              "rationale": "Synthetic workflow test only.",
+              "evidence_ids": [
+                "chunk:d73fc5f0-f559-551c-9ed2-626ff54649e1"
+              ]
+            },
+            "provider_attempts": [
+              {
+                "logical_call": 3,
+                "status": "ok",
+                "structured_stage": "proposal",
+                "structured_repair": false,
+                "tool_names": [],
+                "charged_tokens": 190,
+                "error_code": null
+              }
+            ]
+          },
+          "state": {
+            "rounds": 1,
+            "pending": 0,
+            "errors": [],
+            "context_ids": [
+              "DEMO:2024-02-01:indicators",
+              "chunk:d73fc5f0-f559-551c-9ed2-626ff54649e1"
+            ]
+          },
+          "evidenceIds": [
+            "chunk:d73fc5f0-f559-551c-9ed2-626ff54649e1"
+          ]
+        },
+        {
+          "node": "verifier",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": 0.25,
+          "tokens": 0,
+          "input": {
+            "context_bytes": 0
+          },
+          "output": {
+            "fields": [
+              "a3_verify_retry",
+              "verification"
+            ],
+            "round": 0,
+            "verification": {
+              "passed": true,
+              "violations": [],
+              "error_code": null,
+              "repairable": false,
+              "suggested_action": "risk_review",
+              "citation_validity": "passed",
+              "citation_entailment": "not_assessed"
+            },
+            "provider_attempts": []
+          },
+          "state": {
+            "rounds": 1,
+            "pending": 0,
+            "errors": [],
+            "context_ids": [
+              "DEMO:2024-02-01:indicators",
+              "chunk:d73fc5f0-f559-551c-9ed2-626ff54649e1"
+            ]
+          },
+          "evidenceIds": []
+        },
+        {
+          "node": "risk",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": 0.154,
+          "tokens": 0,
+          "input": {
+            "context_bytes": 0
+          },
+          "output": {
+            "fields": [
+              "decision"
+            ],
+            "round": 0,
+            "decision": {
+              "action": "buy",
+              "rationale": "Synthetic workflow test only.",
+              "evidence_ids": [
+                "chunk:d73fc5f0-f559-551c-9ed2-626ff54649e1"
+              ],
+              "risk_veto": null
+            },
+            "provider_attempts": []
+          },
+          "state": {
+            "rounds": 1,
+            "pending": 0,
+            "errors": [],
+            "context_ids": [
+              "DEMO:2024-02-01:indicators",
+              "chunk:d73fc5f0-f559-551c-9ed2-626ff54649e1"
+            ]
+          },
+          "evidenceIds": [
+            "chunk:d73fc5f0-f559-551c-9ed2-626ff54649e1"
+          ]
+        },
+        {
+          "node": "decision",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": null,
+          "tokens": 0,
+          "input": {},
+          "output": {
+            "action": "buy",
+            "rationale": "Synthetic workflow test only.",
+            "evidence_ids": [
+              "chunk:d73fc5f0-f559-551c-9ed2-626ff54649e1"
+            ],
+            "risk_veto": null
+          },
+          "state": {},
+          "evidenceIds": []
+        }
+      ],
+      "decision": "BUY",
+      "latencyMs": 102.786,
+      "tokens": 570,
+      "attempts": 3,
+      "tools": 3,
+      "evidence": {
+        "chunk:d73fc5f0-f559-551c-9ed2-626ff54649e1": "Synthetic headline · Revenue increased 12% and management revised its financial outlook. Synthetic issuer DEMO.",
+        "DEMO:2024-02-01:indicators": "market_indicators · synthetic OHLC bars"
+      },
+      "errors": []
+    },
+    "memory": {
+      "events": [
+        {
+          "node": "task",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": null,
+          "tokens": 0,
+          "input": {},
+          "output": {
+            "task_id": "mock-example",
+            "symbol": "DEMO",
+            "decision_date": "2024-02-01",
+            "horizon_sessions": 5
+          },
+          "state": {},
+          "evidenceIds": []
+        },
+        {
+          "node": "pit",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": null,
+          "tokens": 0,
+          "input": {},
+          "output": {
+            "cutoff": "2024-02-01T21:15:00+00:00",
+            "eligibleBars": 23
+          },
+          "state": {},
+          "evidenceIds": []
+        },
+        {
+          "node": "tools",
+          "kind": "tool",
+          "tool": "xbrl_fundamentals",
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": 0.06,
+          "tokens": 0,
+          "input": {
+            "bytes": 2
+          },
+          "output": {
+            "items": 0,
+            "bytes": 105
+          },
+          "state": {},
+          "evidenceIds": []
+        },
+        {
+          "node": "prepare",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": 0.099,
+          "tokens": 0,
+          "input": {
+            "context_bytes": 0
+          },
+          "output": {
+            "fields": [
+              "citation_trace",
+              "context_ids",
+              "errors",
+              "evidence",
+              "messages",
+              "pending",
+              "rounds",
+              "structured_output_trace",
+              "tool_trace"
+            ],
+            "round": 0,
+            "provider_attempts": []
+          },
+          "state": {
+            "rounds": 0,
+            "pending": 0,
+            "errors": [],
+            "context_ids": []
+          },
+          "evidenceIds": []
+        },
+        {
+          "node": "analyst",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": 18.968,
+          "tokens": 190,
+          "input": {
+            "context_bytes": 0
+          },
+          "output": {
+            "fields": [
+              "messages",
+              "pending",
+              "rounds"
+            ],
+            "round": 0,
+            "provider_attempts": [
+              {
+                "logical_call": 1,
+                "status": "ok",
+                "structured_stage": "market_report",
+                "structured_repair": false,
+                "tool_names": [
+                  "market_indicators"
+                ],
+                "charged_tokens": 190,
+                "error_code": null
+              }
+            ]
+          },
+          "state": {
+            "rounds": 1,
+            "pending": 1,
+            "errors": [],
+            "context_ids": []
+          },
+          "evidenceIds": []
+        },
+        {
+          "node": "tools",
+          "kind": "tool",
+          "tool": "market_indicators",
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": 0.218,
+          "tokens": 0,
+          "input": {
+            "bytes": 2
+          },
+          "output": {
+            "items": 0,
+            "bytes": 168
+          },
+          "state": {},
+          "evidenceIds": []
+        },
+        {
+          "node": "tools",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": 0.291,
+          "tokens": 0,
+          "input": {
+            "context_bytes": 0
+          },
+          "output": {
+            "fields": [
+              "context_ids",
+              "evidence",
+              "messages",
+              "pending",
+              "tool_trace"
+            ],
+            "round": 0,
+            "provider_attempts": []
+          },
+          "state": {
+            "rounds": 1,
+            "pending": 0,
+            "errors": [],
+            "context_ids": [
+              "DEMO:2024-02-01:indicators"
+            ]
+          },
+          "evidenceIds": []
+        },
+        {
+          "node": "analyst",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": 18.837,
+          "tokens": 190,
+          "input": {
+            "context_bytes": 0
+          },
+          "output": {
+            "fields": [
+              "citation_trace",
+              "pending",
+              "report",
+              "structured_output_trace"
+            ],
+            "round": 0,
+            "report": {
+              "view": "Offline mock retrieval and volatility check.",
+              "evidence_ids": [
+                "DEMO:2024-02-01:indicators"
+              ]
+            },
+            "provider_attempts": [
+              {
+                "logical_call": 2,
+                "status": "ok",
+                "structured_stage": "market_report",
+                "structured_repair": false,
+                "tool_names": [],
+                "charged_tokens": 190,
+                "error_code": null
+              }
+            ]
+          },
+          "state": {
+            "rounds": 1,
+            "pending": 0,
+            "errors": [],
+            "context_ids": [
+              "DEMO:2024-02-01:indicators"
+            ]
+          },
+          "evidenceIds": [
+            "DEMO:2024-02-01:indicators"
+          ]
+        },
+        {
+          "node": "route",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": 0.077,
+          "tokens": 0,
+          "input": {
+            "context_bytes": 0
+          },
+          "output": {
+            "fields": [
+              "debate_trace"
+            ],
+            "round": 0,
+            "debate_trace": [
+              {
+                "reason": "disabled",
+                "triggered": false
+              }
+            ],
+            "provider_attempts": []
+          },
+          "state": {
+            "rounds": 1,
+            "pending": 0,
+            "errors": [],
+            "context_ids": [
+              "DEMO:2024-02-01:indicators"
+            ]
+          },
+          "evidenceIds": []
+        },
+        {
+          "node": "trader",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": 17.627,
+          "tokens": 190,
+          "input": {
+            "context_bytes": 0
+          },
+          "output": {
+            "fields": [
+              "citation_trace",
+              "memory_trace",
+              "proposal",
+              "structured_output_trace"
+            ],
+            "round": 0,
+            "proposal": {
+              "action": "buy",
+              "rationale": "Synthetic workflow test only.",
+              "evidence_ids": [
+                "DEMO:2024-02-01:indicators"
+              ]
+            },
+            "memory_trace": {
+              "context": [
+                {
+                  "episode_id": "synthetic-historical-01",
+                  "lesson": "Check whether the prior trend survives a volatility increase."
+                }
+              ],
+              "selected": [],
+              "injected_ids": [
+                "synthetic-historical-01"
+              ],
+              "passed_to_backend": true
+            },
+            "provider_attempts": [
+              {
+                "logical_call": 3,
+                "status": "ok",
+                "structured_stage": "proposal",
+                "structured_repair": false,
+                "tool_names": [],
+                "charged_tokens": 190,
+                "error_code": null
+              }
+            ]
+          },
+          "state": {
+            "rounds": 1,
+            "pending": 0,
+            "errors": [],
+            "context_ids": [
+              "DEMO:2024-02-01:indicators"
+            ]
+          },
+          "evidenceIds": [
+            "DEMO:2024-02-01:indicators"
+          ]
+        },
+        {
+          "node": "verifier",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": 0.245,
+          "tokens": 0,
+          "input": {
+            "context_bytes": 0
+          },
+          "output": {
+            "fields": [
+              "a3_verify_retry",
+              "verification"
+            ],
+            "round": 0,
+            "verification": {
+              "passed": true,
+              "violations": [],
+              "error_code": null,
+              "repairable": false,
+              "suggested_action": "risk_review",
+              "citation_validity": "passed",
+              "citation_entailment": "not_assessed"
+            },
+            "provider_attempts": []
+          },
+          "state": {
+            "rounds": 1,
+            "pending": 0,
+            "errors": [],
+            "context_ids": [
+              "DEMO:2024-02-01:indicators"
+            ]
+          },
+          "evidenceIds": []
+        },
+        {
+          "node": "risk",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": 0.264,
+          "tokens": 0,
+          "input": {
+            "context_bytes": 0
+          },
+          "output": {
+            "fields": [
+              "decision"
+            ],
+            "round": 0,
+            "decision": {
+              "action": "buy",
+              "rationale": "Synthetic workflow test only.",
+              "evidence_ids": [
+                "DEMO:2024-02-01:indicators"
+              ],
+              "risk_veto": null
+            },
+            "provider_attempts": []
+          },
+          "state": {
+            "rounds": 1,
+            "pending": 0,
+            "errors": [],
+            "context_ids": [
+              "DEMO:2024-02-01:indicators"
+            ]
+          },
+          "evidenceIds": [
+            "DEMO:2024-02-01:indicators"
+          ]
+        },
+        {
+          "node": "decision",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": null,
+          "tokens": 0,
+          "input": {},
+          "output": {
+            "action": "buy",
+            "rationale": "Synthetic workflow test only.",
+            "evidence_ids": [
+              "DEMO:2024-02-01:indicators"
+            ],
+            "risk_veto": null
+          },
+          "state": {},
+          "evidenceIds": []
+        }
+      ],
+      "decision": "BUY",
+      "latencyMs": 99.552,
+      "tokens": 570,
+      "attempts": 3,
+      "tools": 2,
+      "evidence": {
+        "DEMO:2024-02-01:indicators": "market_indicators · synthetic OHLC bars"
+      },
+      "errors": []
+    },
+    "debate": {
+      "events": [
+        {
+          "node": "task",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": null,
+          "tokens": 0,
+          "input": {},
+          "output": {
+            "task_id": "mock-example",
+            "symbol": "DEMO",
+            "decision_date": "2024-02-01",
+            "horizon_sessions": 5
+          },
+          "state": {},
+          "evidenceIds": []
+        },
+        {
+          "node": "pit",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": null,
+          "tokens": 0,
+          "input": {},
+          "output": {
+            "cutoff": "2024-02-01T21:15:00+00:00",
+            "eligibleBars": 23
+          },
+          "state": {},
+          "evidenceIds": []
+        },
+        {
+          "node": "tools",
+          "kind": "tool",
+          "tool": "xbrl_fundamentals",
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": 0.062,
+          "tokens": 0,
+          "input": {
+            "bytes": 2
+          },
+          "output": {
+            "items": 0,
+            "bytes": 105
+          },
+          "state": {},
+          "evidenceIds": []
+        },
+        {
+          "node": "prepare",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": 0.101,
+          "tokens": 0,
+          "input": {
+            "context_bytes": 0
+          },
+          "output": {
+            "fields": [
+              "citation_trace",
+              "context_ids",
+              "errors",
+              "evidence",
+              "messages",
+              "pending",
+              "rounds",
+              "structured_output_trace",
+              "tool_trace"
+            ],
+            "round": 0,
+            "provider_attempts": []
+          },
+          "state": {
+            "rounds": 0,
+            "pending": 0,
+            "errors": [],
+            "context_ids": []
+          },
+          "evidenceIds": []
+        },
+        {
+          "node": "analyst",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": 19.731,
+          "tokens": 190,
+          "input": {
+            "context_bytes": 0
+          },
+          "output": {
+            "fields": [
+              "messages",
+              "pending",
+              "rounds"
+            ],
+            "round": 0,
+            "provider_attempts": [
+              {
+                "logical_call": 1,
+                "status": "ok",
+                "structured_stage": "market_report",
+                "structured_repair": false,
+                "tool_names": [
+                  "market_indicators"
+                ],
+                "charged_tokens": 190,
+                "error_code": null
+              }
+            ]
+          },
+          "state": {
+            "rounds": 1,
+            "pending": 1,
+            "errors": [],
+            "context_ids": []
+          },
+          "evidenceIds": []
+        },
+        {
+          "node": "tools",
+          "kind": "tool",
+          "tool": "market_indicators",
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": 0.179,
+          "tokens": 0,
+          "input": {
+            "bytes": 2
+          },
+          "output": {
+            "items": 0,
+            "bytes": 168
+          },
+          "state": {},
+          "evidenceIds": []
+        },
+        {
+          "node": "tools",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": 0.23,
+          "tokens": 0,
+          "input": {
+            "context_bytes": 0
+          },
+          "output": {
+            "fields": [
+              "context_ids",
+              "evidence",
+              "messages",
+              "pending",
+              "tool_trace"
+            ],
+            "round": 0,
+            "provider_attempts": []
+          },
+          "state": {
+            "rounds": 1,
+            "pending": 0,
+            "errors": [],
+            "context_ids": [
+              "DEMO:2024-02-01:indicators"
+            ]
+          },
+          "evidenceIds": []
+        },
+        {
+          "node": "analyst",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": 20.466,
+          "tokens": 190,
+          "input": {
+            "context_bytes": 0
+          },
+          "output": {
+            "fields": [
+              "citation_trace",
+              "pending",
+              "report",
+              "structured_output_trace"
+            ],
+            "round": 0,
+            "report": {
+              "view": "Offline mock retrieval and volatility check.",
+              "evidence_ids": [
+                "DEMO:2024-02-01:indicators"
+              ]
+            },
+            "provider_attempts": [
+              {
+                "logical_call": 2,
+                "status": "ok",
+                "structured_stage": "market_report",
+                "structured_repair": false,
+                "tool_names": [],
+                "charged_tokens": 190,
+                "error_code": null
+              }
+            ]
+          },
+          "state": {
+            "rounds": 1,
+            "pending": 0,
+            "errors": [],
+            "context_ids": [
+              "DEMO:2024-02-01:indicators"
+            ]
+          },
+          "evidenceIds": [
+            "DEMO:2024-02-01:indicators"
+          ]
+        },
+        {
+          "node": "route",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": 1.271,
+          "tokens": 0,
+          "input": {
+            "context_bytes": 0
+          },
+          "output": {
+            "fields": [
+              "debate_next",
+              "debate_round",
+              "debate_trace"
+            ],
+            "round": 0,
+            "debate_trace": [
+              {
+                "reason": [
+                  "thin_evidence"
+                ],
+                "triggered": true
+              }
+            ],
+            "provider_attempts": []
+          },
+          "state": {
+            "rounds": 1,
+            "pending": 0,
+            "errors": [],
+            "context_ids": [
+              "DEMO:2024-02-01:indicators"
+            ]
+          },
+          "evidenceIds": []
+        },
+        {
+          "node": "bull",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": 20.015,
+          "tokens": 190,
+          "input": {
+            "context_bytes": 336
+          },
+          "output": {
+            "fields": [
+              "debate"
+            ],
+            "round": 1,
+            "debate": {
+              "bull": {
+                "stance": "bull",
+                "action": "buy",
+                "claims": [
+                  {
+                    "kind": "inference",
+                    "statement": "Synthetic workflow test only.",
+                    "evidence_ids": [
+                      "DEMO:2024-02-01:indicators"
+                    ]
+                  }
+                ]
+              }
+            },
+            "provider_attempts": [
+              {
+                "logical_call": 3,
+                "status": "ok",
+                "structured_stage": "research_view",
+                "structured_repair": false,
+                "tool_names": [],
+                "charged_tokens": 190,
+                "error_code": null
+              }
+            ]
+          },
+          "state": {
+            "rounds": 1,
+            "pending": 0,
+            "errors": [],
+            "context_ids": [
+              "DEMO:2024-02-01:indicators"
+            ]
+          },
+          "evidenceIds": []
+        },
+        {
+          "node": "bear",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": 21.738,
+          "tokens": 190,
+          "input": {
+            "context_bytes": 336
+          },
+          "output": {
+            "fields": [
+              "debate"
+            ],
+            "round": 1,
+            "debate": {
+              "bull": {
+                "stance": "bull",
+                "action": "buy",
+                "claims": [
+                  {
+                    "kind": "inference",
+                    "statement": "Synthetic workflow test only.",
+                    "evidence_ids": [
+                      "DEMO:2024-02-01:indicators"
+                    ]
+                  }
+                ]
+              },
+              "bear": {
+                "stance": "bear",
+                "action": "sell",
+                "claims": [
+                  {
+                    "kind": "inference",
+                    "statement": "Synthetic workflow test only.",
+                    "evidence_ids": [
+                      "DEMO:2024-02-01:indicators"
+                    ]
+                  }
+                ]
+              }
+            },
+            "provider_attempts": [
+              {
+                "logical_call": 4,
+                "status": "ok",
+                "structured_stage": "research_view",
+                "structured_repair": false,
+                "tool_names": [],
+                "charged_tokens": 190,
+                "error_code": null
+              }
+            ]
+          },
+          "state": {
+            "rounds": 1,
+            "pending": 0,
+            "errors": [],
+            "context_ids": [
+              "DEMO:2024-02-01:indicators"
+            ]
+          },
+          "evidenceIds": []
+        },
+        {
+          "node": "adjudicate",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": 0.023,
+          "tokens": 0,
+          "input": {
+            "context_bytes": 0
+          },
+          "output": {
+            "fields": [
+              "debate_next",
+              "debate_round",
+              "debate_trace"
+            ],
+            "round": 1,
+            "debate_trace": [
+              {
+                "reason": [
+                  "thin_evidence"
+                ],
+                "triggered": true
+              },
+              {
+                "reason": "stop_after_round",
+                "triggered": false,
+                "conflict": true
+              }
+            ],
+            "provider_attempts": []
+          },
+          "state": {
+            "rounds": 1,
+            "pending": 0,
+            "errors": [],
+            "context_ids": [
+              "DEMO:2024-02-01:indicators"
+            ]
+          },
+          "evidenceIds": []
+        },
+        {
+          "node": "trader",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": 18.817,
+          "tokens": 190,
+          "input": {
+            "context_bytes": 0
+          },
+          "output": {
+            "fields": [
+              "citation_trace",
+              "proposal",
+              "structured_output_trace"
+            ],
+            "round": 1,
+            "proposal": {
+              "action": "buy",
+              "rationale": "Synthetic workflow test only.",
+              "evidence_ids": [
+                "DEMO:2024-02-01:indicators"
+              ]
+            },
+            "provider_attempts": [
+              {
+                "logical_call": 5,
+                "status": "ok",
+                "structured_stage": "proposal",
+                "structured_repair": false,
+                "tool_names": [],
+                "charged_tokens": 190,
+                "error_code": null
+              }
+            ]
+          },
+          "state": {
+            "rounds": 1,
+            "pending": 0,
+            "errors": [],
+            "context_ids": [
+              "DEMO:2024-02-01:indicators"
+            ]
+          },
+          "evidenceIds": [
+            "DEMO:2024-02-01:indicators"
+          ]
+        },
+        {
+          "node": "verifier",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": 0.211,
+          "tokens": 0,
+          "input": {
+            "context_bytes": 0
+          },
+          "output": {
+            "fields": [
+              "a3_verify_retry",
+              "verification"
+            ],
+            "round": 1,
+            "verification": {
+              "passed": true,
+              "violations": [],
+              "error_code": null,
+              "repairable": false,
+              "suggested_action": "risk_review",
+              "citation_validity": "passed",
+              "citation_entailment": "not_assessed"
+            },
+            "provider_attempts": []
+          },
+          "state": {
+            "rounds": 1,
+            "pending": 0,
+            "errors": [],
+            "context_ids": [
+              "DEMO:2024-02-01:indicators"
+            ]
+          },
+          "evidenceIds": []
+        },
+        {
+          "node": "risk",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": 0.188,
+          "tokens": 0,
+          "input": {
+            "context_bytes": 0
+          },
+          "output": {
+            "fields": [
+              "decision"
+            ],
+            "round": 1,
+            "decision": {
+              "action": "buy",
+              "rationale": "Synthetic workflow test only.",
+              "evidence_ids": [
+                "DEMO:2024-02-01:indicators"
+              ],
+              "risk_veto": null
+            },
+            "provider_attempts": []
+          },
+          "state": {
+            "rounds": 1,
+            "pending": 0,
+            "errors": [],
+            "context_ids": [
+              "DEMO:2024-02-01:indicators"
+            ]
+          },
+          "evidenceIds": [
+            "DEMO:2024-02-01:indicators"
+          ]
+        },
+        {
+          "node": "decision",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": null,
+          "tokens": 0,
+          "input": {},
+          "output": {
+            "action": "buy",
+            "rationale": "Synthetic workflow test only.",
+            "evidence_ids": [
+              "DEMO:2024-02-01:indicators"
+            ],
+            "risk_veto": null
+          },
+          "state": {},
+          "evidenceIds": []
+        }
+      ],
+      "decision": "BUY",
+      "latencyMs": 151.499,
+      "tokens": 950,
+      "attempts": 5,
+      "tools": 2,
+      "evidence": {
+        "DEMO:2024-02-01:indicators": "market_indicators · synthetic OHLC bars"
+      },
+      "errors": []
+    },
+    "recovery": {
+      "events": [
+        {
+          "node": "task",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": null,
+          "tokens": 0,
+          "input": {},
+          "output": {
+            "task_id": "mock-example",
+            "symbol": "DEMO",
+            "decision_date": "2024-02-01",
+            "horizon_sessions": 5
+          },
+          "state": {},
+          "evidenceIds": []
+        },
+        {
+          "node": "pit",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": null,
+          "tokens": 0,
+          "input": {},
+          "output": {
+            "cutoff": "2024-02-01T21:15:00+00:00",
+            "eligibleBars": 23
+          },
+          "state": {},
+          "evidenceIds": []
+        },
+        {
+          "node": "tools",
+          "kind": "tool",
+          "tool": "xbrl_fundamentals",
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": 0.066,
+          "tokens": 0,
+          "input": {
+            "bytes": 2
+          },
+          "output": {
+            "items": 0,
+            "bytes": 105
+          },
+          "state": {},
+          "evidenceIds": []
+        },
+        {
+          "node": "prepare",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": 0.108,
+          "tokens": 0,
+          "input": {
+            "context_bytes": 0
+          },
+          "output": {
+            "fields": [
+              "citation_trace",
+              "context_ids",
+              "errors",
+              "evidence",
+              "messages",
+              "pending",
+              "rounds",
+              "structured_output_trace",
+              "tool_trace"
+            ],
+            "round": 0,
+            "provider_attempts": []
+          },
+          "state": {
+            "rounds": 0,
+            "pending": 0,
+            "errors": [],
+            "context_ids": []
+          },
+          "evidenceIds": []
+        },
+        {
+          "node": "analyst",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": 19.064,
+          "tokens": 190,
+          "input": {
+            "context_bytes": 0
+          },
+          "output": {
+            "fields": [
+              "messages",
+              "pending",
+              "rounds"
+            ],
+            "round": 0,
+            "provider_attempts": [
+              {
+                "logical_call": 1,
+                "status": "ok",
+                "structured_stage": "market_report",
+                "structured_repair": false,
+                "tool_names": [
+                  "market_indicators"
+                ],
+                "charged_tokens": 190,
+                "error_code": null
+              }
+            ]
+          },
+          "state": {
+            "rounds": 1,
+            "pending": 1,
+            "errors": [],
+            "context_ids": []
+          },
+          "evidenceIds": []
+        },
+        {
+          "node": "tools",
+          "kind": "tool",
+          "tool": "market_indicators",
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": 0.232,
+          "tokens": 0,
+          "input": {
+            "bytes": 2
+          },
+          "output": {
+            "items": 0,
+            "bytes": 168
+          },
+          "state": {},
+          "evidenceIds": []
+        },
+        {
+          "node": "tools",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": 0.299,
+          "tokens": 0,
+          "input": {
+            "context_bytes": 0
+          },
+          "output": {
+            "fields": [
+              "context_ids",
+              "evidence",
+              "messages",
+              "pending",
+              "tool_trace"
+            ],
+            "round": 0,
+            "provider_attempts": []
+          },
+          "state": {
+            "rounds": 1,
+            "pending": 0,
+            "errors": [],
+            "context_ids": [
+              "DEMO:2024-02-01:indicators"
+            ]
+          },
+          "evidenceIds": []
+        },
+        {
+          "node": "analyst",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": 39.436,
+          "tokens": 380,
+          "input": {
+            "context_bytes": 0
+          },
+          "output": {
+            "fields": [
+              "citation_trace",
+              "pending",
+              "report",
+              "structured_output_trace"
+            ],
+            "round": 0,
+            "report": {
+              "view": "Offline mock retrieval and volatility check.",
+              "evidence_ids": [
+                "DEMO:2024-02-01:indicators"
+              ]
+            },
+            "provider_attempts": [
+              {
+                "logical_call": 2,
+                "status": "ok",
+                "structured_stage": "market_report",
+                "structured_repair": false,
+                "tool_names": [],
+                "charged_tokens": 190,
+                "error_code": null
+              },
+              {
+                "logical_call": 3,
+                "status": "ok",
+                "structured_stage": "market_report",
+                "structured_repair": true,
+                "tool_names": [],
+                "charged_tokens": 190,
+                "error_code": null
+              }
+            ]
+          },
+          "state": {
+            "rounds": 1,
+            "pending": 0,
+            "errors": [],
+            "context_ids": [
+              "DEMO:2024-02-01:indicators"
+            ]
+          },
+          "evidenceIds": [
+            "DEMO:2024-02-01:indicators"
+          ]
+        },
+        {
+          "node": "route",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": 0.07,
+          "tokens": 0,
+          "input": {
+            "context_bytes": 0
+          },
+          "output": {
+            "fields": [
+              "debate_trace"
+            ],
+            "round": 0,
+            "debate_trace": [
+              {
+                "reason": "disabled",
+                "triggered": false
+              }
+            ],
+            "provider_attempts": []
+          },
+          "state": {
+            "rounds": 1,
+            "pending": 0,
+            "errors": [],
+            "context_ids": [
+              "DEMO:2024-02-01:indicators"
+            ]
+          },
+          "evidenceIds": []
+        },
+        {
+          "node": "trader",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": 19.215,
+          "tokens": 190,
+          "input": {
+            "context_bytes": 0
+          },
+          "output": {
+            "fields": [
+              "citation_trace",
+              "proposal",
+              "structured_output_trace"
+            ],
+            "round": 0,
+            "proposal": {
+              "action": "buy",
+              "rationale": "Synthetic workflow test only.",
+              "evidence_ids": [
+                "DEMO:2024-02-01:indicators"
+              ]
+            },
+            "provider_attempts": [
+              {
+                "logical_call": 4,
+                "status": "ok",
+                "structured_stage": "proposal",
+                "structured_repair": false,
+                "tool_names": [],
+                "charged_tokens": 190,
+                "error_code": null
+              }
+            ]
+          },
+          "state": {
+            "rounds": 1,
+            "pending": 0,
+            "errors": [],
+            "context_ids": [
+              "DEMO:2024-02-01:indicators"
+            ]
+          },
+          "evidenceIds": [
+            "DEMO:2024-02-01:indicators"
+          ]
+        },
+        {
+          "node": "verifier",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": 0.202,
+          "tokens": 0,
+          "input": {
+            "context_bytes": 0
+          },
+          "output": {
+            "fields": [
+              "a3_verify_retry",
+              "verification"
+            ],
+            "round": 0,
+            "verification": {
+              "passed": true,
+              "violations": [],
+              "error_code": null,
+              "repairable": false,
+              "suggested_action": "risk_review",
+              "citation_validity": "passed",
+              "citation_entailment": "not_assessed"
+            },
+            "provider_attempts": []
+          },
+          "state": {
+            "rounds": 1,
+            "pending": 0,
+            "errors": [],
+            "context_ids": [
+              "DEMO:2024-02-01:indicators"
+            ]
+          },
+          "evidenceIds": []
+        },
+        {
+          "node": "risk",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": 0.127,
+          "tokens": 0,
+          "input": {
+            "context_bytes": 0
+          },
+          "output": {
+            "fields": [
+              "decision"
+            ],
+            "round": 0,
+            "decision": {
+              "action": "buy",
+              "rationale": "Synthetic workflow test only.",
+              "evidence_ids": [
+                "DEMO:2024-02-01:indicators"
+              ],
+              "risk_veto": null
+            },
+            "provider_attempts": []
+          },
+          "state": {
+            "rounds": 1,
+            "pending": 0,
+            "errors": [],
+            "context_ids": [
+              "DEMO:2024-02-01:indicators"
+            ]
+          },
+          "evidenceIds": [
+            "DEMO:2024-02-01:indicators"
+          ]
+        },
+        {
+          "node": "decision",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": null,
+          "tokens": 0,
+          "input": {},
+          "output": {
+            "action": "buy",
+            "rationale": "Synthetic workflow test only.",
+            "evidence_ids": [
+              "DEMO:2024-02-01:indicators"
+            ],
+            "risk_veto": null
+          },
+          "state": {},
+          "evidenceIds": []
+        }
+      ],
+      "decision": "BUY",
+      "latencyMs": 114.471,
+      "tokens": 760,
+      "attempts": 4,
+      "tools": 2,
+      "evidence": {
+        "DEMO:2024-02-01:indicators": "market_indicators · synthetic OHLC bars"
+      },
+      "errors": []
+    },
+    "pit": {
+      "events": [
+        {
+          "node": "task",
+          "kind": "node",
+          "tool": null,
+          "error": null,
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": null,
+          "tokens": 0,
+          "input": {},
+          "output": {
+            "task_id": "mock-example",
+            "symbol": "DEMO",
+            "decision_date": "2024-02-01",
+            "horizon_sessions": 5
+          },
+          "state": {},
+          "evidenceIds": []
+        },
+        {
+          "node": "pit",
+          "kind": "node",
+          "tool": null,
+          "error": "Unexpected future bar in prediction packet",
+          "recovery": "not_needed",
+          "retry": 0,
+          "latencyMs": null,
+          "tokens": 0,
+          "input": {},
+          "output": {
+            "cutoff": "2024-02-01T21:15:00+00:00",
+            "availableAt": "2024-02-07T21:00:00+00:00"
+          },
+          "state": {},
+          "evidenceIds": []
+        }
+      ],
+      "decision": "REJECTED",
+      "latencyMs": null,
+      "tokens": 0,
+      "attempts": 0,
+      "tools": 0,
+      "evidence": {},
+      "errors": [
+        "Unexpected future bar in prediction packet"
+      ]
+    }
+  },
+  "prices": [
+    {
+      "date": "2024-01-02",
+      "close": 101
+    },
+    {
+      "date": "2024-01-03",
+      "close": 102
+    },
+    {
+      "date": "2024-01-04",
+      "close": 103
+    },
+    {
+      "date": "2024-01-05",
+      "close": 104
+    },
+    {
+      "date": "2024-01-08",
+      "close": 105
+    },
+    {
+      "date": "2024-01-09",
+      "close": 106
+    },
+    {
+      "date": "2024-01-10",
+      "close": 107
+    },
+    {
+      "date": "2024-01-11",
+      "close": 108
+    },
+    {
+      "date": "2024-01-12",
+      "close": 109
+    },
+    {
+      "date": "2024-01-15",
+      "close": 110
+    },
+    {
+      "date": "2024-01-16",
+      "close": 111
+    },
+    {
+      "date": "2024-01-17",
+      "close": 112
+    },
+    {
+      "date": "2024-01-18",
+      "close": 113
+    },
+    {
+      "date": "2024-01-19",
+      "close": 114
+    },
+    {
+      "date": "2024-01-22",
+      "close": 115
+    },
+    {
+      "date": "2024-01-23",
+      "close": 116
+    },
+    {
+      "date": "2024-01-24",
+      "close": 117
+    },
+    {
+      "date": "2024-01-25",
+      "close": 118
+    },
+    {
+      "date": "2024-01-26",
+      "close": 119
+    },
+    {
+      "date": "2024-01-29",
+      "close": 120
+    },
+    {
+      "date": "2024-01-30",
+      "close": 121
+    },
+    {
+      "date": "2024-01-31",
+      "close": 122
+    },
+    {
+      "date": "2024-02-01",
+      "close": 123
+    }
+  ],
+  "context": {
+    "text": "Consolidated statement of operations (USD millions) for fiscal years 2024 and 2023. The company prepares annual accounts following standard presentation conventions. The facilities section describes the location of operating sites and the schedule of internal maintenance. The facilities section describes the location of operating sites and the schedule of internal maintenance. The facilities section describes the location of operating sites and the schedule of internal maintenance. The facilities section describes the location of operating sites and the schedule of internal maintenance. The facilities section describes the location of operating sites and the schedule of internal maintenance. Net operating cash flow 1,280 960. Revenue 4,320 3,940. Capital expenditure (410) (385). This synthetic company publishes illustrative data for a teaching exercise.",
+    "bytes": 865,
+    "maxBudget": 3200,
+    "cases": [
+      {
+        "question": "What was net operating cash flow in 2024 and 2023?",
+        "terms": [
+          "2023",
+          "2024",
+          "cash",
+          "flow",
+          "net",
+          "operating"
+        ],
+        "options": [
+          {
+            "excerpt": "Consolidated statement of operations (USD millions) for fiscal years 2024 and 2023. The company prepares annual accounts\n[… omitted text …]\nand the schedule of internal maintenance. Net operating cash flow 1,280 960. Revenue 4,320",
+            "offsets": [
+              [
+                0,
+                120
+              ],
+              [
+                659,
+                749
+              ]
+            ],
+            "spans": [
+              [
+                0,
+                17
+              ],
+              [
+                90,
+                104
+              ]
+            ],
+            "bytes": 317,
+            "reason": "query_phrase_numeric_row"
+          },
+          {
+            "excerpt": "Consolidated statement of operations (USD millions) for fiscal years 2024 and 2023. The company prepares annual accounts\n[… omitted text …]\nthe schedule of internal maintenance. Net operating cash flow 1,280 960. Revenue 4,320",
+            "offsets": [
+              [
+                0,
+                120
+              ],
+              [
+                663,
+                749
+              ]
+            ],
+            "spans": [
+              [
+                0,
+                17
+              ],
+              [
+                91,
+                104
+              ]
+            ],
+            "bytes": 313,
+            "reason": "query_phrase_numeric_row"
+          },
+          {
+            "excerpt": "Consolidated statement of operations (USD millions) for fiscal years 2024 and 2023. The company prepares annual accounts\n[… omitted text …]\nschedule of internal maintenance. Net operating cash flow 1,280 960. Revenue 4,320",
+            "offsets": [
+              [
+                0,
+                120
+              ],
+              [
+                667,
+                749
+              ]
+            ],
+            "spans": [
+              [
+                0,
+                17
+              ],
+              [
+                92,
+                104
+              ]
+            ],
+            "bytes": 309,
+            "reason": "query_phrase_numeric_row"
+          },
+          {
+            "excerpt": "Consolidated statement of operations (USD millions) for fiscal years 2024 and 2023. The company prepares annual accounts\n[… omitted text …]\nthe schedule of internal maintenance. The facilities section describes the location of operating sites and the schedule of internal maintenance. The facilities section describes the location of operating sites and the schedule of internal maintenance. Net operating cash flow 1,280 960. Revenue 4,320 3,940. Capital expenditure (410) (385). This synthetic company publishes illustrative data for a teaching exercise.",
+            "offsets": [
+              [
+                0,
+                120
+              ],
+              [
+                449,
+                865
+              ]
+            ],
+            "spans": [
+              [
+                0,
+                17
+              ],
+              [
+                61,
+                119
+              ]
+            ],
+            "bytes": 643,
+            "reason": "query_term_and_numeric_value_score"
+          },
+          {
+            "excerpt": "Consolidated statement of operations (USD millions) for fiscal years 2024 and 2023. The company prepares annual accounts\n[… omitted text …]\nthe schedule of internal maintenance. The facilities section describes the location of operating sites and the schedule of internal maintenance. The facilities section describes the location of operating sites and the schedule of internal maintenance. The facilities section describes the location of operating sites and the schedule of internal maintenance. Net operating cash flow 1,280 960. Revenue 4,320",
+            "offsets": [
+              [
+                0,
+                120
+              ],
+              [
+                342,
+                749
+              ]
+            ],
+            "spans": [
+              [
+                0,
+                17
+              ],
+              [
+                46,
+                104
+              ]
+            ],
+            "bytes": 634,
+            "reason": "query_term_and_numeric_value_score"
+          },
+          {
+            "excerpt": "Consolidated statement of operations (USD millions) for fiscal years 2024 and 2023. The company prepares annual accounts\n[… omitted text …]\nthe schedule of internal maintenance. The facilities section describes the location of operating sites and the schedule of internal maintenance. Net operating cash flow 1,280 960. Revenue 4,320 3,940. Capital expenditure (410) (385). This synthetic company publishes illustrative data for a teaching exercise.",
+            "offsets": [
+              [
+                0,
+                120
+              ],
+              [
+                556,
+                865
+              ]
+            ],
+            "spans": [
+              [
+                0,
+                17
+              ],
+              [
+                76,
+                119
+              ]
+            ],
+            "bytes": 536,
+            "reason": "query_term_and_numeric_value_score"
+          },
+          {
+            "excerpt": "Consolidated statement of operations (USD millions) for fiscal years 2024 and 2023. The company prepares annual accounts\n[… omitted text …]\ndescribes the location of operating sites and the schedule of internal maintenance. Net operating cash flow 1,280 960. Revenue 4,320 3,940. Capital expenditure (410) (385). This synthetic company publishes illustrative data for a teaching exercise.",
+            "offsets": [
+              [
+                0,
+                120
+              ],
+              [
+                617,
+                865
+              ]
+            ],
+            "spans": [
+              [
+                0,
+                17
+              ],
+              [
+                84,
+                119
+              ]
+            ],
+            "bytes": 475,
+            "reason": "query_term_and_numeric_value_score"
+          },
+          {
+            "excerpt": "Consolidated statement of operations (USD millions) for fiscal years 2024 and 2023. The company prepares annual accounts\n[… omitted text …]\nthe location of operating sites and the schedule of internal maintenance. Net operating cash flow 1,280 960. Revenue 4,320 3,940. Capital expenditure (410) (385). This synthetic company publishes illustrative data for a teaching exercise.",
+            "offsets": [
+              [
+                0,
+                120
+              ],
+              [
+                627,
+                865
+              ]
+            ],
+            "spans": [
+              [
+                0,
+                17
+              ],
+              [
+                85,
+                119
+              ]
+            ],
+            "bytes": 465,
+            "reason": "query_term_and_numeric_value_score"
+          },
+          {
+            "excerpt": "Consolidated statement of operations (USD millions) for fiscal years 2024 and 2023. The company prepares annual accounts\n[… omitted text …]\nlocation of operating sites and the schedule of internal maintenance. Net operating cash flow 1,280 960. Revenue 4,320 3,940. Capital expenditure (410) (385). This synthetic company publishes illustrative data for a teaching exercise.",
+            "offsets": [
+              [
+                0,
+                120
+              ],
+              [
+                631,
+                865
+              ]
+            ],
+            "spans": [
+              [
+                0,
+                17
+              ],
+              [
+                86,
+                119
+              ]
+            ],
+            "bytes": 461,
+            "reason": "query_term_and_numeric_value_score"
+          },
+          {
+            "excerpt": "Consolidated statement of operations (USD millions) for fiscal years 2024 and 2023. The company prepares annual accounts\n[… omitted text …]\nof operating sites and the schedule of internal maintenance. Net operating cash flow 1,280 960. Revenue 4,320 3,940. Capital expenditure (410) (385). This synthetic company publishes illustrative data for a teaching exercise.",
+            "offsets": [
+              [
+                0,
+                120
+              ],
+              [
+                640,
+                865
+              ]
+            ],
+            "spans": [
+              [
+                0,
+                17
+              ],
+              [
+                87,
+                119
+              ]
+            ],
+            "bytes": 452,
+            "reason": "query_term_and_numeric_value_score"
+          },
+          {
+            "excerpt": "Consolidated statement of operations (USD millions) for fiscal years 2024 and 2023. The company\n[… omitted text …]\naccounts following standard presentation conventions. The facilities section describes the location of operating sites and the schedule of internal maintenance. The facilities section describes the location of operating sites and the schedule of internal maintenance. The facilities section describes the location of operating sites and the schedule of internal maintenance. The facilities section describes the location of operating",
+            "offsets": [
+              [
+                0,
+                95
+              ],
+              [
+                112,
+                545
+              ]
+            ],
+            "spans": [
+              [
+                0,
+                14
+              ],
+              [
+                16,
+                74
+              ]
+            ],
+            "bytes": 634,
+            "reason": "query_term_and_numeric_value_score"
+          },
+          {
+            "excerpt": "Consolidated statement of operations (USD millions) for fiscal years 2024 and 2023. The company prepares annual accounts\n[… omitted text …]\nthe schedule of internal maintenance. The facilities section describes the location of operating sites and the schedule of internal maintenance. The facilities section describes the location of operating sites and the schedule of internal maintenance. The facilities section describes the location of operating sites and the schedule of internal maintenance. The facilities section describes the location of operating",
+            "offsets": [
+              [
+                0,
+                120
+              ],
+              [
+                235,
+                652
+              ]
+            ],
+            "spans": [
+              [
+                0,
+                17
+              ],
+              [
+                31,
+                89
+              ]
+            ],
+            "bytes": 643,
+            "reason": "query_term_and_numeric_value_score"
+          },
+          {
+            "excerpt": "Consolidated statement of operations (USD millions) for fiscal years 2024 and 2023. The company prepares annual accounts following standard presentation conventions. The facilities section describes the location of operating sites and the schedule of internal maintenance. The facilities section describes the location of operating sites and the schedule of internal maintenance. The facilities section describes",
+            "offsets": [
+              [
+                0,
+                412
+              ]
+            ],
+            "spans": [
+              [
+                0,
+                55
+              ]
+            ],
+            "bytes": 484,
+            "reason": "query_term_and_numeric_value_score"
+          },
+          {
+            "excerpt": "Consolidated statement of operations (USD millions) for fiscal years 2024 and 2023. The company prepares annual accounts following standard presentation conventions. The facilities section describes the location of operating sites and the schedule of internal maintenance. The facilities section describes the location of operating sites and the schedule of internal maintenance. The facilities section describes the location",
+            "offsets": [
+              [
+                0,
+                425
+              ]
+            ],
+            "spans": [
+              [
+                0,
+                57
+              ]
+            ],
+            "bytes": 497,
+            "reason": "query_term_and_numeric_value_score"
+          }
+        ]
+      },
+      {
+        "question": "What was revenue in 2024 and 2023?",
+        "terms": [
+          "2023",
+          "2024",
+          "revenue"
+        ],
+        "options": [
+          {
+            "excerpt": "Consolidated statement of operations (USD millions) for fiscal years 2024 and 2023. The company prepares annual accounts\n[… omitted text …]\nand the schedule of internal maintenance. Net operating cash flow 1,280 960. Revenue 4,320 3,940. Capital expenditure (410) (385). This synthetic company publishes illustrative data for a teaching exercise.",
+            "offsets": [
+              [
+                0,
+                120
+              ],
+              [
+                659,
+                865
+              ]
+            ],
+            "spans": [
+              [
+                0,
+                17
+              ],
+              [
+                90,
+                119
+              ]
+            ],
+            "bytes": 433,
+            "reason": "query_term_and_numeric_value_score"
+          },
+          {
+            "excerpt": "Consolidated statement of operations (USD millions) for fiscal years 2024 and 2023. The company prepares annual accounts following standard presentation conventions. The facilities section describes the location of operating sites and the schedule of internal maintenance. The facilities section describes the location of operating sites and the schedule of internal maintenance. The facilities section describes",
+            "offsets": [
+              [
+                0,
+                412
+              ]
+            ],
+            "spans": [
+              [
+                0,
+                55
+              ]
+            ],
+            "bytes": 484,
+            "reason": "query_term_and_numeric_value_score"
+          },
+          {
+            "excerpt": "Consolidated statement of operations (USD millions) for fiscal years 2024 and 2023. The company prepares annual accounts following standard presentation conventions. The facilities section describes the location of operating sites and the schedule of internal maintenance. The facilities section describes the location of operating sites and the schedule of internal maintenance. The facilities section describes the location",
+            "offsets": [
+              [
+                0,
+                425
+              ]
+            ],
+            "spans": [
+              [
+                0,
+                57
+              ]
+            ],
+            "bytes": 497,
+            "reason": "query_term_and_numeric_value_score"
+          }
+        ]
+      },
+      {
+        "question": "What was capital expenditure in 2024 and 2023?",
+        "terms": [
+          "2023",
+          "2024",
+          "capital",
+          "expenditure"
+        ],
+        "options": [
+          {
+            "excerpt": "Consolidated statement of operations (USD millions) for fiscal years 2024 and 2023. The company prepares annual accounts\n[… omitted text …]\nCapital expenditure (410) (385).",
+            "offsets": [
+              [
+                0,
+                120
+              ],
+              [
+                757,
+                789
+              ]
+            ],
+            "spans": [
+              [
+                0,
+                17
+              ],
+              [
+                105,
+                109
+              ]
+            ],
+            "bytes": 260,
+            "reason": "query_phrase_numeric_row"
+          },
+          {
+            "excerpt": "Consolidated statement of operations (USD millions) for fiscal years 2024 and 2023. The company prepares annual accounts\n[… omitted text …]\nof internal maintenance. Net operating cash flow 1,280 960. Revenue 4,320 3,940. Capital expenditure (410) (385). This synthetic company publishes illustrative data for a teaching exercise.",
+            "offsets": [
+              [
+                0,
+                120
+              ],
+              [
+                676,
+                865
+              ]
+            ],
+            "spans": [
+              [
+                0,
+                17
+              ],
+              [
+                93,
+                119
+              ]
+            ],
+            "bytes": 416,
+            "reason": "query_term_and_numeric_value_score"
+          },
+          {
+            "excerpt": "Consolidated statement of operations (USD millions) for fiscal years 2024 and 2023. The company prepares annual accounts\n[… omitted text …]\ninternal maintenance. Net operating cash flow 1,280 960. Revenue 4,320 3,940. Capital expenditure (410) (385). This synthetic company publishes illustrative data for a teaching exercise.",
+            "offsets": [
+              [
+                0,
+                120
+              ],
+              [
+                679,
+                865
+              ]
+            ],
+            "spans": [
+              [
+                0,
+                17
+              ],
+              [
+                94,
+                119
+              ]
+            ],
+            "bytes": 413,
+            "reason": "query_term_and_numeric_value_score"
+          },
+          {
+            "excerpt": "Consolidated statement of operations (USD millions) for fiscal years 2024 and 2023. The company prepares annual accounts following standard presentation conventions. The facilities section describes the location of operating sites and the schedule of internal maintenance. The facilities section describes the location of operating sites and the schedule of internal maintenance. The facilities section describes",
+            "offsets": [
+              [
+                0,
+                412
+              ]
+            ],
+            "spans": [
+              [
+                0,
+                55
+              ]
+            ],
+            "bytes": 484,
+            "reason": "query_term_and_numeric_value_score"
+          },
+          {
+            "excerpt": "Consolidated statement of operations (USD millions) for fiscal years 2024 and 2023. The company prepares annual accounts following standard presentation conventions. The facilities section describes the location of operating sites and the schedule of internal maintenance. The facilities section describes the location of operating sites and the schedule of internal maintenance. The facilities section describes the location",
+            "offsets": [
+              [
+                0,
+                425
+              ]
+            ],
+            "spans": [
+              [
+                0,
+                57
+              ]
+            ],
+            "bytes": 497,
+            "reason": "query_term_and_numeric_value_score"
+          }
+        ]
+      }
+    ]
+  },
+  "d2": {
+    "momentum": 0.006,
+    "volatility": 0.04,
+    "reservation": 13664,
+    "calls": 3
+  },
+  "schemas": {
+    "market_report": {
+      "additionalProperties": false,
+      "properties": {
+        "view": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "View",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 4,
+          "minItems": 1,
+          "title": "Evidence Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "view",
+        "evidence_ids"
+      ],
+      "title": "MarketReport",
+      "type": "object"
+    },
+    "proposal": {
+      "$defs": {
+        "Action": {
+          "enum": [
+            "buy",
+            "sell",
+            "hold"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "$ref": "#/$defs/Action"
+        },
+        "rationale": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 4,
+          "title": "Evidence Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "action",
+        "rationale",
+        "evidence_ids"
+      ],
+      "title": "Proposal",
+      "type": "object"
+    },
+    "decision": {
+      "$defs": {
+        "Action": {
+          "enum": [
+            "buy",
+            "sell",
+            "hold"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "$ref": "#/$defs/Action"
+        },
+        "rationale": {
+          "title": "Rationale",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "risk_veto": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Risk Veto"
+        }
+      },
+      "required": [
+        "action",
+        "rationale",
+        "evidence_ids"
+      ],
+      "title": "Decision",
+      "type": "object"
+    },
+    "task": {
+      "additionalProperties": false,
+      "properties": {
+        "task_id": {
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$",
+          "title": "Task Id",
+          "type": "string"
+        },
+        "symbol": {
+          "pattern": "^[A-Z][A-Z0-9.-]{0,9}$",
+          "title": "Symbol",
+          "type": "string"
+        },
+        "decision_date": {
+          "format": "date",
+          "title": "Decision Date",
+          "type": "string"
+        },
+        "horizon_sessions": {
+          "maximum": 20,
+          "minimum": 1,
+          "title": "Horizon Sessions",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "task_id",
+        "symbol",
+        "decision_date",
+        "horizon_sessions"
+      ],
+      "title": "Task",
+      "type": "object"
+    }
+  }
+}
