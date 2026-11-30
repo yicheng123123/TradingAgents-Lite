@@ -1,0 +1,600 @@
+{
+  "sources": {
+    "financebench": {
+      "type": "archived",
+      "commit": "3590531e36be1ed59195490f895267f11cc57782",
+      "path": "benchmarks/financebench/summary.json",
+      "sha256": "c3421320d29daed0a61167c7f4507a8d59701f2a65045f95b7da155015786f10",
+      "definition": "99 public questions per arm. Final answer correctness after adjudication. Evidence recall is a page-level proxy.",
+      "url": "https://github.com/yicheng123123/TradingAgents-Lite/blob/3590531e36be1ed59195490f895267f11cc57782/benchmarks/financebench/summary.json"
+    },
+    "retrieval": {
+      "type": "archived",
+      "commit": "3590531e36be1ed59195490f895267f11cc57782",
+      "path": "benchmarks/retrieval/summary.json",
+      "sha256": "0cd9cb90b5ad9e46c80f445e6bef62e089b25525e2d8d99274520b3c1e90e2e3",
+      "definition": "Mean page-anchor Recall@5 across 99 public Test questions. Local retrieval re-evaluations.",
+      "url": "https://github.com/yicheng123123/TradingAgents-Lite/blob/3590531e36be1ed59195490f895267f11cc57782/benchmarks/retrieval/summary.json"
+    },
+    "memory": {
+      "type": "archived",
+      "commit": "3590531e36be1ed59195490f895267f11cc57782",
+      "path": "benchmarks/memory/summary.json",
+      "sha256": "d2e107e5250beb5f2a2cf7c741b6456b94a5f04f3b6b81cbb8e906bce2ddbd88",
+      "definition": "M3 context serialization bytes summed across offline replay. Retained evidence references as a separate count.",
+      "url": "https://github.com/yicheng123123/TradingAgents-Lite/blob/3590531e36be1ed59195490f895267f11cc57782/benchmarks/memory/summary.json"
+    },
+    "harness": {
+      "type": "archived",
+      "commit": "3590531e36be1ed59195490f895267f11cc57782",
+      "path": "benchmarks/harness/summary.json",
+      "sha256": "54530a70d51c48b2083b129b89e5adfec3017751413b1fc25b67cea9bc7951ab",
+      "definition": "Matched offline fault injection completion and offline role calls in fixed D1 versus conditional D2.",
+      "url": "https://github.com/yicheng123123/TradingAgents-Lite/blob/3590531e36be1ed59195490f895267f11cc57782/benchmarks/harness/summary.json"
+    },
+    "pilot": {
+      "type": "archived",
+      "commit": "3590531e36be1ed59195490f895267f11cc57782",
+      "path": "benchmarks/financial_decision/pilot/summary.json",
+      "sha256": "4e288954c567da99ce7f90824ba8102112bb08b1dc01fa549dec7a200bc39667",
+      "definition": "20 Development pilot tasks per arm. T0–T4. Decision outcomes are benchmark Alpha, not portfolio returns.",
+      "url": "https://github.com/yicheng123123/TradingAgents-Lite/blob/3590531e36be1ed59195490f895267f11cc57782/benchmarks/financial_decision/pilot/summary.json"
+    },
+    "development": {
+      "type": "archived",
+      "commit": "3590531e36be1ed59195490f895267f11cc57782",
+      "path": "benchmarks/financial_decision/development/summary.json",
+      "sha256": "10b5d93c3f5b921302c770cdffca48c73c821ca63e9a5be327777c2ef94af452",
+      "definition": "80 tasks per arm with 20 Pilot predictions reused. T0–T2. Two terminal timeouts.",
+      "url": "https://github.com/yicheng123123/TradingAgents-Lite/blob/3590531e36be1ed59195490f895267f11cc57782/benchmarks/financial_decision/development/summary.json"
+    },
+    "holdout": {
+      "type": "archived",
+      "commit": "3590531e36be1ed59195490f895267f11cc57782",
+      "path": "benchmarks/financial_decision/holdout/summary.json",
+      "sha256": "39694b97a4ac6b94cd233b6e2d986ebb503fa71ce30b9148a135811d0e785351",
+      "definition": "100 tasks per arm. H0–H2. Common successful pairs, date-block bootstrap for 95% CI.",
+      "url": "https://github.com/yicheng123123/TradingAgents-Lite/blob/3590531e36be1ed59195490f895267f11cc57782/benchmarks/financial_decision/holdout/summary.json"
+    },
+    "timeouts": {
+      "type": "archived",
+      "commit": "d87f0f88912858c904779e5f4ed1645ec2daba94",
+      "path": "results/final-agent-development-001/r2-timeout-resolution.json",
+      "sha256": "be2a749d73c9e5c4549e117b146da00f023331dd363fde0f038e913134b96957",
+      "definition": "Two terminal Development provider timeouts. Only conservative charges and checkpoint outcome are exported.",
+      "url": "https://github.com/yicheng123123/TradingAgents-Lite/blob/d87f0f88912858c904779e5f4ed1645ec2daba94/results/final-agent-development-001/r2-timeout-resolution.json"
+    },
+    "resume": {
+      "type": "archived",
+      "commit": "d87f0f88912858c904779e5f4ed1645ec2daba94",
+      "path": "results/final-agent-development-001/r2-protocol-amendment.md",
+      "sha256": "49ef1170cea69cba7ff9691ee13419a6328d2fe9384543c12dec0612ee76f2ee",
+      "definition": "Approved Development R2 resume sequence and terminal failure policy.",
+      "url": "https://github.com/yicheng123123/TradingAgents-Lite/blob/d87f0f88912858c904779e5f4ed1645ec2daba94/results/final-agent-development-001/r2-protocol-amendment.md"
+    },
+    "mock": {
+      "type": "synthetic",
+      "commit": "3590531e36be1ed59195490f895267f11cc57782",
+      "path": "tradingagents_lite/demo.py",
+      "sha256": "2356587ca0ec88c4960df3b56168931db2debbafe2dd9c04702f85429f4a2410",
+      "definition": "Synthetic prices and local MockEndpoint. No provider HTTP.",
+      "url": "https://github.com/yicheng123123/TradingAgents-Lite/blob/3590531e36be1ed59195490f895267f11cc57782/tradingagents_lite/demo.py"
+    },
+    "context": {
+      "type": "synthetic",
+      "commit": "3590531e36be1ed59195490f895267f11cc57782",
+      "path": "tradingagents_lite/context_selection.py",
+      "sha256": "06ac57e11fa33e1359ceca01130d95b52f7ef227dff55398026cf3d191ed4a49",
+      "definition": "C1 query-aware Python selector run against authored synthetic paragraphs.",
+      "url": "https://github.com/yicheng123123/TradingAgents-Lite/blob/3590531e36be1ed59195490f895267f11cc57782/tradingagents_lite/context_selection.py"
+    },
+    "debate": {
+      "type": "synthetic",
+      "commit": "3590531e36be1ed59195490f895267f11cc57782",
+      "path": "tradingagents_lite/agents.py",
+      "sha256": "80ad88be2fe6c161dbcb9d266a7a0823e2f4d6bbe89eef9eb97517ad0328d3a8",
+      "definition": "D2 rules ported to a browser simulation.",
+      "url": "https://github.com/yicheng123123/TradingAgents-Lite/blob/3590531e36be1ed59195490f895267f11cc57782/tradingagents_lite/agents.py"
+    },
+    "memoryRules": {
+      "type": "synthetic",
+      "commit": "3590531e36be1ed59195490f895267f11cc57782",
+      "path": "tradingagents_lite/memory.py",
+      "sha256": "f28fefeebd0a61666240127b9cc5459652f1b3b6848575783a149fc91dd45de9",
+      "definition": "M3 score and exponential 30-day time decay.",
+      "url": "https://github.com/yicheng123123/TradingAgents-Lite/blob/3590531e36be1ed59195490f895267f11cc57782/tradingagents_lite/memory.py"
+    },
+    "s3": {
+      "type": "archived",
+      "commit": "3590531e36be1ed59195490f895267f11cc57782",
+      "path": "tradingagents_lite/decision_retrieval.py",
+      "sha256": "bd4827d2f89611ba12fd9ef94ef0615831e1a0fe50f745be5fc8feac4e80fb2d",
+      "definition": "Released H2 fixed-query S3 and 3,200-byte C1 envelope.",
+      "url": "https://github.com/yicheng123123/TradingAgents-Lite/blob/3590531e36be1ed59195490f895267f11cc57782/tradingagents_lite/decision_retrieval.py"
+    },
+    "rrf": {
+      "type": "synthetic",
+      "commit": "3590531e36be1ed59195490f895267f11cc57782",
+      "path": "tradingagents_lite/rag.py",
+      "sha256": "c0ef5f16113fe41d57ee514e551831df4a809555ff851f973789ae5824fe96d2",
+      "definition": "RRF rank fusion. Teaching ranks and scores are authored synthetic inputs.",
+      "url": "https://github.com/yicheng123123/TradingAgents-Lite/blob/3590531e36be1ed59195490f895267f11cc57782/tradingagents_lite/rag.py"
+    },
+    "budgetRules": {
+      "type": "synthetic",
+      "commit": "3590531e36be1ed59195490f895267f11cc57782",
+      "path": "tradingagents_lite/token_budget.py",
+      "sha256": "7f6112552deceb8088192b189c6f62dfe84cac3e710b2bffe3c7a2a79c9c2fe0",
+      "definition": "Conservative reservation formula and atomic local ledger.",
+      "url": "https://github.com/yicheng123123/TradingAgents-Lite/blob/3590531e36be1ed59195490f895267f11cc57782/tradingagents_lite/token_budget.py"
+    }
+  },
+  "financebench": [
+    {
+      "arm": "FB0",
+      "answer_correct": 12,
+      "answer_total": 99,
+      "completion": 1.0,
+      "page_proxy_evidence_recall": 0.0,
+      "total_tokens": 23744,
+      "mean_tokens": 239.84,
+      "latency_mean_seconds": 2.548,
+      "latency_p95_seconds": 6.11
+    },
+    {
+      "arm": "FB1",
+      "answer_correct": 46,
+      "answer_total": 99,
+      "completion": 1.0,
+      "page_proxy_evidence_recall": 0.348485,
+      "total_tokens": 105878,
+      "mean_tokens": 1069.47,
+      "latency_mean_seconds": 4.753,
+      "latency_p95_seconds": 9.89
+    },
+    {
+      "arm": "FB2",
+      "answer_correct": 68,
+      "answer_total": 99,
+      "completion": 0.929293,
+      "page_proxy_evidence_recall": 0.636364,
+      "total_tokens": 261556,
+      "mean_tokens": 2641.98,
+      "latency_mean_seconds": 15.625,
+      "latency_p95_seconds": 26.642
+    },
+    {
+      "arm": "FB3",
+      "answer_correct": 70,
+      "answer_total": 99,
+      "completion": 0.989899,
+      "page_proxy_evidence_recall": 0.994949,
+      "total_tokens": 77526,
+      "mean_tokens": 783.09,
+      "latency_mean_seconds": 2.484,
+      "latency_p95_seconds": 6.029
+    }
+  ],
+  "retrieval": {
+    "holdout_retriever": "V3/S3",
+    "protocol": "FinanceBench 99 public page-anchor Test",
+    "recall_at_5_percent": {
+      "V1/R3": 39.9,
+      "V2": 41.92,
+      "V3/S3": 53.54,
+      "V4": 55.05,
+      "V6": 59.09
+    },
+    "target_v6": 70
+  },
+  "memory": {
+    "citations_retained": [
+      48,
+      48
+    ],
+    "context_bytes_after": 18534,
+    "context_bytes_before": 29620,
+    "default_enabled": false
+  },
+  "harness": {
+    "fault_success_F0": [
+      5,
+      60
+    ],
+    "fault_success_F1": [
+      45,
+      60
+    ],
+    "role_calls_D1": 40,
+    "role_calls_D2": 18
+  },
+  "timeouts": [
+    {
+      "label": "Timeout 1",
+      "charged": 9435,
+      "terminal": "failed",
+      "usage": "UNKNOWN",
+      "retried": false
+    },
+    {
+      "label": "Timeout 2",
+      "charged": 5067,
+      "terminal": "failed",
+      "usage": "UNKNOWN",
+      "retried": false
+    }
+  ],
+  "decision": {
+    "pilot": {
+      "groups": [
+        {
+          "planned": 20,
+          "completed": 20,
+          "pit": 0,
+          "tokens": 0,
+          "meanTokens": 0,
+          "p95": 0.010304149999967649,
+          "arm": "T0",
+          "meanAlpha": -0.0036162354554078514,
+          "medianAlpha": 0.0,
+          "direction": 0.38461538461538464,
+          "directionN": 13,
+          "nonhold": 0.65,
+          "completion": 1.0
+        },
+        {
+          "planned": 20,
+          "completed": 20,
+          "pit": 0,
+          "tokens": 115866,
+          "meanTokens": 5793.3,
+          "p95": 12.972566436000022,
+          "arm": "T1",
+          "meanAlpha": 0.0024961698874849834,
+          "medianAlpha": 0.0,
+          "direction": 0.5555555555555556,
+          "directionN": 9,
+          "nonhold": 0.45,
+          "completion": 1.0
+        },
+        {
+          "planned": 20,
+          "completed": 20,
+          "pit": 0,
+          "tokens": 143915,
+          "meanTokens": 7195.75,
+          "p95": 18.33567236600004,
+          "arm": "T2",
+          "meanAlpha": 0.004648856582892613,
+          "medianAlpha": 0.0,
+          "direction": 0.5555555555555556,
+          "directionN": 9,
+          "nonhold": 0.45,
+          "completion": 1.0
+        },
+        {
+          "planned": 20,
+          "completed": 20,
+          "pit": 0,
+          "tokens": 146629,
+          "meanTokens": 7331.45,
+          "p95": 14.717399320999903,
+          "arm": "T3",
+          "meanAlpha": -0.0012680009944491311,
+          "medianAlpha": -0.0,
+          "direction": 0.5,
+          "directionN": 6,
+          "nonhold": 0.3,
+          "completion": 1.0
+        },
+        {
+          "planned": 20,
+          "completed": 18,
+          "pit": 0,
+          "tokens": 192688,
+          "meanTokens": 9634.4,
+          "p95": 27.31759276599996,
+          "arm": "T4",
+          "meanAlpha": 0.007306713864900332,
+          "medianAlpha": 0.0,
+          "direction": 0.4444444444444444,
+          "directionN": 9,
+          "nonhold": 0.45,
+          "completion": 0.9
+        }
+      ],
+      "pairs": [
+        {
+          "pair": "T1-T0",
+          "delta": 0.006112405342892835,
+          "ci": [
+            -0.0013016430628607109,
+            0.01699829873987996
+          ],
+          "n": 20
+        },
+        {
+          "pair": "T2-T1",
+          "delta": 0.0021526866954076295,
+          "ci": [
+            -0.007469243792656801,
+            0.010504759403905661
+          ],
+          "n": 20
+        },
+        {
+          "pair": "T3-T1",
+          "delta": -0.0037641708819341146,
+          "ci": [
+            -0.010209249805577573,
+            0.0010175248244029683
+          ],
+          "n": 20
+        },
+        {
+          "pair": "T3-T2",
+          "delta": -0.005916857577341744,
+          "ci": [
+            -0.013945411602539502,
+            0.001373168968548888
+          ],
+          "n": 20
+        },
+        {
+          "pair": "T4-T1",
+          "delta": 0.004533191767694795,
+          "ci": [
+            -0.0019790052320916873,
+            0.01600633830779691
+          ],
+          "n": 18
+        },
+        {
+          "pair": "T4-T3",
+          "delta": 0.007088565779983045,
+          "ci": [
+            -0.0014976918950355361,
+            0.019142077270141077
+          ],
+          "n": 18
+        }
+      ],
+      "selected": "T2"
+    },
+    "development": {
+      "groups": [
+        {
+          "planned": 80,
+          "completed": 80,
+          "pit": 0,
+          "tokens": 0,
+          "meanTokens": 0.0,
+          "p95": 0.013979034000044521,
+          "arm": "T0",
+          "meanAlpha": -0.006860952210987957,
+          "medianAlpha": 0.0,
+          "direction": 0.43283582089552236,
+          "directionN": 67,
+          "nonhold": 0.8375,
+          "completion": 1.0
+        },
+        {
+          "planned": 80,
+          "completed": 78,
+          "pit": 0,
+          "tokens": 463833,
+          "meanTokens": 5797.9125,
+          "p95": 13.89774277100014,
+          "arm": "T1",
+          "meanAlpha": -0.0014203489115913424,
+          "medianAlpha": -0.0,
+          "direction": 0.4444444444444444,
+          "directionN": 27,
+          "nonhold": 0.3375,
+          "completion": 0.975
+        },
+        {
+          "planned": 80,
+          "completed": 80,
+          "pit": 0,
+          "tokens": 587439,
+          "meanTokens": 7342.9875,
+          "p95": 17.343929094000032,
+          "arm": "T2",
+          "meanAlpha": -0.0009861699700381213,
+          "medianAlpha": -0.0,
+          "direction": 0.4838709677419355,
+          "directionN": 31,
+          "nonhold": 0.3875,
+          "completion": 1.0
+        }
+      ],
+      "pairs": [
+        {
+          "pair": "T1-T0",
+          "delta": 0.005987026657971721,
+          "ci": [
+            -0.003481455688876082,
+            0.014923063974054778
+          ],
+          "n": 78
+        },
+        {
+          "pair": "T2-T0",
+          "delta": 0.005874782240949836,
+          "ci": [
+            -0.0027572330545103108,
+            0.013990058420475673
+          ],
+          "n": 80
+        },
+        {
+          "pair": "T2-T1",
+          "delta": 0.0004088925320650641,
+          "ci": [
+            -0.003260332240287051,
+            0.004230763322268991
+          ],
+          "n": 78
+        }
+      ],
+      "additional": [
+        {
+          "planned": 60,
+          "completed": 60,
+          "pit": 0,
+          "tokens": 0,
+          "meanTokens": 0.0,
+          "p95": 0.014128453000012087,
+          "arm": "T0",
+          "meanAlpha": -0.007942524462847992,
+          "medianAlpha": -0.008448829218280107,
+          "direction": 0.4444444444444444,
+          "directionN": 54,
+          "nonhold": 0.9,
+          "completion": 1.0
+        },
+        {
+          "planned": 60,
+          "completed": 58,
+          "pit": 0,
+          "tokens": 347967,
+          "meanTokens": 5799.45,
+          "p95": 13.89774277100014,
+          "arm": "T1",
+          "meanAlpha": -0.002770872635410765,
+          "medianAlpha": -0.0,
+          "direction": 0.3888888888888889,
+          "directionN": 18,
+          "nonhold": 0.3,
+          "completion": 0.9666666666666667
+        },
+        {
+          "planned": 60,
+          "completed": 60,
+          "pit": 0,
+          "tokens": 443524,
+          "meanTokens": 7392.066666666667,
+          "p95": 15.099161675999994,
+          "arm": "T2",
+          "meanAlpha": -0.002864512154348366,
+          "medianAlpha": 0.0,
+          "direction": 0.45454545454545453,
+          "directionN": 22,
+          "nonhold": 0.36666666666666664,
+          "completion": 1.0
+        }
+      ],
+      "additionalPairs": [
+        {
+          "pair": "T1-T0",
+          "delta": 0.005943792628688578,
+          "ci": [
+            -0.004985475513895651,
+            0.016732401561149732
+          ],
+          "n": 58
+        },
+        {
+          "pair": "T2-T0",
+          "delta": 0.005078012308499626,
+          "ci": [
+            -0.0047203191330960105,
+            0.014695366567786682
+          ],
+          "n": 60
+        },
+        {
+          "pair": "T2-T1",
+          "delta": -0.00019241580012202745,
+          "ci": [
+            -0.004971206828013552,
+            0.004476484656527911
+          ],
+          "n": 58
+        }
+      ]
+    },
+    "holdout": {
+      "groups": [
+        {
+          "planned": 100,
+          "completed": 100,
+          "pit": 0,
+          "tokens": 0,
+          "meanTokens": 0.0,
+          "p95": 0.011946587000011277,
+          "arm": "H0",
+          "meanAlpha": 0.007432882261435105,
+          "medianAlpha": 0.0009639652114596386,
+          "direction": 0.5632183908045977,
+          "directionN": 87,
+          "nonhold": 0.87,
+          "completion": 1.0
+        },
+        {
+          "planned": 100,
+          "completed": 100,
+          "pit": 0,
+          "tokens": 606474,
+          "meanTokens": 6064.74,
+          "p95": 15.668517349000012,
+          "arm": "H1",
+          "meanAlpha": 0.002956262763651074,
+          "medianAlpha": 0.0,
+          "direction": 0.6363636363636364,
+          "directionN": 33,
+          "nonhold": 0.33,
+          "completion": 1.0
+        },
+        {
+          "planned": 100,
+          "completed": 100,
+          "pit": 0,
+          "tokens": 809179,
+          "meanTokens": 8091.79,
+          "p95": 17.322346605000348,
+          "arm": "H2",
+          "meanAlpha": 0.003698129993072592,
+          "medianAlpha": 0.0,
+          "direction": 0.625,
+          "directionN": 32,
+          "nonhold": 0.32,
+          "completion": 1.0
+        }
+      ],
+      "pairs": [
+        {
+          "pair": "H1-H0",
+          "delta": -0.004476619497784031,
+          "ci": [
+            -0.011768977341846091,
+            0.0026174735673543644
+          ],
+          "n": 100
+        },
+        {
+          "pair": "H2-H0",
+          "delta": -0.0037347522683625132,
+          "ci": [
+            -0.010877986579912886,
+            0.0033804092535171942
+          ],
+          "n": 100
+        },
+        {
+          "pair": "H2-H1",
+          "delta": 0.0007418672294215178,
+          "ci": [
+            -0.0020255173349654973,
+            0.0032026737287467796
+          ],
+          "n": 100
+        }
+      ],
+      "pit": 0,
+      "default": "H1",
+      "research": "H2"
+    }
+  }
+}

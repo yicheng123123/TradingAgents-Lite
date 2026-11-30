@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "releaseCommit": "3590531e36be1ed59195490f895267f11cc57782",
+  "artifacts": [
+    {
+      "path": "demo-web/src/data/archives.json",
+      "type": "archived_aggregates",
+      "sha256": "7d7a1866b0d574135726d180fc86ba1b2eefc07b36f439c1c2b269df68cc80b6",
+      "sources": [
+        {
+          "type": "archived",
+          "commit": "3590531e36be1ed59195490f895267f11cc57782",
+          "path": "benchmarks/financebench/summary.json",
+          "sha256": "c3421320d29daed0a61167c7f4507a8d59701f2a65045f95b7da155015786f10",
+          "definition": "99 public questions per arm. Final answer correctness after adjudication. Evidence recall is a page-level proxy.",
+          "url": "https://github.com/yicheng123123/TradingAgents-Lite/blob/3590531e36be1ed59195490f895267f11cc57782/benchmarks/financebench/summary.json"
+        },
+        {
+          "type": "archived",
+          "commit": "3590531e36be1ed59195490f895267f11cc57782",
+          "path": "benchmarks/retrieval/summary.json",
+          "sha256": "0cd9cb90b5ad9e46c80f445e6bef62e089b25525e2d8d99274520b3c1e90e2e3",
+          "definition": "Mean page-anchor Recall@5 across 99 public Test questions. Local retrieval re-evaluations.",
+          "url": "https://github.com/yicheng123123/TradingAgents-Lite/blob/3590531e36be1ed59195490f895267f11cc57782/benchmarks/retrieval/summary.json"
+        },
+        {
+          "type": "archived",
+          "commit": "3590531e36be1ed59195490f895267f11cc57782",
+          "path": "benchmarks/memory/summary.json",
+          "sha256": "d2e107e5250beb5f2a2cf7c741b6456b94a5f04f3b6b81cbb8e906bce2ddbd88",
+          "definition": "M3 context serialization bytes summed across offline replay. Retained evidence references as a separate count.",
+          "url": "https://github.com/yicheng123123/TradingAgents-Lite/blob/3590531e36be1ed59195490f895267f11cc57782/benchmarks/memory/summary.json"
+        },
+        {
+          "type": "archived",
+          "commit": "3590531e36be1ed59195490f895267f11cc57782",
+          "path": "benchmarks/harness/summary.json",
+          "sha256": "54530a70d51c48b2083b129b89e5adfec3017751413b1fc25b67cea9bc7951ab",
+          "definition": "Matched offline fault injection completion and offline role calls in fixed D1 versus conditional D2.",
+          "url": "https://github.com/yicheng123123/TradingAgents-Lite/blob/3590531e36be1ed59195490f895267f11cc57782/benchmarks/harness/summary.json"
+        },
+        {
+          "type": "archived",
+          "commit": "3590531e36be1ed59195490f895267f11cc57782",
+          "path": "benchmarks/financial_decision/pilot/summary.json",
+          "sha256": "4e288954c567da99ce7f90824ba8102112bb08b1dc01fa549dec7a200bc39667",
+          "definition": "20 Development pilot tasks per arm. T0–T4. Decision outcomes are benchmark Alpha, not portfolio returns.",
+          "url": "https://github.com/yicheng123123/TradingAgents-Lite/blob/3590531e36be1ed59195490f895267f11cc57782/benchmarks/financial_decision/pilot/summary.json"
+        },
+        {
+          "type": "archived",
+          "commit": "3590531e36be1ed59195490f895267f11cc57782",
+          "path": "benchmarks/financial_decision/development/summary.json",
+          "sha256": "10b5d93c3f5b921302c770cdffca48c73c821ca63e9a5be327777c2ef94af452",
+          "definition": "80 tasks per arm with 20 Pilot predictions reused. T0–T2. Two terminal timeouts.",
+          "url": "https://github.com/yicheng123123/TradingAgents-Lite/blob/3590531e36be1ed59195490f895267f11cc57782/benchmarks/financial_decision/development/summary.json"
+        },
+        {
+          "type": "archived",
+          "commit": "3590531e36be1ed59195490f895267f11cc57782",
+          "path": "benchmarks/financial_decision/holdout/summary.json",
+          "sha256": "39694b97a4ac6b94cd233b6e2d986ebb503fa71ce30b9148a135811d0e785351",
+          "definition": "100 tasks per arm. H0–H2. Common successful pairs, date-block bootstrap for 95% CI.",
+          "url": "https://github.com/yicheng123123/TradingAgents-Lite/blob/3590531e36be1ed59195490f895267f11cc57782/benchmarks/financial_decision/holdout/summary.json"
+        },
+        {
+          "type": "archived",
+          "commit": "d87f0f88912858c904779e5f4ed1645ec2daba94",
+          "path": "results/final-agent-development-001/r2-timeout-resolution.json",
+          "sha256": "be2a749d73c9e5c4549e117b146da00f023331dd363fde0f038e913134b96957",
+          "definition": "Two terminal Development provider timeouts. Only conservative charges and checkpoint outcome are exported.",
+          "url": "https://github.com/yicheng123123/TradingAgents-Lite/blob/d87f0f88912858c904779e5f4ed1645ec2daba94/results/final-agent-development-001/r2-timeout-resolution.json"
+        },
+        {
+          "type": "archived",
+          "commit": "d87f0f88912858c904779e5f4ed1645ec2daba94",
+          "path": "results/final-agent-development-001/r2-protocol-amendment.md",
+          "sha256": "49ef1170cea69cba7ff9691ee13419a6328d2fe9384543c12dec0612ee76f2ee",
+          "definition": "Approved Development R2 resume sequence and terminal failure policy.",
+          "url": "https://github.com/yicheng123123/TradingAgents-Lite/blob/d87f0f88912858c904779e5f4ed1645ec2daba94/results/final-agent-development-001/r2-protocol-amendment.md"
+        }
+      ]
+    },
+    {
+      "path": "demo-web/src/data/mock.json",
+      "type": "synthetic_mock_outputs",
+      "sha256": "84be93d3df59e6360751fe164b1b131f8576536462bcd2c4a7da6f401b58f80b",
+      "sources": [
+        {
+          "type": "synthetic",
+          "commit": "3590531e36be1ed59195490f895267f11cc57782",
+          "path": "tradingagents_lite/demo.py",
+          "sha256": "2356587ca0ec88c4960df3b56168931db2debbafe2dd9c04702f85429f4a2410",
+          "definition": "Synthetic prices and local MockEndpoint. No provider HTTP.",
+          "url": "https://github.com/yicheng123123/TradingAgents-Lite/blob/3590531e36be1ed59195490f895267f11cc57782/tradingagents_lite/demo.py"
+        },
+        {
+          "type": "synthetic",
+          "commit": "3590531e36be1ed59195490f895267f11cc57782",
+          "path": "tradingagents_lite/context_selection.py",
+          "sha256": "06ac57e11fa33e1359ceca01130d95b52f7ef227dff55398026cf3d191ed4a49",
+          "definition": "C1 query-aware Python selector run against authored synthetic paragraphs.",
+          "url": "https://github.com/yicheng123123/TradingAgents-Lite/blob/3590531e36be1ed59195490f895267f11cc57782/tradingagents_lite/context_selection.py"
+        },
+        {
+          "type": "synthetic",
+          "commit": "3590531e36be1ed59195490f895267f11cc57782",
+          "path": "tradingagents_lite/agents.py",
+          "sha256": "80ad88be2fe6c161dbcb9d266a7a0823e2f4d6bbe89eef9eb97517ad0328d3a8",
+          "definition": "D2 rules ported to a browser simulation.",
+          "url": "https://github.com/yicheng123123/TradingAgents-Lite/blob/3590531e36be1ed59195490f895267f11cc57782/tradingagents_lite/agents.py"
+        }
+      ]
+    },
+    {
+      "path": "demo-web/src/models.ts",
+      "type": "synthetic_example_inputs",
+      "sha256": "160c6ea887fb86c3e062ccc7a246e1bc5f70dfc2093077e49590d8e396063364",
+      "sources": [
+        {
+          "type": "synthetic",
+          "commit": "3590531e36be1ed59195490f895267f11cc57782",
+          "path": "tradingagents_lite/rag.py",
+          "sha256": "c0ef5f16113fe41d57ee514e551831df4a809555ff851f973789ae5824fe96d2",
+          "definition": "RRF rank fusion. Teaching ranks and scores are authored synthetic inputs.",
+          "url": "https://github.com/yicheng123123/TradingAgents-Lite/blob/3590531e36be1ed59195490f895267f11cc57782/tradingagents_lite/rag.py"
+        },
+        {
+          "type": "synthetic",
+          "commit": "3590531e36be1ed59195490f895267f11cc57782",
+          "path": "tradingagents_lite/memory.py",
+          "sha256": "f28fefeebd0a61666240127b9cc5459652f1b3b6848575783a149fc91dd45de9",
+          "definition": "M3 score and exponential 30-day time decay.",
+          "url": "https://github.com/yicheng123123/TradingAgents-Lite/blob/3590531e36be1ed59195490f895267f11cc57782/tradingagents_lite/memory.py"
+        },
+        {
+          "type": "synthetic",
+          "commit": "3590531e36be1ed59195490f895267f11cc57782",
+          "path": "tradingagents_lite/agents.py",
+          "sha256": "80ad88be2fe6c161dbcb9d266a7a0823e2f4d6bbe89eef9eb97517ad0328d3a8",
+          "definition": "D2 rules ported to a browser simulation.",
+          "url": "https://github.com/yicheng123123/TradingAgents-Lite/blob/3590531e36be1ed59195490f895267f11cc57782/tradingagents_lite/agents.py"
+        }
+      ]
+    },
+    {
+      "path": "demo-web/src/harness.tsx",
+      "type": "synthetic_fault_examples",
+      "sha256": "abfb46b0768b9ab850303eb6526f6998cecb22cf50c4fb971ebe83486401bb61",
+      "sources": [
+        {
+          "type": "synthetic",
+          "commit": "3590531e36be1ed59195490f895267f11cc57782",
+          "path": "tradingagents_lite/token_budget.py",
+          "sha256": "7f6112552deceb8088192b189c6f62dfe84cac3e710b2bffe3c7a2a79c9c2fe0",
+          "definition": "Conservative reservation formula and atomic local ledger.",
+          "url": "https://github.com/yicheng123123/TradingAgents-Lite/blob/3590531e36be1ed59195490f895267f11cc57782/tradingagents_lite/token_budget.py"
+        },
+        {
+          "type": "archived",
+          "commit": "d87f0f88912858c904779e5f4ed1645ec2daba94",
+          "path": "results/final-agent-development-001/r2-protocol-amendment.md",
+          "sha256": "49ef1170cea69cba7ff9691ee13419a6328d2fe9384543c12dec0612ee76f2ee",
+          "definition": "Approved Development R2 resume sequence and terminal failure policy.",
+          "url": "https://github.com/yicheng123123/TradingAgents-Lite/blob/d87f0f88912858c904779e5f4ed1645ec2daba94/results/final-agent-development-001/r2-protocol-amendment.md"
+        }
+      ]
+    }
+  ]
+}
