@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img">
+<title>Input length · Page Recall@5</title>
+<rect x="0" y="0" width="880" height="350" fill="#f8fafc"/>
+<g font-family="system-ui,sans-serif">
+<text x="28" y="36" font-size="24" font-weight="700" fill="#24354b">Input length · Page Recall@5</text>
+<text x="28" y="59" font-size="13" font-weight="400" fill="#24354b">49 Calibration questions · qwen / financial · x axis: maximum input tokens</text>
+<polyline points="105,149.89795918367346 259,166.22448979591837 413,162.14285714285714 567,162.14285714285714" fill="none" stroke="#356b8c" stroke-width="3"/>
+<text x="88" y="332" font-size="13" font-weight="400" fill="#24354b">512</text>
+<text x="84" y="137.89795918367346" font-size="14" font-weight="650" fill="#24354b">77.55%</text>
+<text x="242" y="332" font-size="13" font-weight="400" fill="#24354b">1024</text>
+<text x="238" y="154.22448979591837" font-size="14" font-weight="650" fill="#24354b">69.39%</text>
+<text x="396" y="332" font-size="13" font-weight="400" fill="#24354b">2048</text>
+<text x="392" y="150.14285714285714" font-size="14" font-weight="650" fill="#24354b">71.43%</text>
+<text x="550" y="332" font-size="13" font-weight="400" fill="#24354b">4096</text>
+<text x="546" y="150.14285714285714" font-size="14" font-weight="650" fill="#24354b">71.43%</text>
+<rect x="65" y="305" width="762" height="1" fill="#dce5eb"/>
+<text x="28" y="309" font-size="13" font-weight="400" fill="#24354b">0%</text>
+<rect x="65" y="265" width="762" height="1" fill="#dce5eb"/>
+<text x="28" y="269" font-size="13" font-weight="400" fill="#24354b">20%</text>
+<rect x="65" y="225" width="762" height="1" fill="#dce5eb"/>
+<text x="28" y="229" font-size="13" font-weight="400" fill="#24354b">40%</text>
+<rect x="65" y="185" width="762" height="1" fill="#dce5eb"/>
+<text x="28" y="189" font-size="13" font-weight="400" fill="#24354b">60%</text>
+<rect x="65" y="145" width="762" height="1" fill="#dce5eb"/>
+<text x="28" y="149" font-size="13" font-weight="400" fill="#24354b">80%</text>
+<rect x="65" y="105" width="762" height="1" fill="#dce5eb"/>
+<text x="28" y="109" font-size="13" font-weight="400" fill="#24354b">100%</text>
+<circle cx="105" cy="149.89795918367346" r="5" fill="#356b8c"/>
+<circle cx="259" cy="166.22448979591837" r="5" fill="#356b8c"/>
+<circle cx="413" cy="162.14285714285714" r="5" fill="#356b8c"/>
+<circle cx="567" cy="162.14285714285714" r="5" fill="#356b8c"/>
+</g>
+</svg>

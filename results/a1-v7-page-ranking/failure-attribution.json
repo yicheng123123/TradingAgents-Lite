@@ -1,0 +1,75 @@
+{
+  "calibration": {
+    "denominator": 49,
+    "first_loss": {
+      "Document missing": 0,
+      "Page missing in found filing": 3,
+      "In pool outside Top-5": 13,
+      "Correct page in Top-5": 47
+    },
+    "line_proxies": {
+      "v3": {
+        "identified": 785,
+        "index_complete": 785,
+        "pool_complete": 745,
+        "top5_complete": 522
+      },
+      "v51_style": {
+        "identified": 674,
+        "index_complete": 674,
+        "pool_complete": 639,
+        "top5_complete": 454
+      }
+    },
+    "multi_evidence": {
+      "n": 13,
+      "recall_at_5": 0.5769230769230769
+    },
+    "rank_migration": {
+      "matched": 60,
+      "median_after": 3.0,
+      "median_before": 7.0,
+      "promoted_11_20": 6,
+      "promoted_21_plus": 7,
+      "promoted_6_10": 14
+    },
+    "failure_proxies": {
+      "candidate_missing": 3,
+      "in_pool_outranked": 13,
+      "nonunique_top5_slots": 0,
+      "returned_gold_page_without_period_heading": 21,
+      "returned_gold_page_without_unit_cue": 4,
+      "statement_mismatch_proxy": 2,
+      "v3_row_loss_after_pool": 223,
+      "v3_source_rows_missing_in_pool": 40,
+      "v51_style_row_loss_after_pool": 185,
+      "v51_style_source_rows_missing_in_pool": 35
+    },
+    "rank_bins_before": {
+      "6–10": 17,
+      "11–20": 11,
+      "1–5": 21,
+      "21+": 11,
+      "pool absent": 3
+    },
+    "rank_bins_after": {
+      "1–5": 47,
+      "21+": 4,
+      "6–10": 4,
+      "11–20": 5,
+      "pool absent": 3
+    }
+  },
+  "public_aggregate": {
+    "V6": {
+      "A_top5": 73,
+      "B_in_pool_not_top5": 34,
+      "C_not_in_pool": 15
+    },
+    "V7": {
+      "A_top5": 81,
+      "B_in_pool_not_top5": 34,
+      "C_not_in_pool": 7
+    }
+  }
+}

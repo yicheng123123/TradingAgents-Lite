@@ -1,0 +1,208 @@
+{
+  "confidence_limit": "No repeatable CUDA OOM threshold measured. The 64x4096 stress was stopped before completion near WSL VRAM saturation.",
+  "devices": {
+    "cuda": "12.6",
+    "dtype": "FP16",
+    "free_before_model_bytes": 7443841024,
+    "memory_bytes": 8585216000,
+    "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "torch": "2.14.0+cu126"
+  },
+  "index_build": {
+    "P2_PDFium_source": {
+      "documents": 83,
+      "pages": 11849,
+      "seconds": 22.59382037100022,
+      "sha256": "26c3c59e7b08826a8b0cf7334cc47aa6fa83d6a56b0bdac1bad03c7d34976a4c"
+    },
+    "P2_m3": {
+      "bytes": 48533632,
+      "hash": "128f0335005a3bd773337ea1a0e6e30af5e7e1130290b80006464713273f4645",
+      "pages": 11849,
+      "peak_allocated_bytes": 1333747200,
+      "seconds": 272.51638316900016,
+      "source_sha256": "26c3c59e7b08826a8b0cf7334cc47aa6fa83d6a56b0bdac1bad03c7d34976a4c"
+    },
+    "P2_qwen": {
+      "bytes": 48533632,
+      "hash": "bc69fc30c1b8af2f0df5f5550c6fcd0105bdebc9832e0937eeed25eda75a5bab",
+      "pages": 11849,
+      "peak_allocated_bytes": 1546782720,
+      "seconds": 646.6430909389996,
+      "source_sha256": "26c3c59e7b08826a8b0cf7334cc47aa6fa83d6a56b0bdac1bad03c7d34976a4c"
+    },
+    "P2_small": {
+      "bytes": 18200192,
+      "hash": "9fca6edef464113613a7e8ed45b1cc1889e351e773cdac645167ab41de91c3d3",
+      "pages": 11849,
+      "peak_allocated_bytes": 187177472,
+      "seconds": 54.05917121900006,
+      "source_sha256": "26c3c59e7b08826a8b0cf7334cc47aa6fa83d6a56b0bdac1bad03c7d34976a4c"
+    },
+    "P3_combined_m3": {
+      "bytes": 4001920,
+      "hash": "00c52102d4c29d23be30368857557229b4cf05e3a319e978afed4d2a151510c3",
+      "pages": 977,
+      "peak_allocated_bytes": 1333036032,
+      "seconds": 45.63890861499999
+    }
+  },
+  "measurement": "Synthetic full-length smoke; CUDA allocations include model. Batches use unique text after the document header.",
+  "model_weights_bytes": {
+    "BAAI-bge-small-en-v1.5": 133466304,
+    "Qwen3-Embedding-0.6B": 1191586416,
+    "Qwen3-Reranker-0.6B": 1191588280
+  },
+  "qwen_0.6b_stress": [
+    {
+      "length": 512,
+      "ms": 2079.183865000232,
+      "pairs": 1,
+      "peak_allocated_bytes": 1215042560,
+      "peak_reserved_bytes": 1245708288,
+      "requested_batch": 1,
+      "status": "complete",
+      "tokens": 512
+    },
+    {
+      "length": 512,
+      "ms": 379.0750279999884,
+      "pairs": 4,
+      "peak_allocated_bytes": 1255175168,
+      "peak_reserved_bytes": 1291845632,
+      "requested_batch": 4,
+      "status": "complete",
+      "tokens": 2048
+    },
+    {
+      "length": 512,
+      "ms": 655.5842900002062,
+      "pairs": 8,
+      "peak_allocated_bytes": 1309996032,
+      "peak_reserved_bytes": 1384120320,
+      "requested_batch": 8,
+      "status": "complete",
+      "tokens": 4096
+    },
+    {
+      "length": 1024,
+      "ms": 156.41019900022002,
+      "pairs": 1,
+      "peak_allocated_bytes": 1228030976,
+      "peak_reserved_bytes": 1384120320,
+      "requested_batch": 1,
+      "status": "complete",
+      "tokens": 1024
+    },
+    {
+      "length": 1024,
+      "ms": 473.00467200011553,
+      "pairs": 4,
+      "peak_allocated_bytes": 1310262272,
+      "peak_reserved_bytes": 1384120320,
+      "requested_batch": 4,
+      "status": "complete",
+      "tokens": 4096
+    },
+    {
+      "length": 1024,
+      "ms": 1021.7663459998221,
+      "pairs": 8,
+      "peak_allocated_bytes": 1419904000,
+      "peak_reserved_bytes": 1619001344,
+      "requested_batch": 8,
+      "status": "complete",
+      "tokens": 8192
+    },
+    {
+      "length": 2048,
+      "ms": 271.4540499996474,
+      "pairs": 1,
+      "peak_allocated_bytes": 1255973888,
+      "peak_reserved_bytes": 1619001344,
+      "requested_batch": 1,
+      "status": "complete",
+      "tokens": 2048
+    },
+    {
+      "length": 2048,
+      "ms": 1022.5139080002918,
+      "pairs": 4,
+      "peak_allocated_bytes": 1420436480,
+      "peak_reserved_bytes": 1619001344,
+      "requested_batch": 4,
+      "status": "complete",
+      "tokens": 8192
+    },
+    {
+      "length": 2048,
+      "ms": 1832.9349380001076,
+      "pairs": 8,
+      "peak_allocated_bytes": 1639719936,
+      "peak_reserved_bytes": 2088763392,
+      "requested_batch": 8,
+      "status": "complete",
+      "tokens": 16384
+    },
+    {
+      "length": 4096,
+      "ms": 400.9614650003641,
+      "pairs": 1,
+      "peak_allocated_bytes": 1311859712,
+      "peak_reserved_bytes": 2088763392,
+      "requested_batch": 1,
+      "status": "complete",
+      "tokens": 4096
+    },
+    {
+      "length": 4096,
+      "ms": 1913.0039070000748,
+      "pairs": 4,
+      "peak_allocated_bytes": 1640784896,
+      "peak_reserved_bytes": 2088763392,
+      "requested_batch": 4,
+      "status": "complete",
+      "tokens": 16384
+    },
+    {
+      "length": 4096,
+      "ms": 3922.108232000028,
+      "pairs": 8,
+      "peak_allocated_bytes": 2079351808,
+      "peak_reserved_bytes": 3028287488,
+      "requested_batch": 8,
+      "status": "complete",
+      "tokens": 32768
+    }
+  ],
+  "qwen_4b": {
+    "next": "Run the official model unquantized on a 16 to 24 GB GPU; make any quantized model a separately labelled arm.",
+    "ran": false,
+    "reason": "FP16 weights approximately 8 GB before activations and allocator overhead; free memory below that"
+  },
+  "qwen_yes_no_parity_max_delta": 0.0,
+  "resource_scope": "GPU took no paid inference traffic. Peak BGE/Qwen allocation includes model weights. Qwen index elapsed time includes initial overlap with the interrupted 64x4096 memory probe.",
+  "stress_note": "The warm 4096 x 32 isolated probe completed. No repeatable hardware OOM threshold was measured; the ranking batch cap remained below the observed safe envelope.",
+  "stress_oom_bracket_4096": [
+    {
+      "batch": 16,
+      "length": 4096,
+      "peak_bytes": 2955961344,
+      "seconds": 7.965890109000156,
+      "status": "complete"
+    },
+    {
+      "batch": 32,
+      "length": 4096,
+      "peak_bytes": 4709704704,
+      "seconds": 13.635765495000214,
+      "status": "complete"
+    },
+    {
+      "batch": 64,
+      "length": 4096,
+      "note": "VRAM reached approximately 7.8 GiB used and Qwen index construction concurrently began; run was stopped rather than labeling the stall a CUDA OOM",
+      "status": "stopped_near_saturation"
+    }
+  ]
+}

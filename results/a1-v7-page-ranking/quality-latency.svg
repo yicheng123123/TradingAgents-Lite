@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 470" role="img">
+<title>Page Recall@5 vs measured latency</title>
+<rect x="0" y="0" width="880" height="470" fill="#f8fafc"/>
+<g font-family="system-ui,sans-serif">
+<text x="28" y="36" font-size="24" font-weight="700" fill="#24354b">Page Recall@5 vs measured latency</text>
+<text x="28" y="59" font-size="13" font-weight="400" fill="#24354b">49 Calibration questions · one page pool · Qwen shares measured batch time between prompts</text>
+<rect x="86" y="93" width="1" height="310" fill="#d9e1e9"/>
+<text x="81" y="422" font-size="13" font-weight="400" fill="#24354b">0.0</text>
+<rect x="233" y="93" width="1" height="310" fill="#d9e1e9"/>
+<text x="228" y="422" font-size="13" font-weight="400" fill="#24354b">4.0</text>
+<rect x="380" y="93" width="1" height="310" fill="#d9e1e9"/>
+<text x="375" y="422" font-size="13" font-weight="400" fill="#24354b">8.1</text>
+<rect x="527" y="93" width="1" height="310" fill="#d9e1e9"/>
+<text x="522" y="422" font-size="13" font-weight="400" fill="#24354b">12.1</text>
+<rect x="674" y="93" width="1" height="310" fill="#d9e1e9"/>
+<text x="669" y="422" font-size="13" font-weight="400" fill="#24354b">16.2</text>
+<rect x="821" y="93" width="1" height="310" fill="#d9e1e9"/>
+<text x="816" y="422" font-size="13" font-weight="400" fill="#24354b">20.2</text>
+<rect x="86" y="403" width="735" height="1" fill="#d9e1e9"/>
+<text x="49" y="407" font-size="13" font-weight="400" fill="#24354b">0%</text>
+<rect x="86" y="341" width="735" height="1" fill="#d9e1e9"/>
+<text x="49" y="345" font-size="13" font-weight="400" fill="#24354b">20%</text>
+<rect x="86" y="279" width="735" height="1" fill="#d9e1e9"/>
+<text x="49" y="283" font-size="13" font-weight="400" fill="#24354b">40%</text>
+<rect x="86" y="217" width="735" height="1" fill="#d9e1e9"/>
+<text x="49" y="221" font-size="13" font-weight="400" fill="#24354b">60%</text>
+<rect x="86" y="155" width="735" height="1" fill="#d9e1e9"/>
+<text x="49" y="159" font-size="13" font-weight="400" fill="#24354b">80%</text>
+<rect x="86" y="93" width="735" height="1" fill="#d9e1e9"/>
+<text x="49" y="97" font-size="13" font-weight="400" fill="#24354b">100%</text>
+<circle cx="226.6" cy="229.0" r="6" fill="#356b8c"><title>R0-v6-policy</title></circle>
+<text x="234.60159987047706" y="244.02040816326533" font-size="11" font-weight="600" fill="#24354b">R0-v6-policy</text>
+<circle cx="226.6" cy="244.8" r="6" fill="#356b8c"><title>R1-max</title></circle>
+<text x="234.60159987047706" y="236.83673469387756" font-size="11" font-weight="600" fill="#24354b">R1-max</text>
+<circle cx="202.0" cy="238.5" r="6" fill="#356b8c"><title>R2-page</title></circle>
+<text x="209.98603058478227" y="253.51020408163265" font-size="11" font-weight="600" fill="#24354b">R2-page</text>
+<circle cx="206.1" cy="222.7" r="6" fill="#356b8c"><title>R3-joint</title></circle>
+<text x="214.08528779055104" y="214.69387755102042" font-size="11" font-weight="600" fill="#24354b">R3-joint</text>
+<circle cx="206.1" cy="222.7" r="6" fill="#356b8c"><title>R5-coverage</title></circle>
+<text x="214.08528779055104" y="237.69387755102042" font-size="11" font-weight="600" fill="#24354b">R5-coverage</text>
+<circle cx="766.6" cy="153.1" r="6" fill="#356b8c"><title>qwen-2048-generic</title></circle>
+<text x="735" y="145.10204081632654" font-size="11" font-weight="600" fill="#24354b">qwen-2048-generic</text>
+<circle cx="369.0" cy="162.6" r="6" fill="#356b8c"><title>qwen-512-financial</title></circle>
+<text x="377.011443877732" y="177.59183673469389" font-size="11" font-weight="600" fill="#24354b">qwen-512-financial</text>
+<text x="86" y="447" font-size="13" font-weight="400" fill="#24354b">Mean per-question latency (seconds)</text>
+</g>
+</svg>

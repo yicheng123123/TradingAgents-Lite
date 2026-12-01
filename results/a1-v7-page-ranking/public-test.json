@@ -1,0 +1,604 @@
+{
+  "V6_archive_recall_at_5": 0.5909090909090909,
+  "V7": {
+    "candidate_count": 188.7171717171717,
+    "candidate_docs_missing": 0,
+    "candidate_oracle_at_5": 0.9343434343434344,
+    "candidate_page_recall": 0.9343434343434344,
+    "candidate_pages_missing_in_found_doc": 7,
+    "document": {
+      "mrr@10": 0.9048821548821548,
+      "ndcg@10": 0.9289939137006394,
+      "recall@1": 0.8383838383838383,
+      "recall@10": 1.0,
+      "recall@5": 1.0
+    },
+    "document_recall_at_5_returned_chunks": 0.9595959595959596,
+    "failure_proxies": {
+      "candidate_missing": 7,
+      "in_pool_outranked": 34
+    },
+    "latency": {
+      "assemble_ms": {
+        "mean": 205.129648545447,
+        "p50": 4.643083000701154,
+        "p95": 792.2991683993131
+      },
+      "reranker_ms": {
+        "mean": 21582.38848733333,
+        "p50": 20529.69278800083,
+        "p95": 29588.835003599434
+      },
+      "retrieval_ms": {
+        "mean": 484.0109052322647,
+        "p50": 170.94410400022753,
+        "p95": 473.0318945998988
+      },
+      "total_ms": {
+        "mean": 22271.529041111036,
+        "p50": 21457.852882001134,
+        "p95": 31633.231156497914
+      }
+    },
+    "line_proxies": {
+      "v3": {
+        "identified": 1809,
+        "index_complete": 1809,
+        "pool_complete": 1699,
+        "top5_complete": 990
+      },
+      "v51_style": {
+        "identified": 1218,
+        "index_complete": 1218,
+        "pool_complete": 1142,
+        "top5_complete": 650
+      }
+    },
+    "loss_attribution": {
+      "A_top5": 81,
+      "B_in_pool_not_top5": 34,
+      "C_not_in_pool": 7
+    },
+    "multi_evidence": {
+      "n": 22,
+      "recall_at_5": 0.6060606060606061
+    },
+    "n": 99,
+    "page": {
+      "mrr@10": 0.5245590828924162,
+      "ndcg@10": 0.574034877937891,
+      "recall@1": 0.3282828282828283,
+      "recall@10": 0.7760942760942761,
+      "recall@3": 0.6212121212121212,
+      "recall@5": 0.68013468013468
+    },
+    "peak_allocated_bytes": 3025242624,
+    "pre_cap_oracle_at_5": 0.9343434343434344,
+    "rank_migration": {
+      "matched": 115,
+      "median_after": 3,
+      "median_before": 8,
+      "promoted_11_20": 12,
+      "promoted_21_plus": 16,
+      "promoted_6_10": 11
+    },
+    "unique_pages_at_5": 5.0
+  },
+  "freeze_sha256": "be22014577992bf5a76376058733d760d7bbd6b7bd8042f3b9db2e188f30f7db",
+  "frozen_arm": "qwen-2048-generic",
+  "glm_requests": 0,
+  "glm_tokens": 0,
+  "locators_sha256": "ed7ac98bf0a8a1adf94f14f57f08d425ee71b7a6e3ea36fbd21472fa23f58c58",
+  "n": 99,
+  "paired_vs_v6": {
+    "bootstrap_95_ci": [
+      -0.020618556701030927,
+      0.19333333333333333
+    ],
+    "companies": 21,
+    "improved": 18,
+    "mean_delta_recall_at_5": 0.08922558922558924,
+    "n": 99,
+    "paired": [
+      {
+        "delta_recall_at_5": -1.0,
+        "question_sha256": "13bda2605a29e25b978a6193",
+        "status": "regressed"
+      },
+      {
+        "delta_recall_at_5": 1.0,
+        "question_sha256": "a061c45e446fff7197afb9c5",
+        "status": "improved"
+      },
+      {
+        "delta_recall_at_5": 0.3333333333333333,
+        "question_sha256": "9ca34d2efd7fd7894c645d21",
+        "status": "improved"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "639941ef8b9d8f7fc9ae34a1",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "d106ad492fffafc5dadddf19",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 1.0,
+        "question_sha256": "9e4f9d703a0354286e1d267a",
+        "status": "improved"
+      },
+      {
+        "delta_recall_at_5": 1.0,
+        "question_sha256": "58cb1e89055be8c3c6613036",
+        "status": "improved"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "07abfe15819bb2f548ce32d1",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": -0.5,
+        "question_sha256": "17ff2c6c31ffe6e328c499d6",
+        "status": "regressed"
+      },
+      {
+        "delta_recall_at_5": -1.0,
+        "question_sha256": "79b02d4d94e270d783d17787",
+        "status": "regressed"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "8aed09087ea50e4cbdd56785",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "7004211f32c1b1be129c7452",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "f104f23eb79df912117ebb9e",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "6ca4c28cc344940c75d08190",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 1.0,
+        "question_sha256": "90d645b49f406675d2ff0058",
+        "status": "improved"
+      },
+      {
+        "delta_recall_at_5": 1.0,
+        "question_sha256": "885bebb7b449f4a5039d97f3",
+        "status": "improved"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "40cb3a229fd40edb7af40598",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "e9b525cf01d97feb7ae42fe0",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 1.0,
+        "question_sha256": "a8d29a09cab0fe46537a3c67",
+        "status": "improved"
+      },
+      {
+        "delta_recall_at_5": 1.0,
+        "question_sha256": "781d217d60b9a8f00fba3012",
+        "status": "improved"
+      },
+      {
+        "delta_recall_at_5": -1.0,
+        "question_sha256": "f7ea389881efcef7feaeebca",
+        "status": "regressed"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "c6ff2b02788fa36bbdacf376",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 1.0,
+        "question_sha256": "701f4fafda16881e58e5dec7",
+        "status": "improved"
+      },
+      {
+        "delta_recall_at_5": 1.0,
+        "question_sha256": "9eaf30283307ee980e39baf8",
+        "status": "improved"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "402995ab3aa4bb034ccbd78d",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 1.0,
+        "question_sha256": "5cc7085662fb9d5f3cb1ac80",
+        "status": "improved"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "01e298fc2a1a6901954497d2",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "5185b1b2e21dd65bc183d37a",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "2b3ec112cfcb630d7f623608",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "747e0776a91dae0b07abab64",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "3b78ec7c6d83be43563d8477",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "9bb4707af85aa16a8eb29214",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": -1.0,
+        "question_sha256": "d2ca55f4c6ee3e6d4221973c",
+        "status": "regressed"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "ab3633fd46f47675775992db",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "98c0d7209c35834529a6c78f",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "1c83e577538de3434a9ae6e2",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 1.0,
+        "question_sha256": "fa2bab5a1159d7c855ac772e",
+        "status": "improved"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "d4371fcbaf7d7e79682d8e0b",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "3d9b7818dd3b90865c54990c",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 1.0,
+        "question_sha256": "7c9e788ff2493150adc0d840",
+        "status": "improved"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "fbbfd131bdd852003d75f8cd",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "d81baaf23eecd027fd942c60",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "19cd5e034f38093dc7c6d6e8",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 1.0,
+        "question_sha256": "78e9952f94042aa6b35cdd6e",
+        "status": "improved"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "982189c24705169b39e3f617",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "3f0191e496c377bccba8facd",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 1.0,
+        "question_sha256": "a20b936642b1b660e9cd87f1",
+        "status": "improved"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "758aa7d86da784e42714c308",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "f47f4f83d13a002fcc00b2ce",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 0.5,
+        "question_sha256": "b90942ac939f8c0e93f605d3",
+        "status": "improved"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "e6fb2ecb57975ff5457082b8",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "195f9532657d77e11d92dc7e",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "547fe5e6a81c0cd2796ece8a",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "322c2ff7340c6ba665acd39c",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "1772b0e5e39058f7c7cce4a4",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "bbaca7f3d01e6c8225e1a614",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "32922930125039090ebb9b91",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "ed6458a3dd2fbcc4dc886a8a",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": -0.5,
+        "question_sha256": "b9ab13a7c2de2b67b48313ea",
+        "status": "regressed"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "f9b58e61e5139ac6362b931c",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "e185e157f0b40dece1167189",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "a3a99afb3c617ed69ef7d4e0",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "b603a2585990dab85f2addd4",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "782bd90eb6bf069f4aedb942",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "087224d2983f6ecaadf7575f",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "25909422e72abf104b4429fa",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "8af18a37fe4250fb19cd73d1",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": -1.0,
+        "question_sha256": "2fcb06b1a2953f29f1fe8638",
+        "status": "regressed"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "1924b0f14d914b9773d6faee",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "0047e758862be3c06c3a8450",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "f7a52b08173ac1af9500a50c",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": -0.5,
+        "question_sha256": "b5e1e011a3029ac96b66e310",
+        "status": "regressed"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "710e3624bfa1cadda615ff5d",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "a161f4a2a6948264a518f9d5",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "4bf258aa0b195177c5e32728",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": -0.5,
+        "question_sha256": "c8ce9a03c498b3cd3c1efde3",
+        "status": "regressed"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "4a32f2dd3520535f74f94be5",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": -1.0,
+        "question_sha256": "16dc044cf1bd91b2dbf946f0",
+        "status": "regressed"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "60589e8a5795d760546d8916",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "9ebd1053cfaac62ab9759b10",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "f484817a4415c9a21e5b794c",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "774104c291c94491fdde2df6",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "f52303e724a64a79752334f4",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "e608c69a8fe7782e2b389e8c",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "859118dcf9a51e99a9aa9c80",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "379389bac96e5ca89c864477",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "01253ccef6336fa1840c9683",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 1.0,
+        "question_sha256": "05ce3e21f83b62f9c394fba0",
+        "status": "improved"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "63b43b9c6f274ad0f4641ce4",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "045f44de14ec700346073bd7",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "ee91e01eb693aae2b860eb68",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 1.0,
+        "question_sha256": "5ed58b2fa584e52e00f03405",
+        "status": "improved"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "09c06906455a7ec53a8fbb56",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "c150503e0c816317f77027c6",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "446dcb2ce2515dc82bca7a44",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "8d93b110a2ef22cf57095d75",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "a2e35ffa0e212b98b4d5e5c2",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "fd19d7a61b9922a478607832",
+        "status": "tied"
+      },
+      {
+        "delta_recall_at_5": 0.0,
+        "question_sha256": "da94d68940f15c210eba45d2",
+        "status": "tied"
+      }
+    ],
+    "regressed": 10,
+    "tied": 71
+  },
+  "pool": "P4-hybrid/100",
+  "predictions_sha256": "e2c0b17f8865f4474f77db382f17fe2c2783f99f8c6d7ffaf86f3b58c20de789"
+}

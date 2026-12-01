@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 190" role="img">
+<title>Reranker comparison · Page Recall@5</title>
+<rect x="0" y="0" width="880" height="190" fill="#f8fafc"/>
+<g font-family="system-ui,sans-serif">
+<text x="28" y="36" font-size="24" font-weight="700" fill="#24354b">Reranker comparison · Page Recall@5</text>
+<text x="28" y="59" font-size="13" font-weight="400" fill="#24354b">49 Calibration questions · same P4-hybrid/100 pool and joint view</text>
+<text x="28" y="104" font-size="13" font-weight="400" fill="#24354b">bge-512-generic</text>
+<rect x="230" y="90" width="530" height="17" fill="#e3eaf2"/>
+<rect x="230" y="90" width="308.265306122449" height="17" fill="#3d7194"/>
+<text x="772" y="104" font-size="13" font-weight="650" fill="#24354b">58.16%</text>
+<text x="28" y="131" font-size="13" font-weight="400" fill="#24354b">qwen-512-financial</text>
+<rect x="230" y="117" width="530" height="17" fill="#e3eaf2"/>
+<rect x="230" y="117" width="411.0204081632653" height="17" fill="#3d7194"/>
+<text x="772" y="131" font-size="13" font-weight="650" fill="#24354b">77.55%</text>
+<text x="28" y="158" font-size="13" font-weight="400" fill="#24354b">qwen-512-generic</text>
+<rect x="230" y="144" width="530" height="17" fill="#e3eaf2"/>
+<rect x="230" y="144" width="378.57142857142856" height="17" fill="#3d7194"/>
+<text x="772" y="158" font-size="13" font-weight="650" fill="#24354b">71.43%</text>
+</g>
+</svg>

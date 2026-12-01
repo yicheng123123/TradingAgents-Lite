@@ -1,0 +1,50 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "instruction": "generic",
+      "passages": 18,
+      "probability_max_delta": {
+        "512": 5.018990486860275e-05,
+        "1024": 0.00012399815022945404,
+        "2048": 0.0009611397981643677,
+        "4096": 0.0009611397981643677
+      },
+      "top_5_membership_changed": {
+        "512": false,
+        "1024": false,
+        "2048": false,
+        "4096": false
+      },
+      "direct_ms": 6134.296753000854,
+      "shared_ms": 3691.2836189994778,
+      "direct_tokens": 32118,
+      "shared_tokens": 16983
+    },
+    {
+      "instruction": "financial",
+      "passages": 18,
+      "probability_max_delta": {
+        "512": 7.256492972373962e-05,
+        "1024": 0.00021017249673604965,
+        "2048": 5.894433706998825e-05,
+        "4096": 4.4683460146188736e-05
+      },
+      "top_5_membership_changed": {
+        "512": false,
+        "1024": false,
+        "2048": false,
+        "4096": false
+      },
+      "direct_ms": 4960.920612999871,
+      "shared_ms": 3093.648932999713,
+      "direct_tokens": 32406,
+      "shared_tokens": 17271
+    }
+  ],
+  "matched_calibration_checkpoints": {
+    "compatible_rankings": 32,
+    "same_top5_order": 23,
+    "same_top5_membership": 27
+  }
+}

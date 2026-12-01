@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 298" role="img">
+<title>Page-aware ranking · Page Recall@5</title>
+<rect x="0" y="0" width="880" height="298" fill="#f8fafc"/>
+<g font-family="system-ui,sans-serif">
+<text x="28" y="36" font-size="24" font-weight="700" fill="#24354b">Page-aware ranking · Page Recall@5</text>
+<text x="28" y="59" font-size="13" font-weight="400" fill="#24354b">49 Calibration questions · P4-hybrid/100 · BGE 512</text>
+<text x="28" y="104" font-size="13" font-weight="400" fill="#24354b">R0-v6-policy</text>
+<rect x="230" y="90" width="530" height="17" fill="#e3eaf2"/>
+<rect x="230" y="90" width="297.4489795918367" height="17" fill="#3d7194"/>
+<text x="772" y="104" font-size="13" font-weight="650" fill="#24354b">56.12%</text>
+<text x="28" y="131" font-size="13" font-weight="400" fill="#24354b">R1-max</text>
+<rect x="230" y="117" width="530" height="17" fill="#e3eaf2"/>
+<rect x="230" y="117" width="270.40816326530614" height="17" fill="#3d7194"/>
+<text x="772" y="131" font-size="13" font-weight="650" fill="#24354b">51.02%</text>
+<text x="28" y="158" font-size="13" font-weight="400" fill="#24354b">R1-top2mean</text>
+<rect x="230" y="144" width="530" height="17" fill="#e3eaf2"/>
+<rect x="230" y="144" width="259.59183673469386" height="17" fill="#3d7194"/>
+<text x="772" y="158" font-size="13" font-weight="650" fill="#24354b">48.98%</text>
+<text x="28" y="185" font-size="13" font-weight="400" fill="#24354b">R2-page</text>
+<rect x="230" y="171" width="530" height="17" fill="#e3eaf2"/>
+<rect x="230" y="171" width="281.2244897959184" height="17" fill="#3d7194"/>
+<text x="772" y="185" font-size="13" font-weight="650" fill="#24354b">53.06%</text>
+<text x="28" y="212" font-size="13" font-weight="400" fill="#24354b">R3-joint</text>
+<rect x="230" y="198" width="530" height="17" fill="#e3eaf2"/>
+<rect x="230" y="198" width="308.265306122449" height="17" fill="#3d7194"/>
+<text x="772" y="212" font-size="13" font-weight="650" fill="#24354b">58.16%</text>
+<text x="28" y="239" font-size="13" font-weight="400" fill="#24354b">R4-page-best-chunk</text>
+<rect x="230" y="225" width="530" height="17" fill="#e3eaf2"/>
+<rect x="230" y="225" width="281.2244897959184" height="17" fill="#3d7194"/>
+<text x="772" y="239" font-size="13" font-weight="650" fill="#24354b">53.06%</text>
+<text x="28" y="266" font-size="13" font-weight="400" fill="#24354b">R5-coverage</text>
+<rect x="230" y="252" width="530" height="17" fill="#e3eaf2"/>
+<rect x="230" y="252" width="308.265306122449" height="17" fill="#3d7194"/>
+<text x="772" y="266" font-size="13" font-weight="650" fill="#24354b">58.16%</text>
+</g>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 217" role="img">
+<title>Where correct evidence pages go missing</title>
+<rect x="0" y="0" width="880" height="217" fill="#f8fafc"/>
+<g font-family="system-ui,sans-serif">
+<text x="28" y="36" font-size="24" font-weight="700" fill="#24354b">Where correct evidence pages go missing</text>
+<text x="28" y="59" font-size="13" font-weight="400" fill="#24354b">49 Calibration questions · counts of distinct page outcomes</text>
+<text x="28" y="104" font-size="13" font-weight="400" fill="#24354b">Document missing</text>
+<rect x="230" y="90" width="530" height="17" fill="#e3eaf2"/>
+<rect x="230" y="90" width="0.0" height="17" fill="#3d7194"/>
+<text x="772" y="104" font-size="13" font-weight="650" fill="#24354b">0.00</text>
+<text x="28" y="131" font-size="13" font-weight="400" fill="#24354b">Page missing in found filing</text>
+<rect x="230" y="117" width="530" height="17" fill="#e3eaf2"/>
+<rect x="230" y="117" width="33.829787234042556" height="17" fill="#3d7194"/>
+<text x="772" y="131" font-size="13" font-weight="650" fill="#24354b">3.00</text>
+<text x="28" y="158" font-size="13" font-weight="400" fill="#24354b">In pool outside Top-5</text>
+<rect x="230" y="144" width="530" height="17" fill="#e3eaf2"/>
+<rect x="230" y="144" width="146.59574468085106" height="17" fill="#3d7194"/>
+<text x="772" y="158" font-size="13" font-weight="650" fill="#24354b">13.00</text>
+<text x="28" y="185" font-size="13" font-weight="400" fill="#24354b">Correct page in Top-5</text>
+<rect x="230" y="171" width="530" height="17" fill="#e3eaf2"/>
+<rect x="230" y="171" width="530.0" height="17" fill="#3d7194"/>
+<text x="772" y="185" font-size="13" font-weight="650" fill="#24354b">47.00</text>
+</g>
+</svg>

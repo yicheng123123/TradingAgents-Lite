@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img">
+<title>Public FinanceBench Page Recall@5</title>
+<rect x="0" y="0" width="880" height="350" fill="#f8fafc"/>
+<g font-family="system-ui,sans-serif">
+<text x="28" y="36" font-size="24" font-weight="700" fill="#24354b">Public FinanceBench Page Recall@5</text>
+<text x="28" y="59" font-size="13" font-weight="400" fill="#24354b">99-question historical replay partition · a maximum of five returned chunks</text>
+<polyline points="105,225.2020202020202 259,197.92929292929293 413,194.8989898989899 567,186.8181818181818 721,168.973063973064" fill="none" stroke="#356b8c" stroke-width="3"/>
+<text x="88" y="332" font-size="13" font-weight="400" fill="#24354b">R3</text>
+<text x="84" y="213.2020202020202" font-size="14" font-weight="650" fill="#24354b">39.90%</text>
+<text x="242" y="332" font-size="13" font-weight="400" fill="#24354b">S3</text>
+<text x="238" y="185.92929292929293" font-size="14" font-weight="650" fill="#24354b">53.54%</text>
+<text x="396" y="332" font-size="13" font-weight="400" fill="#24354b">E3</text>
+<text x="392" y="182.8989898989899" font-size="14" font-weight="650" fill="#24354b">55.05%</text>
+<text x="550" y="332" font-size="13" font-weight="400" fill="#24354b">V6</text>
+<text x="546" y="174.8181818181818" font-size="14" font-weight="650" fill="#24354b">59.09%</text>
+<text x="704" y="332" font-size="13" font-weight="400" fill="#24354b">V7</text>
+<text x="700" y="156.973063973064" font-size="14" font-weight="650" fill="#24354b">68.01%</text>
+<rect x="65" y="305" width="762" height="1" fill="#dce5eb"/>
+<text x="28" y="309" font-size="13" font-weight="400" fill="#24354b">0%</text>
+<rect x="65" y="265" width="762" height="1" fill="#dce5eb"/>
+<text x="28" y="269" font-size="13" font-weight="400" fill="#24354b">20%</text>
+<rect x="65" y="225" width="762" height="1" fill="#dce5eb"/>
+<text x="28" y="229" font-size="13" font-weight="400" fill="#24354b">40%</text>
+<rect x="65" y="185" width="762" height="1" fill="#dce5eb"/>
+<text x="28" y="189" font-size="13" font-weight="400" fill="#24354b">60%</text>
+<rect x="65" y="145" width="762" height="1" fill="#dce5eb"/>
+<text x="28" y="149" font-size="13" font-weight="400" fill="#24354b">80%</text>
+<rect x="65" y="105" width="762" height="1" fill="#dce5eb"/>
+<text x="28" y="109" font-size="13" font-weight="400" fill="#24354b">100%</text>
+<circle cx="105" cy="225.2020202020202" r="5" fill="#356b8c"/>
+<circle cx="259" cy="197.92929292929293" r="5" fill="#356b8c"/>
+<circle cx="413" cy="194.8989898989899" r="5" fill="#356b8c"/>
+<circle cx="567" cy="186.8181818181818" r="5" fill="#356b8c"/>
+<circle cx="721" cy="168.973063973064" r="5" fill="#356b8c"/>
+</g>
+</svg>

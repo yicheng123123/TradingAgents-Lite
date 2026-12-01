@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 271" role="img">
+<title>Candidate Oracle@5 by pool size</title>
+<rect x="0" y="0" width="880" height="271" fill="#f8fafc"/>
+<g font-family="system-ui,sans-serif">
+<text x="28" y="36" font-size="24" font-weight="700" fill="#24354b">Candidate Oracle@5 by pool size</text>
+<text x="28" y="59" font-size="13" font-weight="400" fill="#24354b">49 Calibration questions · page-level upper bound</text>
+<text x="28" y="104" font-size="13" font-weight="400" fill="#24354b">V6 Q4-150</text>
+<rect x="230" y="90" width="530" height="17" fill="#e3eaf2"/>
+<rect x="230" y="90" width="468.70748299319735" height="17" fill="#3d7194"/>
+<text x="772" y="104" font-size="13" font-weight="650" fill="#24354b">88.44%</text>
+<text x="28" y="131" font-size="13" font-weight="400" fill="#24354b">V6 structured</text>
+<rect x="230" y="117" width="530" height="17" fill="#e3eaf2"/>
+<rect x="230" y="117" width="506.5646258503402" height="17" fill="#3d7194"/>
+<text x="772" y="131" font-size="13" font-weight="650" fill="#24354b">95.58%</text>
+<text x="28" y="158" font-size="13" font-weight="400" fill="#24354b">P4-hybrid/100</text>
+<rect x="230" y="144" width="530" height="17" fill="#e3eaf2"/>
+<rect x="230" y="144" width="517.3809523809524" height="17" fill="#3d7194"/>
+<text x="772" y="158" font-size="13" font-weight="650" fill="#24354b">97.62%</text>
+<text x="28" y="185" font-size="13" font-weight="400" fill="#24354b">P4-hybrid/150</text>
+<rect x="230" y="171" width="530" height="17" fill="#e3eaf2"/>
+<rect x="230" y="171" width="517.3809523809524" height="17" fill="#3d7194"/>
+<text x="772" y="185" font-size="13" font-weight="650" fill="#24354b">97.62%</text>
+<text x="28" y="212" font-size="13" font-weight="400" fill="#24354b">P4-hybrid/300</text>
+<rect x="230" y="198" width="530" height="17" fill="#e3eaf2"/>
+<rect x="230" y="198" width="530.0" height="17" fill="#3d7194"/>
+<text x="772" y="212" font-size="13" font-weight="650" fill="#24354b">100.00%</text>
+<text x="28" y="239" font-size="13" font-weight="400" fill="#24354b">P4-hybrid/50</text>
+<rect x="230" y="225" width="530" height="17" fill="#e3eaf2"/>
+<rect x="230" y="225" width="502.95918367346945" height="17" fill="#3d7194"/>
+<text x="772" y="239" font-size="13" font-weight="650" fill="#24354b">94.90%</text>
+</g>
+</svg>
