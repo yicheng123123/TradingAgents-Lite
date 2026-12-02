@@ -1,0 +1,11 @@
+{
+  "status": "blocked_before_training",
+  "glm_requests": 0,
+  "glm_tokens": 0,
+  "registered_arms": [
+    "A_original_base",
+    "B_LoRA_ordinary_negatives",
+    "C_LoRA_financial_hard_negatives"
+  ],
+  "current_run_scores": null
+}

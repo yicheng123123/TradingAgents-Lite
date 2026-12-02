@@ -1,0 +1,23 @@
+{
+  "status": "discovery_only",
+  "protocol_sha256": "704efd335c67c4f59d2bd503d5335379bc591029acd65501cf48479dc1cc2337",
+  "data": {
+    "FinQA": {
+      "discovery_questions": 6251,
+      "sha256": "49f237eb9779b569473b26b08048867d04635a7cc39ad6a7a5664c55bb428db6"
+    },
+    "TATQA": {
+      "discovery_questions": 13215,
+      "sha256": "2df6e722cdbaaa37efcbfb280f5c9a15be29a6ec18f618ef936fe63cc6d07c69"
+    }
+  },
+  "eligible": {
+    "train": 0,
+    "dev": 0,
+    "independent_test": 0
+  },
+  "frozen_train_dev_test_manifest": null,
+  "local_inputs": "data/a1-v8/discovery",
+  "public_v7_input_manifest": "v7-input-manifest.json",
+  "public_v7_input_parity": "v7-input-parity.json"
+}

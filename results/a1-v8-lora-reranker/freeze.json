@@ -1,0 +1,15 @@
+{
+  "status": "protocol_and_v7_inputs_frozen_training_blocked",
+  "training_authorized_by_audit": false,
+  "base_commit": "3c9b9f26db28a92e35a6e2ac7bcaf92e99caf64c",
+  "protocol_sha256": "704efd335c67c4f59d2bd503d5335379bc591029acd65501cf48479dc1cc2337",
+  "v7_corpus_and_models": "../a1-v7-page-ranking/freeze.json",
+  "inputs": "v7-input-manifest.json",
+  "v7_prediction_pool_parity": "v7-input-parity.json",
+  "training_config": "training-config.json",
+  "adapter_sha256": null,
+  "approved_training_data_sha256": null,
+  "approved_independent_test_sha256": null,
+  "glm_requests": 0,
+  "glm_tokens": 0
+}

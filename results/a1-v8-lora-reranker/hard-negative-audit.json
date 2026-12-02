@@ -1,0 +1,15 @@
+{
+  "status": "not_started",
+  "reason": "No training questions passed issuer, report and fully verified evidence requirements.",
+  "candidate_queries_mined": 0,
+  "verified_negative_counts": {
+    "N1": 0,
+    "N2": 0,
+    "N3": 0,
+    "N4": 0,
+    "N5": 0,
+    "N6": 0
+  },
+  "false_negative_sampling": "not_started",
+  "uncertain_policy": "exclude from negative loss"
+}

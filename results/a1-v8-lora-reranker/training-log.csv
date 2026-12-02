@@ -1,0 +1,1 @@
+optimizer_step,epoch,training_loss,dev_page_recall_at_5,peak_allocated_bytes
