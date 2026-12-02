@@ -47,9 +47,15 @@ Retained C1.
 ## A1 V6
 
 FinanceBench 99 public Test; Q4/F5 vs E0, S3 and E3. Test Recall@5 59.09%, below the 70% target.
-Best recorded public retrieval re-evaluation, not adopted in H2.
+Historical V6 result; not adopted in H2.
 
 `experiment/a1-v6-financial-retrieval` · [1b2eab0486e8](https://github.com/yicheng123123/TradingAgents-Lite/commit/1b2eab0486e8faa114779f4e06febf04e832e8f0) · [Original report](https://github.com/yicheng123123/TradingAgents-Lite/blob/1b2eab0486e8faa114779f4e06febf04e832e8f0/results/a1-v6-financial-retrieval/REPORT.md) · [Original reproduction entry](https://github.com/yicheng123123/TradingAgents-Lite/blob/1b2eab0486e8faa114779f4e06febf04e832e8f0/results/a1-v6-financial-retrieval/COMMANDS.md)
+
+## A1 V7
+
+FinanceBench public retrieval re-evaluation, 99 questions. Multi-granularity Chunk/Page/Table candidate fusion with Qwen3-Reranker-0.6B reached 68.01% Page Recall@5 and 93.43% Candidate Oracle@5. Calibration was 80.61%; the paired company-cluster CI against V6 includes zero. This is an archived, quality-first research configuration, not the v1.0 H2 runtime default. The public dataset has prior reuse; independent generalization validation is not complete.
+
+`archive/a1-v7-page-ranking` · [Frozen commit 3c9b9f26db28](https://github.com/yicheng123123/TradingAgents-Lite/commit/3c9b9f26db28a92e35a6e2ac7bcaf92e99caf64c) · [Curated report](../benchmarks/retrieval/REPORT.md) · [Original V7 report](https://github.com/yicheng123123/TradingAgents-Lite/blob/3c9b9f26db28a92e35a6e2ac7bcaf92e99caf64c/results/a1-v7-page-ranking/REPORT.md) · [Reproduction commands](https://github.com/yicheng123123/TradingAgents-Lite/blob/3c9b9f26db28a92e35a6e2ac7bcaf92e99caf64c/results/a1-v7-page-ranking/COMMANDS.md)
 
 ## A2 V1
 

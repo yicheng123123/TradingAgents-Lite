@@ -2,6 +2,8 @@
   "sources": {
     "financebench": {
       "type": "archived",
+      "data_type": "archived",
+      "dataset_split": "public_qa_test",
       "commit": "3590531e36be1ed59195490f895267f11cc57782",
       "path": "benchmarks/financebench/summary.json",
       "sha256": "c3421320d29daed0a61167c7f4507a8d59701f2a65045f95b7da155015786f10",
@@ -10,14 +12,18 @@
     },
     "retrieval": {
       "type": "archived",
+      "data_type": "archived",
+      "dataset_split": "public_test_v1_v6",
       "commit": "3590531e36be1ed59195490f895267f11cc57782",
       "path": "benchmarks/retrieval/summary.json",
       "sha256": "0cd9cb90b5ad9e46c80f445e6bef62e089b25525e2d8d99274520b3c1e90e2e3",
-      "definition": "Mean page-anchor Recall@5 across 99 public Test questions. Local retrieval re-evaluations.",
+      "definition": "Mean page-anchor Recall@5 across 99 public Test questions. Historical V1–V6 re-evaluations.",
       "url": "https://github.com/yicheng123123/TradingAgents-Lite/blob/3590531e36be1ed59195490f895267f11cc57782/benchmarks/retrieval/summary.json"
     },
     "memory": {
       "type": "archived",
+      "data_type": "archived",
+      "dataset_split": "not_applicable",
       "commit": "3590531e36be1ed59195490f895267f11cc57782",
       "path": "benchmarks/memory/summary.json",
       "sha256": "d2e107e5250beb5f2a2cf7c741b6456b94a5f04f3b6b81cbb8e906bce2ddbd88",
@@ -26,6 +32,8 @@
     },
     "harness": {
       "type": "archived",
+      "data_type": "archived",
+      "dataset_split": "not_applicable",
       "commit": "3590531e36be1ed59195490f895267f11cc57782",
       "path": "benchmarks/harness/summary.json",
       "sha256": "54530a70d51c48b2083b129b89e5adfec3017751413b1fc25b67cea9bc7951ab",
@@ -34,6 +42,8 @@
     },
     "pilot": {
       "type": "archived",
+      "data_type": "archived",
+      "dataset_split": "not_applicable",
       "commit": "3590531e36be1ed59195490f895267f11cc57782",
       "path": "benchmarks/financial_decision/pilot/summary.json",
       "sha256": "4e288954c567da99ce7f90824ba8102112bb08b1dc01fa549dec7a200bc39667",
@@ -42,6 +52,8 @@
     },
     "development": {
       "type": "archived",
+      "data_type": "archived",
+      "dataset_split": "not_applicable",
       "commit": "3590531e36be1ed59195490f895267f11cc57782",
       "path": "benchmarks/financial_decision/development/summary.json",
       "sha256": "10b5d93c3f5b921302c770cdffca48c73c821ca63e9a5be327777c2ef94af452",
@@ -50,14 +62,78 @@
     },
     "holdout": {
       "type": "archived",
+      "data_type": "archived",
+      "dataset_split": "financial_decision_holdout",
       "commit": "3590531e36be1ed59195490f895267f11cc57782",
       "path": "benchmarks/financial_decision/holdout/summary.json",
       "sha256": "39694b97a4ac6b94cd233b6e2d986ebb503fa71ce30b9148a135811d0e785351",
       "definition": "100 tasks per arm. H0–H2. Common successful pairs, date-block bootstrap for 95% CI.",
       "url": "https://github.com/yicheng123123/TradingAgents-Lite/blob/3590531e36be1ed59195490f895267f11cc57782/benchmarks/financial_decision/holdout/summary.json"
     },
+    "retrieval_v6_public": {
+      "type": "real_aggregate_json",
+      "data_type": "real_aggregate_json",
+      "dataset_split": "public_test",
+      "commit": "1b2eab0486e8faa114779f4e06febf04e832e8f0",
+      "path": "results/a1-v6-financial-retrieval/summary.json",
+      "sha256": "9f91e1267994d4a2cade6a6cb889b6cc3fc2376fa3e6d7c092bb7a2187566e6e",
+      "definition": "99-question V6 public FinanceBench retrieval summary. Public Page Recall@5 and Candidate Oracle@5 are the archived V6 comparison baseline.",
+      "url": "https://github.com/yicheng123123/TradingAgents-Lite/blob/1b2eab0486e8faa114779f4e06febf04e832e8f0/results/a1-v6-financial-retrieval/summary.json"
+    },
+    "retrieval_v7_public": {
+      "type": "real_aggregate_json",
+      "data_type": "real_aggregate_json",
+      "dataset_split": "public_test",
+      "commit": "3c9b9f26db28a92e35a6e2ac7bcaf92e99caf64c",
+      "path": "results/a1-v7-page-ranking/public-test.json",
+      "sha256": "246fc0cb59545e255ac5f53f2c80d911ca8fd1f41055f6cbc1ccd022faf58c5a",
+      "definition": "99-question public FinanceBench retrieval re-evaluation. Page Recall@k uses the original fixed page-level scoring rule; no QA accuracy is included.",
+      "url": "https://github.com/yicheng123123/TradingAgents-Lite/blob/3c9b9f26db28a92e35a6e2ac7bcaf92e99caf64c/results/a1-v7-page-ranking/public-test.json"
+    },
+    "retrieval_v7_calibration": {
+      "type": "local_aggregate_json",
+      "data_type": "local_aggregate_json",
+      "dataset_split": "calibration",
+      "commit": "3c9b9f26db28a92e35a6e2ac7bcaf92e99caf64c",
+      "path": "results/a1-v7-page-ranking/reranker-comparison.json",
+      "sha256": "e88afc38f1849b9f73091092eae1e4cc059985cbe0c67d5f16de3b5a9361818f",
+      "definition": "49-question Calibration reranker comparisons. Used for configuration selection, not as the public result.",
+      "url": "https://github.com/yicheng123123/TradingAgents-Lite/blob/3c9b9f26db28a92e35a6e2ac7bcaf92e99caf64c/results/a1-v7-page-ranking/reranker-comparison.json"
+    },
+    "retrieval_v7_company_holdout": {
+      "type": "local_aggregate_json",
+      "data_type": "local_aggregate_json",
+      "dataset_split": "company_grouped_calibration",
+      "commit": "3c9b9f26db28a92e35a6e2ac7bcaf92e99caf64c",
+      "path": "results/a1-v7-page-ranking/selection.json",
+      "sha256": "4a9b388b7d179bb5b04a73d5170b2db118d020e14cfdfe3318bd89f2c040989e",
+      "definition": "Company-grouped held-out selection diagnostic conditional on the globally selected candidate pool and input view.",
+      "url": "https://github.com/yicheng123123/TradingAgents-Lite/blob/3c9b9f26db28a92e35a6e2ac7bcaf92e99caf64c/results/a1-v7-page-ranking/selection.json"
+    },
+    "retrieval_v7_candidate_coverage": {
+      "type": "local_aggregate_json",
+      "data_type": "local_aggregate_json",
+      "dataset_split": "calibration",
+      "commit": "3c9b9f26db28a92e35a6e2ac7bcaf92e99caf64c",
+      "path": "results/a1-v7-page-ranking/candidate-coverage.json",
+      "sha256": "9c93c1ad840a921f2591265eb5843f3d46f086ddb9147d2515095b8ea190d438",
+      "definition": "Multi-granularity candidate coverage and Candidate Oracle diagnostics; label-dependent metrics are upper bounds, not deployable retrieval.",
+      "url": "https://github.com/yicheng123123/TradingAgents-Lite/blob/3c9b9f26db28a92e35a6e2ac7bcaf92e99caf64c/results/a1-v7-page-ranking/candidate-coverage.json"
+    },
+    "retrieval_v7_freeze": {
+      "type": "experiment_configuration",
+      "data_type": "experiment_configuration",
+      "dataset_split": "both_splits",
+      "commit": "3c9b9f26db28a92e35a6e2ac7bcaf92e99caf64c",
+      "path": "results/a1-v7-page-ranking/freeze.json",
+      "sha256": "be22014577992bf5a76376058733d760d7bbd6b7bd8042f3b9db2e188f30f7db",
+      "definition": "Frozen V7 selection protocol, model, candidate pool, view and return limit.",
+      "url": "https://github.com/yicheng123123/TradingAgents-Lite/blob/3c9b9f26db28a92e35a6e2ac7bcaf92e99caf64c/results/a1-v7-page-ranking/freeze.json"
+    },
     "timeouts": {
       "type": "archived",
+      "data_type": "archived",
+      "dataset_split": "not_applicable",
       "commit": "d87f0f88912858c904779e5f4ed1645ec2daba94",
       "path": "results/final-agent-development-001/r2-timeout-resolution.json",
       "sha256": "be2a749d73c9e5c4549e117b146da00f023331dd363fde0f038e913134b96957",
@@ -66,6 +142,8 @@
     },
     "resume": {
       "type": "archived",
+      "data_type": "archived",
+      "dataset_split": "not_applicable",
       "commit": "d87f0f88912858c904779e5f4ed1645ec2daba94",
       "path": "results/final-agent-development-001/r2-protocol-amendment.md",
       "sha256": "49ef1170cea69cba7ff9691ee13419a6328d2fe9384543c12dec0612ee76f2ee",
@@ -74,6 +152,8 @@
     },
     "mock": {
       "type": "synthetic",
+      "data_type": "synthetic",
+      "dataset_split": "not_applicable",
       "commit": "3590531e36be1ed59195490f895267f11cc57782",
       "path": "tradingagents_lite/demo.py",
       "sha256": "2356587ca0ec88c4960df3b56168931db2debbafe2dd9c04702f85429f4a2410",
@@ -82,6 +162,8 @@
     },
     "context": {
       "type": "synthetic",
+      "data_type": "synthetic",
+      "dataset_split": "not_applicable",
       "commit": "3590531e36be1ed59195490f895267f11cc57782",
       "path": "tradingagents_lite/context_selection.py",
       "sha256": "06ac57e11fa33e1359ceca01130d95b52f7ef227dff55398026cf3d191ed4a49",
@@ -90,6 +172,8 @@
     },
     "debate": {
       "type": "synthetic",
+      "data_type": "synthetic",
+      "dataset_split": "not_applicable",
       "commit": "3590531e36be1ed59195490f895267f11cc57782",
       "path": "tradingagents_lite/agents.py",
       "sha256": "80ad88be2fe6c161dbcb9d266a7a0823e2f4d6bbe89eef9eb97517ad0328d3a8",
@@ -98,6 +182,8 @@
     },
     "memoryRules": {
       "type": "synthetic",
+      "data_type": "synthetic",
+      "dataset_split": "not_applicable",
       "commit": "3590531e36be1ed59195490f895267f11cc57782",
       "path": "tradingagents_lite/memory.py",
       "sha256": "f28fefeebd0a61666240127b9cc5459652f1b3b6848575783a149fc91dd45de9",
@@ -106,6 +192,8 @@
     },
     "s3": {
       "type": "archived",
+      "data_type": "archived",
+      "dataset_split": "not_applicable",
       "commit": "3590531e36be1ed59195490f895267f11cc57782",
       "path": "tradingagents_lite/decision_retrieval.py",
       "sha256": "bd4827d2f89611ba12fd9ef94ef0615831e1a0fe50f745be5fc8feac4e80fb2d",
@@ -114,6 +202,8 @@
     },
     "rrf": {
       "type": "synthetic",
+      "data_type": "synthetic",
+      "dataset_split": "not_applicable",
       "commit": "3590531e36be1ed59195490f895267f11cc57782",
       "path": "tradingagents_lite/rag.py",
       "sha256": "c0ef5f16113fe41d57ee514e551831df4a809555ff851f973789ae5824fe96d2",
@@ -122,6 +212,8 @@
     },
     "budgetRules": {
       "type": "synthetic",
+      "data_type": "synthetic",
+      "dataset_split": "not_applicable",
       "commit": "3590531e36be1ed59195490f895267f11cc57782",
       "path": "tradingagents_lite/token_budget.py",
       "sha256": "7f6112552deceb8088192b189c6f62dfe84cac3e710b2bffe3c7a2a79c9c2fe0",
@@ -186,6 +278,65 @@
       "V6": 59.09
     },
     "target_v6": 70
+  },
+  "retrieval_v7": {
+    "sourceCommit": "3c9b9f26db28a92e35a6e2ac7bcaf92e99caf64c",
+    "v6Public": {
+      "datasetSplit": "public_test",
+      "n": 99,
+      "recallAt5": 0.5909090909090909,
+      "candidateOracleAt5": 0.8703703703703705
+    },
+    "public": {
+      "datasetSplit": "public_test",
+      "n": 99,
+      "recallAt1": 0.3282828282828283,
+      "recallAt3": 0.6212121212121212,
+      "recallAt5": 0.68013468013468,
+      "recallAt10": 0.7760942760942761,
+      "candidateOracleAt5": 0.9343434343434344,
+      "documentRecallAt5": 0.9595959595959596,
+      "meanLatencyMs": 22271.529041111036,
+      "p50LatencyMs": 21457.852882001134,
+      "p95LatencyMs": 31633.231156497914,
+      "deltaVsR3": 0.28113468013468007,
+      "deltaVsV6": 0.08922558922558924,
+      "pairedVsV6Ci": [
+        -0.020618556701030927,
+        0.19333333333333333
+      ],
+      "pairedVsV6QuestionCounts": {
+        "improved": 18,
+        "regressed": 10,
+        "tied": 71
+      }
+    },
+    "calibration": {
+      "datasetSplit": "calibration",
+      "n": 49,
+      "recallAt5": 0.8061224489795918,
+      "candidateOracleAt5": 0.9761904761904763,
+      "companyHeldOutRecallAt5": 0.7959183673469388,
+      "companyHeldOutN": 49
+    },
+    "configuration": {
+      "pool": "P4-hybrid/100",
+      "arm": "qwen-2048-generic",
+      "view": "joint",
+      "model": "Qwen3-Reranker-0.6B",
+      "precision": "FP16",
+      "maxInputTokens": 2048,
+      "returnTopK": 5,
+      "runtimeDefault": false,
+      "fineTuned": false
+    },
+    "limits": {
+      "targetPublicRecallAt5": 0.8,
+      "independentGeneralizationValidated": false,
+      "publicDatasetPreviouslyReused": true,
+      "realGlmRequests": 0,
+      "realGlmTokens": 0
+    }
   },
   "memory": {
     "citations_retained": [

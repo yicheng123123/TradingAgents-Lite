@@ -1,13 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-labelledby="t d">
-<title id="t">FinanceBench public retrieval re-evaluation</title><desc id="d">Page Recall at 5 on 99 public items. V1 39.90%, V2 41.92%, V3 53.54%, V4 55.05%, V6 59.09%. H2 uses V3 S3.</desc>
-<rect width="760" height="300" rx="16" fill="#f1f5f9"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" role="img" aria-labelledby="t d">
+<title id="t">FinanceBench public retrieval re-evaluation</title><desc id="d">Page Recall at 5 on 99 public items: V1/R3 39.90%, V2 41.92%, V3/S3 53.54%, V4 55.05%, V6 59.09%, V7 68.01%. Calibration is not shown. V7 is a research configuration and does not replace H2.</desc>
+<rect width="760" height="330" rx="16" fill="#f1f5f9"/>
 <g font-family="system-ui,sans-serif" fill="#16263c">
 <text x="32" y="40" font-size="22" font-weight="700">Public page Recall@5</text>
-<text x="32" y="64" font-size="13">99 FinanceBench items · frozen local retrieval · V5/V5.1 studied context</text>
+<text x="32" y="64" font-size="13">99 FinanceBench items · frozen local retrieval · V5/V5.1 studied context delivery</text>
 <g font-size="14">
-<text x="32" y="106">V1 · R3</text><rect x="156" y="90" width="319.2" height="22" rx="4" fill="#94a3b8"/><text x="486" y="106">39.90%</text>
+<text x="32" y="105">V1 · R3</text><rect x="156" y="89" width="319.2" height="22" rx="4" fill="#94a3b8"/><text x="486" y="105">39.90%</text>
 <text x="32" y="143">V2</text><rect x="156" y="127" width="335.36" height="22" rx="4" fill="#94a3b8"/><text x="502" y="143">41.92%</text>
-<text x="32" y="180">V3 · S3 / H2</text><rect x="156" y="164" width="428.32" height="22" rx="4" fill="#2171a6"/><text x="595" y="180">53.54%</text>
-<text x="32" y="217">V4</text><rect x="156" y="201" width="440.4" height="22" rx="4" fill="#94a3b8"/><text x="608" y="217">55.05%</text>
-<text x="32" y="254">V6 · research</text><rect x="156" y="238" width="472.72" height="22" rx="4" fill="#289482"/><text x="639" y="254">59.09%</text>
+<text x="32" y="181">V3 · S3 / H2</text><rect x="156" y="165" width="428.32" height="22" rx="4" fill="#2171a6"/><text x="595" y="181">53.54%</text>
+<text x="32" y="219">V4</text><rect x="156" y="203" width="440.4" height="22" rx="4" fill="#94a3b8"/><text x="608" y="219">55.05%</text>
+<text x="32" y="257">V6 · research</text><rect x="156" y="241" width="472.72" height="22" rx="4" fill="#289482"/><text x="639" y="257">59.09%</text>
+<text x="32" y="295">V7 · research</text><rect x="156" y="279" width="544.08" height="22" rx="4" fill="#7166a8"/><text x="706" y="295">68.01%</text>
 </g></g></svg>

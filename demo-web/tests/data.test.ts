@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import { archives, bp, mock, replayFor } from '../src/data'
+import { interview } from '../src/interview'
 import { candidates, d2Gate, rankedCandidates, rankMemory } from '../src/models'
 
 describe('published metrics', () => {
@@ -22,7 +23,31 @@ describe('published metrics', () => {
       expect(source.sha256).toMatch(/^[a-f0-9]{64}$/)
       expect(source.url).toContain(source.commit + '/' + source.path)
       expect(source.definition).not.toBe('')
+      expect(source.dataset_split).not.toBe('')
+      expect(source.data_type).not.toBe('')
     }
+  })
+  test('V7 public re-evaluation is sourced, distinct from Calibration and not a runtime default', () => {
+    const v7 = archives.retrieval_v7
+    expect(v7.sourceCommit).toBe('3c9b9f26db28a92e35a6e2ac7bcaf92e99caf64c')
+    expect(v7.public.n).toBe(99)
+    expect(v7.v6Public.candidateOracleAt5).toBeCloseTo(.8704, 4)
+    expect(v7.public.recallAt5).toBeCloseTo(.6801, 4)
+    expect(v7.public.candidateOracleAt5).toBeCloseTo(.9343, 4)
+    expect(v7.public.pairedVsV6Ci[0]).toBeLessThan(0)
+    expect(v7.public.pairedVsV6Ci[1]).toBeGreaterThan(0)
+    expect(v7.calibration.n).toBe(49)
+    expect(v7.calibration.recallAt5).toBeCloseTo(.8061, 4)
+    expect(v7.configuration.runtimeDefault).toBe(false)
+    expect(v7.configuration.fineTuned).toBe(false)
+    expect(archives.sources.retrieval_v7_public.dataset_split).toBe('public_test')
+    expect(archives.sources.retrieval_v7_public.data_type).toBe('real_aggregate_json')
+    expect(archives.sources.retrieval_v7_public.commit).toBe(v7.sourceCommit)
+    expect(archives.sources.retrieval_v6_public.commit).toBe('1b2eab0486e8faa114779f4e06febf04e832e8f0')
+    const retrievalTalk = interview.find((step) => step.route === 'retrieval')!
+    expect(retrievalTalk.zh).toContain('68.01%')
+    expect(retrievalTalk.zh).toContain('93.43%')
+    expect(retrievalTalk.zh).toContain('没有替代默认运行时检索器')
   })
 })
 describe('replays', () => {

@@ -6,7 +6,56 @@
     "V2": 41.92,
     "V3/S3": 53.54,
     "V4": 55.05,
-    "V6": 59.09
+    "V6": 59.09,
+    "V7": 68.01
   },
-  "target_v6": 70
+  "target_v6": 70,
+  "target_v7": 80,
+  "v6_source_commit": "1b2eab0486e8faa114779f4e06febf04e832e8f0",
+  "v6_public_candidate_oracle_at_5_percent": 87.04,
+  "v7_source_commit": "3c9b9f26db28a92e35a6e2ac7bcaf92e99caf64c",
+  "v7": {
+    "public_test": {
+      "n": 99,
+      "page_recall_at_1_percent": 32.83,
+      "page_recall_at_3_percent": 62.12,
+      "page_recall_at_5_percent": 68.01,
+      "page_recall_at_10_percent": 77.61,
+      "candidate_oracle_at_5_percent": 93.43,
+      "document_recall_at_5_percent": 95.96,
+      "mean_latency_seconds": 22.27,
+      "p95_latency_seconds": 31.63,
+      "delta_vs_r3_percentage_points": 28.11,
+      "delta_vs_v6_percentage_points": 8.92,
+      "paired_vs_v6_company_cluster_95_ci_percentage_points": [-2.06, 19.33],
+      "paired_vs_v6_questions": {
+        "improved": 18,
+        "regressed": 10,
+        "tied": 71
+      }
+    },
+    "calibration": {
+      "n": 49,
+      "page_recall_at_5_percent": 80.61,
+      "candidate_oracle_at_5_percent": 97.62,
+      "company_held_out_ranking_selection_percent": 79.59
+    },
+    "configuration": {
+      "pool": "P4-hybrid/100",
+      "arm": "qwen-2048-generic",
+      "input_view": "joint",
+      "model": "Qwen3-Reranker-0.6B",
+      "precision": "FP16",
+      "max_input_tokens": 2048,
+      "return_top_k": 5,
+      "runtime_default": false,
+      "fine_tuned": false
+    },
+    "limitations": [
+      "Public questions have been reused in prior experiments.",
+      "Independent generalization validation is incomplete.",
+      "Candidate Oracle is a label-dependent theoretical ceiling, not a deployable algorithm.",
+      "The public result is below the 80% research target."
+    ]
+  }
 }

@@ -3,17 +3,20 @@ import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YA
 import { archives, number, pct, repo, type T } from './data'
 import { axis, Badge, Chart, Flow, Metric, Panel, Source, tooltip } from './ui'
 
-export const recall = Object.entries(archives.retrieval.recall_at_5_percent).map(([version, value]) => ({
-  version: version.split('/')[0], value,
-}))
+export const recall = [
+  ...Object.entries(archives.retrieval.recall_at_5_percent).map(([version, value]) => ({
+    version: version.split('/')[0], value,
+  })),
+  { version: 'V7', value: archives.retrieval_v7.public.recallAt5 * 100 },
+]
 
 export function RecallChart({ t }: { t: T }) {
-  return <Chart label={t('五个版本的页级 Recall@5', 'Page Recall@5 across five revisions')}>
+  return <Chart label={t('六个版本的页级 Recall@5', 'Page Recall@5 across six revisions')}>
     <ResponsiveContainer width="100%" height="100%" minWidth={0}>
       <LineChart data={recall} margin={{ top: 12, right: 18, bottom: 4, left: 0 }}>
         <CartesianGrid vertical={false} stroke="var(--border)" strokeDasharray="3 5" />
         <XAxis dataKey="version" tick={axis} axisLine={false} tickLine={false} tickMargin={8} />
-        <YAxis width={47} domain={[30, 65]} ticks={[30, 40, 50, 60]} tickFormatter={(x) => x + '%'}
+        <YAxis width={47} domain={[30, 75]} ticks={[30, 40, 50, 60, 70]} tickFormatter={(x) => x + '%'}
           tick={axis} axisLine={false} tickLine={false} />
         <Tooltip contentStyle={tooltip} formatter={(value) => [number(Number(value), 2) + '%', 'Recall@5']} />
         <Line type="linear" dataKey="value" stroke="var(--accent)" strokeWidth={2.6}
@@ -24,7 +27,7 @@ export function RecallChart({ t }: { t: T }) {
 }
 
 export function Overview({ t, begin }: { t: T; begin: () => void }) {
-  const { financebench, memory, harness, decision } = archives
+  const { financebench, memory, harness, decision, retrieval_v7: retrievalV7 } = archives
   const holdoutCompleted = decision.holdout.groups.reduce((n, item) => n + item.completed, 0)
   const holdoutPlanned = decision.holdout.groups.reduce((n, item) => n + item.planned, 0)
   return <>
@@ -49,8 +52,10 @@ export function Overview({ t, begin }: { t: T; begin: () => void }) {
     <div className="overview-metrics">
       <div className="metric-card"><Metric label="FinanceBench" value={pct(financebench[1].answer_correct / financebench[1].answer_total) + ' → ' + pct(financebench[2].answer_correct / financebench[2].answer_total)}
         note={t('固定检索 → Agentic RAG · 99 公开题', 'Fixed retrieval → Agentic RAG · 99 public questions')} color="accent"/><Source id="financebench" t={t}/></div>
-      <div className="metric-card"><Metric label={t('页级 Recall@5', 'Page Recall@5')} value="39.90% → 59.09%"
-        note={t('V1 → V6 · 99 公开题', 'V1 → V6 · 99 public questions')} color="accent"/><Source id="retrieval" t={t}/></div>
+      <div className="metric-card"><Metric label={t('页级 Recall@5', 'Page Recall@5')}
+        value={number(archives.retrieval.recall_at_5_percent['V1/R3'], 2) + '% → ' + pct(retrievalV7.public.recallAt5, 2)}
+        note={t('V1/R3 → V7 · +' + number(retrievalV7.public.deltaVsR3 * 100, 2) + ' 个百分点 · Oracle@5 ' + pct(retrievalV7.public.candidateOracleAt5, 2) + '（标签依赖理论上限）', 'V1/R3 → V7 · +' + number(retrievalV7.public.deltaVsR3 * 100, 2) + ' pp · Oracle@5 ' + pct(retrievalV7.public.candidateOracleAt5, 2) + ' (label-dependent upper bound)')} color="accent"/>
+        <Source id="retrieval_v7_public" t={t}/></div>
       <div className="metric-card"><Metric label="Final Holdout" value={holdoutCompleted + '/' + holdoutPlanned}
         note={t('完成实例 · 记录到的 PIT 违规 ' + decision.holdout.pit, 'Completed instances · ' + decision.holdout.pit + ' recorded PIT violations')} color="good"/><Source id="holdout" t={t}/></div>
     </div>
@@ -58,7 +63,8 @@ export function Overview({ t, begin }: { t: T; begin: () => void }) {
       <Panel title={t('公开检索复评', 'Public retrieval evaluation')} note={t('FinanceBench · 页级证据 · Recall@5', 'FinanceBench · page evidence · Recall@5')}
         action={<a href="#/retrieval" className="text-link">{t('检索实验室', 'Retrieval Lab')}<ArrowUpRight size={15}/></a>}>
         <RecallChart t={t}/>
-        <Source id="retrieval" t={t}/>
+        <p className="callout">{t('V7：99 道公开题 ' + pct(retrievalV7.public.recallAt5, 2) + '；' + pct(retrievalV7.calibration.recallAt5, 2) + ' 属于独立的 Calibration 分区。公开集已重复用于历史复评，尚未完成独立泛化验证。', 'V7: ' + pct(retrievalV7.public.recallAt5, 2) + ' on 99 public questions. ' + pct(retrievalV7.calibration.recallAt5, 2) + ' is from the separate Calibration split. The public set has prior reuse; independent generalization is not yet validated.')}</p>
+        <Source id="retrieval_v7_public" t={t}/>
       </Panel>
       <Panel title={t('离线消融', 'Offline ablations')} note={t('复用发布版实验归档', 'From the published experiment archives')}>
         <div className="ablation-row"><Database size={17}/><div><strong>{t('Memory 文本体积', 'Memory context size')}</strong><small>{number(memory.context_bytes_before)} → {number(memory.context_bytes_after)} bytes</small></div><b>−{pct(1 - memory.context_bytes_after / memory.context_bytes_before)}</b></div>

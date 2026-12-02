@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Archive A1-V7 multi-granularity FinanceBench retrieval results and update the bilingual interview demo. V7 reached 68.01% public Page Recall@5; its research reranker does not change the v1.0 runtime default.
+
 ## 1.0.0 (2026-11-30)
 
 - Organize core runtime, user entry points, experiment sources and curated benchmark reports.

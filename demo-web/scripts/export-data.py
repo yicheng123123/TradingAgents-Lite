@@ -10,21 +10,101 @@ OUT = ROOT / "demo-web/src/data/archives.json"
 MANIFEST = ROOT / "demo-web/DATA-SOURCES.json"
 RELEASE = "3590531e36be1ed59195490f895267f11cc57782"
 FINAL = "d87f0f88912858c904779e5f4ed1645ec2daba94"
+V7 = "3c9b9f26db28a92e35a6e2ac7bcaf92e99caf64c"
+V6 = "1b2eab0486e8faa114779f4e06febf04e832e8f0"
 URL = "https://github.com/yicheng123123/TradingAgents-Lite/blob"
 sources = {}
 
 
-def source(key, path, definition, commit=RELEASE, evidence_type="archived"):
+def source(key, path, definition, commit=RELEASE, evidence_type="archived", dataset_split="not_applicable"):
     raw = subprocess.check_output(["git", "show", f"{commit}:{path}"], cwd=ROOT)
     sources[key] = {
-        "type": evidence_type, "commit": commit, "path": path, "sha256": sha256(raw).hexdigest(),
+        "type": evidence_type, "data_type": evidence_type, "dataset_split": dataset_split,
+        "commit": commit, "path": path, "sha256": sha256(raw).hexdigest(),
         "definition": definition, "url": f"{URL}/{commit}/{path}",
     }
     return raw
 
 
-def benchmark(key, path, definition):
-    return json.loads(source(key, f"benchmarks/{path}/summary.json", definition))
+def benchmark(key, path, definition, dataset_split="not_applicable"):
+    return json.loads(source(key, f"benchmarks/{path}/summary.json", definition,
+                             dataset_split=dataset_split))
+
+
+def v7_retrieval(r3_recall_at_5):
+    public_path = "results/a1-v7-page-ranking/public-test.json"
+    reranker_path = "results/a1-v7-page-ranking/reranker-comparison.json"
+    selection_path = "results/a1-v7-page-ranking/selection.json"
+    candidates_path = "results/a1-v7-page-ranking/candidate-coverage.json"
+    freeze_path = "results/a1-v7-page-ranking/freeze.json"
+    v6_path = "results/a1-v6-financial-retrieval/summary.json"
+    v6_summary = json.loads(source("retrieval_v6_public", v6_path,
+        "99-question V6 public FinanceBench retrieval summary. Public Page Recall@5 and Candidate Oracle@5 are the archived V6 comparison baseline.",
+        commit=V6, evidence_type="real_aggregate_json", dataset_split="public_test"))
+    public = json.loads(source("retrieval_v7_public", public_path,
+        "99-question public FinanceBench retrieval re-evaluation. Page Recall@k uses the original fixed page-level scoring rule; no QA accuracy is included.",
+        commit=V7, evidence_type="real_aggregate_json", dataset_split="public_test"))
+    reranker = json.loads(source("retrieval_v7_calibration", reranker_path,
+        "49-question Calibration reranker comparisons. Used for configuration selection, not as the public result.",
+        commit=V7, evidence_type="local_aggregate_json", dataset_split="calibration"))
+    selection = json.loads(source("retrieval_v7_company_holdout", selection_path,
+        "Company-grouped held-out selection diagnostic conditional on the globally selected candidate pool and input view.",
+        commit=V7, evidence_type="local_aggregate_json", dataset_split="company_grouped_calibration"))
+    source("retrieval_v7_candidate_coverage", candidates_path,
+        "Multi-granularity candidate coverage and Candidate Oracle diagnostics; label-dependent metrics are upper bounds, not deployable retrieval.",
+        commit=V7, evidence_type="local_aggregate_json", dataset_split="calibration")
+    freeze = json.loads(source("retrieval_v7_freeze", freeze_path,
+        "Frozen V7 selection protocol, model, candidate pool, view and return limit.",
+        commit=V7, evidence_type="experiment_configuration", dataset_split="both_splits"))
+
+    v7 = public["V7"]
+    v6_public = v6_summary["public_v6"]
+    page = v7["page"]
+    latency = v7["latency"]["total_ms"]
+    paired = public["paired_vs_v6"]
+    status_counts = {status: sum(row["status"] == status for row in paired["paired"])
+                     for status in ("improved", "regressed", "tied")}
+    cal = reranker["groups"][freeze["arm"]]
+    held_out = selection["held_out"]
+    return {
+        "sourceCommit": V7,
+        "v6Public": {
+            "datasetSplit": "public_test", "n": v6_public["n"],
+            "recallAt5": v6_public["page"]["recall@5"],
+            "candidateOracleAt5": v6_public["candidate_oracle_at_5"],
+        },
+        "public": {
+            "datasetSplit": "public_test", "n": public["n"],
+            "recallAt1": page["recall@1"], "recallAt3": page["recall@3"],
+            "recallAt5": page["recall@5"], "recallAt10": page["recall@10"],
+            "candidateOracleAt5": v7["candidate_oracle_at_5"],
+            "documentRecallAt5": v7["document_recall_at_5_returned_chunks"],
+            "meanLatencyMs": latency["mean"], "p50LatencyMs": latency["p50"],
+            "p95LatencyMs": latency["p95"],
+            "deltaVsR3": page["recall@5"] - r3_recall_at_5,
+            "deltaVsV6": paired["mean_delta_recall_at_5"],
+            "pairedVsV6Ci": paired["bootstrap_95_ci"],
+            "pairedVsV6QuestionCounts": status_counts,
+        },
+        "calibration": {
+            "datasetSplit": "calibration", "n": cal["n"],
+            "recallAt5": cal["page"]["recall@5"],
+            "candidateOracleAt5": cal["candidate_oracle_at_5"],
+            "companyHeldOutRecallAt5": held_out["page"]["recall@5"],
+            "companyHeldOutN": held_out["n"],
+        },
+        "configuration": {
+            "pool": freeze["pool"], "arm": freeze["arm"], "view": freeze["view"],
+            "model": "Qwen3-Reranker-0.6B", "precision": "FP16",
+            "maxInputTokens": 2048, "returnTopK": freeze["return_k"],
+            "runtimeDefault": False, "fineTuned": False,
+        },
+        "limits": {
+            "targetPublicRecallAt5": 0.80, "independentGeneralizationValidated": False,
+            "publicDatasetPreviouslyReused": True, "realGlmRequests": public["glm_requests"],
+            "realGlmTokens": public["glm_tokens"],
+        },
+    }
 
 
 def financial_groups(groups, layout):
@@ -59,9 +139,10 @@ def timeout_data():
 
 def exports():
     finance = benchmark("financebench", "financebench", "99 public questions per arm. Final answer "
-                        "correctness after adjudication. Evidence recall is a page-level proxy.")
+                        "correctness after adjudication. Evidence recall is a page-level proxy.",
+                        dataset_split="public_qa_test")
     retrieval = benchmark("retrieval", "retrieval", "Mean page-anchor Recall@5 across 99 public Test "
-                          "questions. Local retrieval re-evaluations.")
+                          "questions. Historical V1–V6 re-evaluations.", dataset_split="public_test_v1_v6")
     memory = benchmark("memory", "memory", "M3 context serialization bytes summed across offline "
                        "replay. Retained evidence references as a separate count.")
     harness = benchmark("harness", "harness", "Matched offline fault injection completion and "
@@ -71,7 +152,9 @@ def exports():
     development = benchmark("development", "financial_decision/development", "80 tasks per arm "
                             "with 20 Pilot predictions reused. T0–T2. Two terminal timeouts.")
     holdout = benchmark("holdout", "financial_decision/holdout", "100 tasks per arm. H0–H2. "
-                        "Common successful pairs, date-block bootstrap for 95% CI.")
+                        "Common successful pairs, date-block bootstrap for 95% CI.",
+                        dataset_split="financial_decision_holdout")
+    retrieval_v7 = v7_retrieval(retrieval["recall_at_5_percent"]["V1/R3"] / 100)
     timeouts = timeout_data()
     source("resume", "results/final-agent-development-001/r2-protocol-amendment.md",
            "Approved Development R2 resume sequence and terminal failure policy.", FINAL)
@@ -94,7 +177,8 @@ def exports():
         "sources": sources,
         "financebench": [{"arm": arm} | {k: finance["results"][arm][k] for k in finance_keys}
                          for arm in finance["arms"]],
-        "retrieval": retrieval, "memory": memory, "harness": harness, "timeouts": timeouts,
+        "retrieval": retrieval, "retrieval_v7": retrieval_v7,
+        "memory": memory, "harness": harness, "timeouts": timeouts,
         "decision": {
             "pilot": {"groups": financial_groups(pilot["groups"], "pilot"), "pairs": pairwise(pilot["pairs"]),
                       "selected": pilot["selected"]},
@@ -119,13 +203,15 @@ def manifest(content):
 
     items = [
         artifact("demo-web/src/data/archives.json", "archived_aggregates",
-                 ("financebench", "retrieval", "memory", "harness", "pilot", "development",
-                  "holdout", "timeouts", "resume"), content.encode("utf-8")),
+                 ("financebench", "retrieval", "retrieval_v6_public", "retrieval_v7_public", "retrieval_v7_calibration",
+                  "retrieval_v7_company_holdout", "retrieval_v7_candidate_coverage", "retrieval_v7_freeze",
+                  "memory", "harness", "pilot", "development", "holdout", "timeouts", "resume"),
+                 content.encode("utf-8")),
         artifact("demo-web/src/data/mock.json", "synthetic_mock_outputs", ("mock", "context", "debate")),
         artifact("demo-web/src/models.ts", "synthetic_example_inputs", ("rrf", "memoryRules", "debate")),
         artifact("demo-web/src/harness.tsx", "synthetic_fault_examples", ("budgetRules", "resume")),
     ]
-    return json.dumps({"schema": 1, "releaseCommit": RELEASE, "artifacts": items},
+    return json.dumps({"schema": 2, "releaseCommit": RELEASE, "artifacts": items},
                       indent=2, ensure_ascii=False) + "\n"
 
 

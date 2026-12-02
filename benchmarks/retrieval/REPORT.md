@@ -1,13 +1,41 @@
-# Public FinanceBench retrieval
+# Public FinanceBench Retrieval
 
-Page-proxy Recall@5 on the 99-item public re-evaluation: R3 39.90%, V2 41.92%, S3 53.54%, V4 55.05%, V6 59.09%. V5/V5.1 studied context delivery with S3 candidates rather than changing rankings. The 70% V6 target was missed. H2 uses S3 and C1, so 59.09% is a research high rather than an H2 result.
+## V1–V7 public re-evaluation
 
-## Originals
+The highest recorded result is **68.01% Page Recall@5** from A1-V7, on the same 99-question public FinanceBench retrieval set used in previous re-evaluations.
 
-- A1 V1 · [Report](https://github.com/yicheng123123/TradingAgents-Lite/blob/16d151b17be0835e1b31c4dbf639afec5ce7c955/results/a1-rag-local-001/REPORT.md) · [Reproduction](https://github.com/yicheng123123/TradingAgents-Lite/blob/16d151b17be0835e1b31c4dbf639afec5ce7c955/tradingagents_lite/rag_benchmark.py)
-- A1 V2 · [Report](https://github.com/yicheng123123/TradingAgents-Lite/blob/7249c9eb3e0b8cbc7eb57a1f69a289613a7f8662/results/a1-retrieval-v2/REPORT.md) · [Reproduction](https://github.com/yicheng123123/TradingAgents-Lite/blob/7249c9eb3e0b8cbc7eb57a1f69a289613a7f8662/results/a1-retrieval-v2/REPORT.md)
-- A1 V3 · [Report](https://github.com/yicheng123123/TradingAgents-Lite/blob/ee7998438ffeee4d786eed46dcb925d1798afaf9/results/a1-retrieval-v3/REPORT.md) · [Reproduction](https://github.com/yicheng123123/TradingAgents-Lite/blob/ee7998438ffeee4d786eed46dcb925d1798afaf9/results/a1-retrieval-v3/REPORT.md)
-- A1 V4 · [Report](https://github.com/yicheng123123/TradingAgents-Lite/blob/8b561a9d28b23aba73f2ecb900b1e757f89c8027/results/a1-retrieval-v4/REPORT.md) · [Reproduction](https://github.com/yicheng123123/TradingAgents-Lite/blob/8b561a9d28b23aba73f2ecb900b1e757f89c8027/results/a1-retrieval-v4/REPORT.md)
-- A1 V5 · [Report](https://github.com/yicheng123123/TradingAgents-Lite/blob/9e659536eba66baa97f3ff868ed678160f79a7bd/results/a1-v5-context-compression/REPORT.md) · [Reproduction](https://github.com/yicheng123123/TradingAgents-Lite/blob/9e659536eba66baa97f3ff868ed678160f79a7bd/results/a1-v5-context-compression/COMMANDS.md)
-- A1 V5.1 · [Report](https://github.com/yicheng123123/TradingAgents-Lite/blob/6d9e99f042e456b6bd5be0482c0a4a9b8db6dcdc/results/a1-v5.1-compression-diagnosis/REPORT.md) · [Reproduction](https://github.com/yicheng123123/TradingAgents-Lite/blob/6d9e99f042e456b6bd5be0482c0a4a9b8db6dcdc/results/a1-v5.1-compression-diagnosis/COMMANDS.md)
-- A1 V6 · [Report](https://github.com/yicheng123123/TradingAgents-Lite/blob/1b2eab0486e8faa114779f4e06febf04e832e8f0/results/a1-v6-financial-retrieval/REPORT.md) · [Reproduction](https://github.com/yicheng123123/TradingAgents-Lite/blob/1b2eab0486e8faa114779f4e06febf04e832e8f0/results/a1-v6-financial-retrieval/COMMANDS.md)
+| Version | Page Recall@5 | Status |
+|---|---:|---|
+| V1 / R3 | 39.90% | Baseline |
+| V2 | 41.92% | Weighted fusion and diversity study |
+| V3 / S3 | 53.54% | H2 retrieval remains based on this configuration |
+| V4 / E3 | 55.05% | Embedding comparison |
+| V6 | 59.09% | Historical research result |
+| V7 | **68.01%** | Unfine-tuned page-ranking research configuration |
+
+V7 improved by **28.11 percentage points** over R3 and **8.92 points** over V6. Its company-cluster paired 95% interval against V6 is **[−2.06, +19.33] points**, which includes zero; 18 questions improved, 10 regressed and 71 tied. Recall@1/3/10 were 32.83% / 62.12% / 77.61%. Document Recall@5 was 95.96%.
+
+The V7 pipeline combines Chunk, Page and Table retrieval, P4 hybrid candidate fusion, the top 100 candidate pages, a joint Page + Chunk view, and **Qwen3-Reranker-0.6B** with a 2048-token input cap. It returns at most five source-traceable original chunks. The frozen arm is `qwen-2048-generic`, FP16, joint view. This is a quality-first research configuration; mean / P95 end-to-end latency was **22.27 / 31.63 seconds**. It does not replace the v1.0 H1 or H2 runtime configurations.
+
+### Candidate and ranking limits
+
+On the public set, Candidate Oracle@5 rose from **87.04% in V6** to **93.43% in V7**, while the V7 reranker achieved 68.01%. The **25.42-point in-pool ranking gap** and **6.57-point candidate coverage gap** are separate error sources. Candidate Oracle uses labels to compute a theoretical ceiling and is not a deployable retrieval algorithm.
+
+## Calibration — separate from public re-evaluation
+
+The 49-question Calibration split reached 80.61% Page Recall@5 and 97.62% Candidate Oracle@5. Company-held-out ranking-selection stability was 79.59% conditional on the globally selected candidate pool and input view. **80.61% is not the public Test score.** The V7 result did not meet its 80% public research goal. The public set has been reused in prior experiments, so this is historical public re-evaluation, not independent generalization validation.
+
+## Earlier V5/V5.1 context-delivery studies
+
+V5 and V5.1 used S3 candidates to study context delivery and financial-row preservation; their results are not additional ranking versions and are not included as Recall@5 values above. The V1–V6 original reports and V7 freeze remain available through the [experiment index](../../docs/experiment-index.md) and fixed V7 archive commit.
+
+## V7 archive and reproduction
+
+- [Frozen V7 commit](https://github.com/yicheng123123/TradingAgents-Lite/commit/3c9b9f26db28a92e35a6e2ac7bcaf92e99caf64c)
+- [Original full report](https://github.com/yicheng123123/TradingAgents-Lite/blob/3c9b9f26db28a92e35a6e2ac7bcaf92e99caf64c/results/a1-v7-page-ranking/REPORT.md)
+- [Frozen configuration](https://github.com/yicheng123123/TradingAgents-Lite/blob/3c9b9f26db28a92e35a6e2ac7bcaf92e99caf64c/results/a1-v7-page-ranking/freeze.json)
+- [Reranker comparisons](https://github.com/yicheng123123/TradingAgents-Lite/blob/3c9b9f26db28a92e35a6e2ac7bcaf92e99caf64c/results/a1-v7-page-ranking/reranker-comparison.json)
+- [Candidate coverage](https://github.com/yicheng123123/TradingAgents-Lite/blob/3c9b9f26db28a92e35a6e2ac7bcaf92e99caf64c/results/a1-v7-page-ranking/candidate-coverage.json)
+- [Reproduction commands](https://github.com/yicheng123123/TradingAgents-Lite/blob/3c9b9f26db28a92e35a6e2ac7bcaf92e99caf64c/results/a1-v7-page-ranking/COMMANDS.md)
+
+The full source, freeze, test record and local experiment artifacts are retained at the fixed V7 commit. No real GLM request or GLM token was used. Private Test and V3 Holdout were not accessed. No reranker training or independent generalization evaluation has been completed.

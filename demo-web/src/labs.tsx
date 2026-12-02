@@ -1,7 +1,7 @@
 import { ArrowRight, BookOpen, ListFilter, RotateCcw } from 'lucide-react'
 import { useState } from 'react'
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
-import { archives, mock, number, type T } from './data'
+import { archives, mock, number, pct, type T } from './data'
 import { candidates, d2Gate, memoryCutoff, rankedCandidates, rankMemory } from './models'
 import { RecallChart, recall } from './overview'
 import { axis, Badge, Chart, Flow, Metric, PageHeading, Panel, Provenance, Slider, Source, Table, tooltip } from './ui'
@@ -10,6 +10,9 @@ const stages = ['BM25', 'Dense', 'Dedup', 'RRF', 'Cross-Encoder', 'Top-K'] as co
 type Stage = typeof stages[number]
 
 export function Retrieval({ t }: { t: T }) {
+  const v7 = archives.retrieval_v7
+  const v7PoolLoss = (v7.public.candidateOracleAt5 - v7.public.recallAt5) * 100
+  const v7CoverageLoss = (1 - v7.public.candidateOracleAt5) * 100
   const [k, setK] = useState(60)
   const [top, setTop] = useState(5)
   const [stage, setStage] = useState<Stage>('RRF')
@@ -40,7 +43,8 @@ export function Retrieval({ t }: { t: T }) {
         <Panel title={t('真实公开复评 · Recall@5', 'Archived public Recall@5')} note={t('FinanceBench 99 题 · 页级命中代理', '99 FinanceBench items · page-level proxy')}
           action={<Provenance synthetic={false} t={t}/>}>
           <RecallChart t={t}/><div className="metric-strip">{recall.map((row) => <Metric key={row.version} label={row.version} value={number(row.value, 2) + '%'}/>)}</div>
-          <p className="callout">{t('V6 的 59.09% 是公开复评最高成绩，低于 70% 目标。默认候选是 H1；H2 研究配置采用 V3/S3。', 'V6 achieved the best public re-evaluation at 59.09%, below the 70% goal. H1 is the default candidate. H2 research uses V3/S3.')}</p>
+          <p className="callout">{t('V7 在 99 道公开题达到 68.01%，未达到 80% 研究目标。Calibration 的 80.61% 单独统计。V7 不替换默认配置：H1 仍为默认候选，H2 仍使用 V3/S3。', 'V7 reached 68.01% on 99 public questions, below its 80% research target. The 80.61% Calibration score is reported separately. V7 does not replace runtime profiles: H1 remains the default candidate and H2 still uses V3/S3.')}</p>
+          <Source id="retrieval_v7_public" t={t}/>
           <Source id="retrieval" t={t}/>
         </Panel>
       </div>
@@ -58,6 +62,24 @@ export function Retrieval({ t }: { t: T }) {
         </Panel>
       </div>
     </div>
+    <Panel title={t('V7 多粒度候选与页级排序', 'V7 multi-granularity candidates and page ranking')}
+      note={t('未微调的质量优先研究配置 · 不改变 v1.0 运行时默认值', 'Unfine-tuned quality-first research configuration · v1.0 runtime defaults unchanged')}>
+      <Flow nodes={[
+        t('Chunk / Page / Table 索引', 'Chunk / Page / Table indexes'),
+        v7.configuration.pool,
+        v7.configuration.view + ' · ' + v7.configuration.model + ' · ' + v7.configuration.precision + ' · ' + number(v7.configuration.maxInputTokens) + ' tokens',
+        t('最多', 'At most') + ' ' + v7.configuration.returnTopK + ' ' + t('个可追溯原文 Chunk', 'traceable original chunks'),
+      ]}/>
+      <div className="definition-list">
+        <Metric label={t('公开 Page Recall@5 · 99题', 'Public Page Recall@5 · n=99')} value={pct(v7.public.recallAt5, 2)} color="accent"/>
+        <Metric label={t('V6 → V7 Candidate Oracle@5', 'V6 → V7 Candidate Oracle@5')} value={pct(v7.v6Public.candidateOracleAt5, 2) + ' → ' + pct(v7.public.candidateOracleAt5, 2)}/>
+        <Metric label={t('Candidate Oracle@5 · 标签依赖理论上限', 'Candidate Oracle@5 · label-dependent ceiling')} value={pct(v7.public.candidateOracleAt5, 2)}/>
+        <Metric label={t('池内排序损失', 'In-pool ranking loss')} value={number(v7PoolLoss, 2) + ' pp'}/>
+        <Metric label={t('候选覆盖损失', 'Candidate coverage loss')} value={number(v7CoverageLoss, 2) + ' pp'}/>
+      </div>
+      <p className="callout">{t('Oracle 用 Gold 标签离线计算，是理论上限，不是可部署算法。Calibration 49 题的 Recall@5 为 ', 'Oracle is computed offline from Gold labels. It is a theoretical ceiling, not a deployable algorithm. Calibration on 49 questions reached ')}{pct(v7.calibration.recallAt5, 2)}{t('，不可与公开复评混报。', ' and must remain separate from the public result.')}</p>
+      <div className="inline-sources"><Source id="retrieval_v6_public" t={t}/><Source id="retrieval_v7_public" t={t}/><Source id="retrieval_v7_calibration" t={t}/></div>
+    </Panel>
   </>
 }
 

@@ -12,7 +12,8 @@
 ## 结果速览
 
 - **FinanceBench 真实问答**：99 道公开题上，固定检索 **46.5%**，Agentic RAG **68.7%**；四组共 396 个计划实例。[准确率](docs/figures/financebench-accuracy.svg)
-- **公开检索复评**：页级 Recall@5 **39.90% → 59.09%**。59.09% 是 V6 研究结果，未达到 70% 目标；H2 采用 V3 S3。[历史曲线](docs/figures/retrieval-recall.svg)
+- **公开检索复评**：针对财报证据的粒度不匹配与排序问题，引入 Chunk、Page、Table 多粒度检索及 Qwen3-Reranker 页级重排序，在 FinanceBench 99 道公开题复评中将 Page Recall@5 从 **39.90% 提升至 68.01%**，候选 Oracle@5 为 **93.43%**。[历史曲线](docs/figures/retrieval-recall.svg) · [V7 归档](benchmarks/retrieval/REPORT.md)
+- V7 未达到 80% 研究目标；该公开题集已用于历史复评，独立泛化验证尚未完成。V7 延迟较高，是未微调的质量优先研究配置，不是 v1.0 默认运行时检索器。FinanceBench 问答准确率 46.5%→68.7% 来自此前独立问答实验，不是 V7 检索复评结果。
 - **离线可选模块**：Memory 上下文 **29,620 → 18,534 字节（−37.4%）**；条件 Debate 角色调用 **40 → 18（−55%）**；有界恢复完成率 **5/60 → 45/60（8.3% → 75.0%）**。[故障注入](docs/figures/harness-completion.svg)
 - **金融决策正式评测**：Pilot 100 + Development 新增 180 + Holdout 300 = **580 个去重计划实例**，**576 成功、4 失败**。Holdout **300/300** 成功、记录到的 PIT 违规为 **0**。[质量与成本](docs/figures/holdout-quality-cost.svg)
 
