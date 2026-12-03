@@ -12,9 +12,9 @@ async function range(page: Page, label: string, value: number) {
 
 const routes = ['overview', 'agent-playground', 'rag-explorer', 'agent-engineering', 'evaluation',
   'research', 'trace', 'retrieval', 'context', 'memory', 'debate', 'harness', 'benchmark']
-const nike = 'Which activity generated the most cash for Nike in FY2023?'
-const headings = ['TradingAgents-Lite', nike, 'RAG Explorer', 'Agent Engineering', 'Evaluation',
-  nike, nike, 'RAG Explorer', 'RAG Explorer', 'Agent Engineering',
+const question = 'Can NVIDIA sustain its data center growth?'
+const headings = ['TradingAgents-Lite', question, 'RAG Explorer', 'Agent Engineering', 'Evaluation',
+  question, question, 'RAG Explorer', 'RAG Explorer', 'Agent Engineering',
   'Agent Engineering', 'Agent Engineering', 'Evaluation']
 
 test('all routes render, refresh and avoid provider requests', async ({ page, baseURL }) => {
@@ -83,7 +83,7 @@ test('retrieval, context, memory and debate controls recompute their examples', 
   await expect(table.getByRole('row')).toHaveCount(4)
   await table.getByRole('button', { name: /D03/ }).click()
   await expect(page.getByText(/Cash interest paid/)).toBeVisible()
-  await page.goto('./#/context')
+  await page.goto('./#/rag-explorer/context-lab')
   await page.getByText('Open the synthetic byte-budget lab', { exact: true }).click()
   await expect(page.locator('mark').first()).toBeVisible()
   await page.getByRole('combobox', { name: 'Sample query' }).selectOption('2')
@@ -93,6 +93,7 @@ test('retrieval, context, memory and debate controls recompute their examples', 
   await page.getByRole('button', { name: 'Selection only' }).click()
   await expect(page.locator('.source-text')).toContainText('No excerpt fits')
   await page.goto('./#/memory')
+  await page.getByText('Synthetic ranking lab', {exact:true}).click()
   const memory = page.getByRole('region', { name: 'Memory ranking' })
   const first = await memory.getByRole('row').nth(1).innerText()
   await range(page, 'Semantic', 0)
@@ -102,6 +103,7 @@ test('retrieval, context, memory and debate controls recompute their examples', 
   await expect(memory.getByRole('row').nth(1)).toContainText('MEM-04')
   await expect(memory).not.toContainText('MEM-05')
   await page.getByRole('link', { name: 'Open Debate' }).click()
+  await page.getByText('Synthetic trigger lab', {exact:true}).click()
   await expect(page.getByText('D2 triggered', { exact: true })).toBeVisible()
   await range(page, 'Available budget', 0)
   await expect(page.getByText('Debate skipped', { exact: true })).toBeVisible()
@@ -110,7 +112,7 @@ test('retrieval, context, memory and debate controls recompute their examples', 
 
 test('harness exposes seven fault paths and archived replay with unknown usage', async ({ page }) => {
   await english(page)
-  await page.goto('./#/harness')
+  await page.goto('./#/agent-engineering/simulation')
   const options = ['Normal', 'Invalid JSON', 'Tool Timeout', 'Provider Timeout', 'Invalid Citation', 'Future Evidence', 'Budget Exhausted']
   const select = page.getByRole('combobox', { name: 'Fault type' })
   const advance = page.getByRole('button', { name: 'Advance state' })
@@ -133,7 +135,7 @@ test('harness exposes seven fault paths and archived replay with unknown usage',
 test('benchmark cohorts, sources, chart controls and interview navigation', async ({ page }) => {
   await english(page)
   await page.goto('./#/benchmark')
-  const v7Panel = page.locator('.panel').filter({ has: page.getByRole('heading', { name: 'V7 public re-evaluation' }) })
+  const v7Panel = page.locator('.panel').filter({ has: page.getByRole('heading', { name:'Multi-scale public results' }) })
   const calibrationPanel = page.locator('.panel').filter({ has: page.getByRole('heading', { name: 'Calibration · configuration-selection split' }) })
   await expect(v7Panel).toContainText('68.01%')
   await expect(calibrationPanel).toContainText('80.61%')
@@ -250,7 +252,7 @@ test('completed report, evidence, trace and usage share one replay', async ({ pa
   await expect(progress).toHaveAttribute('value', step!)
   await page.getByRole('button', { name: /Interview Mode/ }).click()
   await page.getByRole('button', { name: 'Next', exact: true }).click()
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(nike)
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(question)
   await page.goto('./#/agent-playground/developer-report')
   await expect(page.getByRole('combobox', { name: 'Demo case' })).toHaveValue('rag')
   await expect(progress).toHaveAttribute('value', step!)
@@ -259,7 +261,7 @@ test('completed report, evidence, trace and usage share one replay', async ({ pa
 
 test('Agentic retrieval modes and the engineering PIT path explain their scope', async ({ page }) => {
   await english(page)
-  await page.goto('./#/rag-explorer/agentic')
+  await page.goto('./#/rag-explorer/protocol')
   await expect(page.getByText('rag_search(query, limit)', { exact: true })).toBeVisible()
   await page.getByRole('button', { name: 'FB1 · Fixed RAG' }).click()
   await expect(page.getByText('Generate fixed queries', { exact: true })).toBeVisible()
@@ -291,59 +293,86 @@ test('ablations and reliability preserve measured results and limitations', asyn
 })
 
 
-test('public case answers open immediately, with navigable business stages and separate developer replay', async ({ page }) => {
+
+test('NVIDIA opens with a report, evidence and actual profile outcomes', async ({ page }) => {
   await english(page)
   await page.getByRole('link', { name: 'View research case', exact: true }).click()
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(nike)
-  await expect(page.getByRole('region', { name: 'Filing-based answer' })).toContainText('$5.841 billion')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(question)
+  const report=page.getByRole('region', {name:'Research conclusion',exact:true})
+  await expect(report).toContainText('Sell')
+  await expect(page.getByText('$193.74bn',{exact:true})).toBeVisible()
+  await expect(page.getByRole('link',{name:/Data center revenue/})).toHaveAttribute('href',/sec\.gov/)
   await expect(page.getByRole('button', { name: 'Play events' })).toHaveCount(0)
-  const stages = page.getByRole('region', { name: 'Five research stages' })
-  await expect(stages.getByRole('listitem')).toHaveCount(5)
+  await page.getByRole('combobox',{ name:'Archived profile' }).selectOption('4')
+  await expect(report).toContainText('Hold')
+  await page.getByRole('link',{name:'Inspect the research process'}).click()
+  await expect(page.locator('#research-stages')).toBeFocused()
+  const stages=page.getByRole('region',{name:'Five research stages'})
+  await expect(stages.locator('ol button')).toHaveCount(5)
   for (const button of await stages.locator('ol button').all()) {
     await button.click()
-    await expect(button).toHaveAttribute('aria-current', 'step')
-    for (const label of ['Why it matters', 'Inputs', 'What was done', 'Finding', 'What comes next']) {
-      await expect(stages.getByText(label, { exact: true })).toBeVisible()
-    }
+    await expect(button).toHaveAttribute('aria-current','step')
+    await expect(stages.getByText('Inputs',{exact:true})).toBeVisible()
   }
   await page.clock.install()
   await page.getByRole('button', { name: 'Auto walkthrough' }).click()
-  await expect(stages.locator('[aria-current=step]')).toContainText('Collect')
-  await page.clock.runFor(4600)
-  await expect(stages.locator('[aria-current=step]')).toContainText('Find filing')
+  await page.clock.runFor(6600)
+  await expect(stages.locator('[aria-current=step]')).toContainText('Retrieve relevant evidence')
   await page.getByRole('button', { name: 'Pause walkthrough' }).click()
-  await page.clock.runFor(4600)
-  await expect(stages.locator('[aria-current=step]')).toContainText('Find filing')
-  await page.getByRole('link', { name: 'Sources and audit' }).click()
-  await expect(page.getByText('financebench_id_01163', { exact: false })).toBeHidden()
-  await page.getByText('Original IDs, version and counts').click()
-  await expect(page.getByText('financebench_id_01163', { exact: false })).toBeVisible()
-  await page.getByRole('link', { name: 'Open developer playback' }).click()
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Developer playback')
+  await page.clock.runFor(6600)
+  await expect(stages.locator('[aria-current=step]')).toContainText('Retrieve relevant evidence')
+  await page.getByRole('link',{name:'Compare profiles',exact:true}).click()
+  await expect(page.getByRole('region',{name:'Matched profiles'}).getByRole('row')).toHaveCount(6)
+  await page.getByText('Bull and bear · did debate run?').click()
+  await expect(page.getByText(/gate recorded sufficient evidence/)).toBeVisible()
+  await page.getByRole('link',{name:'Sources and audit',exact:true}).click()
+  await expect(page.getByText('v3-development-nvda-02',{exact:false})).toBeHidden()
+  await page.getByText('Developer details · archived fields and IDs',{exact:true}).click()
+  await expect(page.getByText('v3-development-nvda-02',{exact:false})).toBeVisible()
 })
 
-test('same-question replay shows historical verdicts while the query walkthrough adds filing facts', async ({ page }) => {
+test('FinanceBench shows original round order and measured evidence delivery', async ({ page }) => {
   await english(page)
-  await page.goto('./#/agent-playground/comparison')
-  await expect(page.getByText('Correct on this question', { exact: true })).toBeVisible()
-  await page.getByRole('button', { name: 'Fixed-query retrieval', exact: true }).click()
-  await expect(page.getByText('Incorrect on this question', { exact: true })).toBeVisible()
-  await expect(page.getByText(/1,043 charged tokens/)).toBeVisible()
-  await expect(page.getByText(/Model answers, actual queries and per-round candidates are unpublished/)).toBeVisible()
-  await page.getByRole('combobox', { name: 'Research case' }).selectOption('pepsico')
-  await page.getByRole('button', { name: 'Retrieval on demand', exact: true }).click()
-  await expect(page.getByText('Correct on this question', { exact: true })).toBeVisible()
-  await expect(page.getByText(/2\/2.*2,969 charged tokens/)).toBeVisible()
   await page.goto('./#/rag-explorer/retrieval')
-  await expect(page.getByRole('combobox', { name: 'Research case' })).toHaveValue('pepsico')
-  const rows = page.getByRole('region', { name: 'Query walkthrough filing lines' })
-  await expect(rows).not.toContainText('2,763')
-  await page.getByRole('button', { name: 'Refine and reorder' }).click()
-  await expect(rows.getByRole('row').filter({ hasText: '2,763' })).toContainText('Added in this step')
-  await page.getByRole('button', { name: 'Select context and answer' }).click()
-  await expect(rows).not.toContainText('8,978')
-  await expect(page.getByText('Unadjusted EBITDA margin was about 16.5%', { exact: true })).toBeVisible()
-  await expect(page.getByRole('link', { name: 'SEC annual filing' }).first()).toHaveAttribute('href', /sec\.gov/)
+  await expect(page.getByRole('button',{name:/Model only.*Run abstained.*12\/99/})).toBeVisible()
+  await expect(page.getByRole('button',{name:/Agentic retrieval.*Scored correct.*68\/99/})).toBeVisible()
+  await expect(page.getByText('PepsiCo FY2022 operating profit depreciation amortization cash flow statement',{exact:true})).toBeVisible()
+  await expect(page.getByRole('link',{name:/Corpus p\. 63/})).toHaveAttribute('href',/sec\.gov.*Depreciation/)
+  await page.getByRole('button',{name:'Round 2',exact:true}).click()
+  await expect(page.getByText('PepsiCo 2022 income statement net revenue operating profit',{exact:true})).toBeVisible()
+  await expect(page.getByRole('link',{name:/Corpus p\. 61/})).toHaveAttribute('href',/sec\.gov.*Consolidated/)
+  await expect(page.getByText('First delivered this round',{exact:true})).toHaveCount(2)
+  const table=page.getByRole('region',{name:'Selected ranking'})
+  const initial=await table.innerText()
+  await page.getByRole('button',{name:'Keyword matches',exact:true}).click()
+  await expect(table).not.toHaveText(initial)
+  await page.getByRole('button',{name:/Fixed-query retrieval.*Run abstained.*46\/99/}).click()
+  await expect(page.getByText(/query includes benchmark question text/)).toBeVisible()
+  await page.getByRole('button',{name:/Model only.*Run abstained/}).click()
+  await expect(page.getByText(/profile performed no search/)).toBeVisible()
+})
+
+test('actual episode delivery and recorded Python fault outcomes are inspectable', async ({ page }) => {
+  await english(page)
+  await page.goto('./#/agent-engineering/memory')
+  const episodes=page.getByRole('region',{name:'Episode delivery'})
+  await expect(episodes.getByText('Delivered',{exact:true})).toHaveCount(3)
+  await page.getByRole('button',{name:'Full context',exact:true}).click()
+  await expect(episodes.getByText('Delivered',{exact:true})).toHaveCount(2)
+  await page.goto('./#/agent-engineering/reliability')
+  const fault=page.getByRole('combobox',{name:'Recorded fault'})
+  for (const [id, explanation] of [
+    ['json', /Bounded repair succeeded/], ['citation', /Bounded repair succeeded/],
+    ['budget', /denied before the transport/], ['future',/later than the cutoff/],
+    ['tools',/neither tool was dispatched/], ['timeout',/reservation was charged/],
+  ] as const) {
+    await fault.selectOption(id)
+    await expect(page.getByText(explanation).first()).toBeVisible()
+  }
+  await expect(page.getByRole('region',{name:'Historical timeout audit'})).toContainText('9,435')
+  await expect(page.getByRole('region',{name:'Historical timeout audit'})).toContainText('5,067')
+  await page.getByText('Developer details · recorded event fields').click()
+  await expect(page.getByText(/"usage_unknown": true/)).toBeVisible()
 })
 
 test('workflow, contract and budget examples explain when requests stop', async ({ page }) => {
@@ -365,6 +394,7 @@ test('workflow, contract and budget examples explain when requests stop', async 
   await expect(page.getByText(/No request is sent/)).toBeVisible()
 })
 
+
 test('capture actual desktop and mobile previews', async ({ page }) => {
   test.skip(!process.env.DEMO_CAPTURE, 'Set DEMO_CAPTURE=1 to refresh checked-in screenshots.')
   test.setTimeout(60000)
@@ -372,33 +402,35 @@ test('capture actual desktop and mobile previews', async ({ page }) => {
   const image = async (name: string, target?: string) => {
     if (target) await page.goto('./#/' + target)
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
-    await page.mouse.move(8, 8)
-    await page.screenshot({ path: 'screenshots/v3/' + name + '.png', animations: 'disabled' })
+    await page.mouse.move(8,8)
+    await page.screenshot({path:'screenshots/v4/'+name+'.png',animations:'disabled'})
   }
-  await image('overview', 'overview')
-  await page.getByRole('link', { name: '查看研究案例', exact: true }).click()
-  await expect(page.getByRole('region', { name: '财报复核结论' })).toBeVisible()
-  await image('research-report')
-  await page.getByRole('button', { name: '分析机会与潜在风险', exact: true }).click()
-  await image('research-stages')
-  await image('filing-evidence', 'agent-playground/evidence')
-  await page.getByRole('combobox', { name: '研究案例' }).selectOption('pepsico')
-  await image('research-comparison', 'agent-playground/comparison')
-  await page.goto('./#/rag-explorer/retrieval')
-  await page.getByRole('button', { name: '收窄查询并重排' }).click()
-  await image('rag-reordering')
-  await page.getByRole('button', { name: '筛选上下文并回答' }).click()
-  await image('rag-answer')
-  await image('context', 'rag-explorer/context')
-  await image('engineering', 'agent-engineering/workflow')
-  await image('evaluation', 'evaluation/qa')
-  await image('holdout', 'evaluation/decision')
-  await page.setViewportSize({ width: 390, height: 844 })
-  await image('mobile-overview', 'overview')
-  await image('mobile-report', 'agent-playground/report')
-  await image('mobile-rag', 'rag-explorer/retrieval')
-  await image('mobile-engineering', 'agent-engineering/workflow')
-  await image('mobile-evaluation', 'evaluation/qa')
-  await page.setViewportSize({ width: 1024, height: 768 })
-  await image('laptop-report', 'agent-playground/report')
+  await image('overview','overview')
+  await image('nvidia-report','agent-playground/report')
+  await page.getByRole('link',{name:'查看研究过程'}).click()
+  await page.getByRole('button',{name:'分析机会与风险',exact:true}).click()
+  await page.getByText('分析师 · 资料是否取回？').click()
+  await image('nvidia-tools')
+  await image('nvidia-evidence','agent-playground/evidence')
+  await image('nvidia-profiles','agent-playground/comparison')
+  await image('pepsico-round-1','rag-explorer/retrieval')
+  await page.getByRole('button',{name:'第 2 轮',exact:true}).click()
+  await image('pepsico-round-2')
+  await page.locator('.qa-round').evaluate((panel)=>panel.scrollIntoView({block:'start'}))
+  await image('pepsico-delivery')
+  await image('engineering','agent-engineering/workflow')
+  await image('memory','agent-engineering/memory')
+  await page.goto('./#/agent-engineering/reliability')
+  await page.getByRole('combobox',{name:'故障类型'}).selectOption('timeout')
+  await image('fault-trace')
+  await image('evaluation-qa','evaluation/qa')
+  await image('evaluation-decision','evaluation/decision')
+  await page.setViewportSize({width:1024,height:768})
+  await image('laptop-report','agent-playground/report')
+  await page.setViewportSize({width:390,height:844})
+  await image('mobile-overview','overview')
+  await image('mobile-report','agent-playground/report')
+  await image('mobile-rag','rag-explorer/context')
+  await image('mobile-engineering','agent-engineering/reliability')
+  await image('mobile-evaluation','evaluation/qa')
 })

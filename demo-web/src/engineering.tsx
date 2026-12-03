@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { archives, mock, number, repo, type T } from './data'
 import { Harness } from './harness'
+import { DebateRecord, FaultRecords, MemoryRecord } from './control-records'
 import { Debate, Memory } from './labs'
 import { Brief, SectionNav, SourceLink } from './product-ui'
 import { href } from './routes'
@@ -126,12 +127,15 @@ export function Engineering({ t, section, openCase, guided }: {
       t('离线故障注入完成数从 5/60 增至 45/60。', 'Offline fault injection improved completion from 5/60 to 45/60.'),
       t('真实超时原请求不重试；批次级恢复只继续尚未启动的实例。', 'Original provider timeouts were not retried. Batch resume continues only unstarted instances.'), 'token_budget.py', 'harness'],
   } as const
-  const item = items[section as keyof typeof items] ?? items.workflow
+  const item = section==='simulation' ? items.reliability : items[section as keyof typeof items] ?? items.workflow
   const contents = {
     workflow: <Workflow t={t}/>, tools: <Tools t={t}/>, pit: <Pit t={t} open={() => openCase('pit')}/>,
     contracts: <ContractDemo t={t}/>, budget: <BudgetDemo t={t}/>,
-    memory: <Memory t={t}/>, debate: <Debate t={t}/>,
-    reliability: <Harness key={String(guided)} t={t} guided={guided} openArchived={() => openCase('archived')}/>,
+    memory: <><MemoryRecord t={t}/><details key="memory-lab" className="logical-map"><summary>{t('合成排序实验','Synthetic ranking lab')}</summary><Memory t={t}/></details></>,
+    debate: <><DebateRecord t={t}/><details key="debate-lab" className="logical-map"><summary>{t('合成触发实验','Synthetic trigger lab')}</summary><Debate t={t}/></details></>,
+    reliability: <><FaultRecords key={String(guided)} t={t} guided={guided}/>
+      <a className="text-link" href={href('agent-engineering','simulation')}>{t('打开原版合成状态教学','Open the legacy synthetic state lesson')}</a></>,
+    simulation: <Harness key={String(guided)} t={t} guided={guided} openArchived={() => openCase('archived')}/>,
   }
   return <>
     <PageHeading title={t('Agent 工程', 'Agent Engineering')} description={t('研究结论如何被核对？逐项查看系统如何接入工具、防止未来信息、控制费用和保留失败记录。', 'See how the system connects data sources, blocks future information, caps spend and preserves failures.')}/>

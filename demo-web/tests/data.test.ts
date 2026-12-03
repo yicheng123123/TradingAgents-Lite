@@ -3,6 +3,7 @@ import { archives, bp, mock, replayFor } from '../src/data'
 import { resolveRoute } from '../src/routes'
 import { replayReducer } from '../src/replay'
 import { filedRows, researchSource, scoresUrl, studies } from '../src/studies'
+import { faults, record } from '../src/execution'
 import { interview } from '../src/interview'
 import { candidates, d2Gate, rankedCandidates, rankMemory } from '../src/models'
 
@@ -134,4 +135,28 @@ test('selected public cases preserve score provenance and SEC calculation inputs
   expect(100 * (profit.value + depreciation.value) / revenue.value).toBeCloseTo(16.5, 1)
   expect(studies.nike.results.map((score) => score.final_verdict)).toEqual(['correct', 'incorrect', 'correct'])
   expect(studies.pepsico.results.map((score) => score.evidence_page_hits)).toEqual([0, 1, 2])
+})
+
+test('NVIDIA case only uses packet sources available by the archived cutoff', () => {
+  expect(record.decision.task.symbol).toBe('NVDA')
+  expect(record.decision.runs.map((r)=>r.action)).toEqual(['sell','sell','sell','sell','hold'])
+  expect(record.decision.runs.map((r)=>r.memory_ids.length)).toEqual([0,0,0,1,1])
+  expect(record.decision.runs[4].debate_trace[0].triggered).toBe(false)
+  expect(record.decision.filings.every((f)=>Date.parse(f.eligibleAt)<=Date.parse(record.decision.cutoff))).toBe(true)
+})
+test('PepsiCo archive preserves both abstentions and actual round-by-round delivery', () => {
+  const [basic,fixed,agentic]=record.qa.arms
+  expect([basic.answerStatus,fixed.answerStatus,agentic.answerStatus]).toEqual(['abstained','abstained','answered'])
+  expect([basic.evidence_page_hits,fixed.evidence_page_hits,agentic.evidence_page_hits]).toEqual([0,1,2])
+  expect(agentic.rounds.map((r)=>r.delivered.find((row)=>row.document==='PEPSICO_2022_10K')?.page)).toEqual([63,61])
+  expect(fixed.rounds.every((r)=>r.query===null)).toBe(true)
+  expect(agentic.rounds.every((r)=>r.after<r.before)).toBe(true)
+})
+test('Python fixture retains charged reservations for unknown timeout usage', () => {
+  const detail=faults.tests.find((f)=>f.id==='timeout')!.detail
+  expect([faults.realRequests,faults.realTokens]).toEqual([0,0])
+  expect(detail.retries).toBe(0)
+  expect(detail.usage_unknown).toBe(true)
+  expect(detail.charged_tokens).toBe(detail.reserved_tokens)
+  expect(record.timeouts.map((item)=>item.charged_tokens)).toEqual([9435,5067])
 })

@@ -38,10 +38,10 @@ export function Evaluation({ t, section }: { t: T; section: string }) {
         baseline="FB1 · Fixed RAG (also reported: FB0 LLM Only, FB3 Oracle Evidence)"
         method={t('FB2 启用有界工具调用并核对证据引用。', 'FB2 enables bounded tool use and checks cited evidence.')}
         result={t('固定检索 46/99（46.5%） · 按需追加检索 68/99（68.7%）', 'Fixed retrieval 46/99 (46.5%) · retrieval on demand 68/99 (68.7%)')}
-        reading={t('准确率提高 22.2 个百分点，公司聚类 95% 区间为 14.3–32.0 个百分点。每题平均记账 Tokens 从 1,069.5 增至 2,642.0。', 'Accuracy rose by 22.2 percentage points (company-clustered 95% interval: 14.3–32.0 points). Mean charged tokens rose from 1,069.5 to 2,642.0 per question.')}
+        reading={t('准确率提高 22.2 个百分点，公司聚类 95% 区间为 14.3–32.0 个百分点。每题平均记账 Tokens 从 1,069.5 增至 2,642.0（2.47 倍）。', 'Accuracy rose by 22.2 percentage points (company-clustered 95% interval: 14.3–32.0 points). Mean charged tokens rose from 1,069.5 to 2,642.0 per question (2.47×).')}
         limits={t('按需检索有 7/99 题未完成，仍计入分母。公开题可能有预训练暴露，命中证据页也需要独立核对回答。', 'Seven of 99 on-demand runs did not complete and remain in the denominator. Public questions may have been exposed during pretraining, and answers require separate validation from page hits.')}
         source="financebench" reproduction="experiments/financebench/README.md"/>
-      <p><a className="text-link" href={href('agent-playground', 'comparison')}>{t('查看同一道题的历史对照', 'Compare methods on one question')}</a></p>
+      <p><a className="text-link" href={href('rag-explorer', 'retrieval')}>{t('查看同一道题的历史对照', 'Compare methods on one question')}</a></p>
       <Benchmark t={t} view="finance"/>
     </>}
     {section === 'retrieval' && <>

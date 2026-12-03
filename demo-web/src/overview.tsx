@@ -1,9 +1,10 @@
 import { Activity, ArrowDown, FileCheck2, GitFork, Play, ScanSearch, ShieldCheck, Terminal } from 'lucide-react'
 import { archives, number, pct, repo, type SourceKey, type T } from './data'
+import { caseQuestion } from './execution'
 import { href } from './routes'
 import { Source } from './ui'
 
-export function Overview({ t, begin, selectFeatured }: { t: T; begin: () => void; selectFeatured: () => void }) {
+export function Overview({ t, begin }: { t: T; begin: () => void }) {
   const { financebench, harness, decision, retrieval_v7: v7 } = archives
   const total = decision.holdout.groups.reduce((n, row) => n + row.planned, 0)
   const completed = decision.holdout.groups.reduce((n, row) => n + row.completed, 0)
@@ -18,23 +19,22 @@ export function Overview({ t, begin, selectFeatured }: { t: T; begin: () => void
       note: t('所有评测实例完成，记录到的未来信息违规为 ' + decision.holdout.pit + '。', 'All planned runs completed, with ' + decision.holdout.pit + ' recorded cutoff violations.'), source: 'holdout', path: 'decision' },
   ]
   const stages = [
-    { icon: Terminal, label: t('输入', 'Input'), title: t('耐克 · FY2023 现金流', 'Nike · FY2023 cash flows'), note: t('确定同一公司、财年和金额单位。', 'Align the company, fiscal period and units.') },
-    { icon: ScanSearch, label: t('取证', 'Process'), title: t('核对年报的三类现金流', 'Check three cash-flow categories'), note: t('确认年报申报时点和现金流正负方向。', 'Check filing availability and the direction of each flow.') },
-    { icon: FileCheck2, label: t('结论', 'Output'), title: t('回答与可核对的证据', 'An answer with verifiable evidence'), note: t('查看支持答案的报表行和三种方法的历史评分。', 'Inspect the source lines and three methods’ historical scores.') },
+    { icon: Terminal, label: t('输入', 'Input'), title: t('英伟达 · 2026-03-24', 'NVIDIA · 2026-03-24'), note: caseQuestion(t) },
+    { icon: ScanSearch, label: t('取证', 'Process'), title: t('取回财报与历史行情', 'Retrieve filings and market history'), note: t('逐条查看归档工具事件和引用校验。','Inspect archived tools and citation checks.') },
+    { icon: FileCheck2, label: t('结论', 'Output'), title: t('回答与可核对的证据', 'An answer with verifiable evidence'), note: t('核对业务增长、毛利率风险和归档动作。','Compare business growth, margin risk and the archived decision.') },
   ]
   return <>
     <section className="product-hero">
       <div className="hero-copy">
         <div className="eyebrow"><Activity size={17}/>{t('可审计的多 Agent 金融研究系统', 'An Auditable Multi-Agent Financial Research System')}</div>
         <h1>TradingAgents-Lite</h1>
-        <p>{t('耐克 FY2023 哪类活动带来了最多现金？从真实年报开始，比较三个现金流来源，再查看不同检索方法在同一道题上的历史结果。',
-          'Which activity generated the most cash for Nike in FY2023? Compare three cash-flow sources in the real filing, then see how different retrieval methods scored on that question.')}</p>
+        <p>{t('用真实 Agent 执行记录演示可审计的金融研究。先看英伟达的数据中心增长与风险，再追到工具调用、财报证据和最后的研究动作。','Explore financial research through recorded Agent runs. Start with NVIDIA’s data center growth and risks, then follow the tool calls, filing evidence and final action.')}</p>
         <div className="intro-actions">
-          <a className="button primary" href={href('agent-playground', 'report')} onClick={selectFeatured}><Play size={16}/>{t('查看研究案例', 'View research case')}</a>
+          <a className="button primary" href={href('agent-playground', 'report')}><Play size={16}/>{t('查看研究案例', 'View research case')}</a>
           <a className="button" href={href('agent-engineering', 'workflow')}><GitFork size={16}/>{t('探索架构', 'Explore Architecture')}</a>
           <a className="hero-github" href={repo} target="_blank" rel="noreferrer">{t('GitHub 源码', 'GitHub source')}</a>
         </div>
-        <p className="hero-caption">{t('真实财报、公开历史评分。可直接查看报告，无需登录或运行模型。', 'Public filings and historical scores. Read the report without signing in or running a model.')}</p>
+        <p className="hero-caption">{t('真实执行归档和可核对财报。浏览器无需登录或模型凭据。', 'Historical executions and verifiable filings. The browser needs no account or model credentials.')}</p>
       </div>
       <div className="hero-flow" aria-label={t('从输入到输出', 'From input to output')}>
         <div className="hero-flow-title"><ShieldCheck size={17}/>{t('一条可追溯的研究流程', 'A traceable research path')}</div>

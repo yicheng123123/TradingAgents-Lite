@@ -82,7 +82,7 @@ export function RagExplorer({ t, section, caseId, select }: { t: T; section: str
   return <>
     <PageHeading title={t('RAG 探索', 'RAG Explorer')} description={t('检索增强问答（RAG）先找外部证据，再用证据回答。这里以同一个真实财务问题走完流程。', 'Retrieval-augmented answers first look for evidence. Walk through the process with the same financial question.')}/>
     <SectionNav page="rag-explorer" active={section} label={t('检索主题', 'RAG topics')} items={[
-      ['retrieval', t('从问题到答案', 'Question to answer')], ['context', t('保留关键上下文', 'Preserve context')],
+      ['retrieval', t('真实同题对照', 'Recorded comparison')], ['context', t('保留关键上下文', 'Preserve context')],
       ['agentic', t('何时还要检索', 'When to search again')], ['optimization', t('证据召回研究', 'Evidence recall study')],
       ['technical', t('合成技术实验台', 'Synthetic lab')],
     ]}/>

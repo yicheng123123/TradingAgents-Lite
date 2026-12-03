@@ -1,0 +1,2461 @@
+{
+  "sources": {
+    "qaScores": {
+      "commit": "c52b494a0954e22b20f4d28ad2ef71160ecaf761",
+      "path": "docs/financebench-v2-formal-item-scores.json",
+      "sha256": "54226217954943b7178370f7d630a04da60727b9fc9b96c4d3f4e3691ccd61a5"
+    },
+    "pilotTask": {
+      "commit": "d87f0f88912858c904779e5f4ed1645ec2daba94",
+      "path": "results/final-agent-pilot-001/pilot-manifest.json",
+      "sha256": "61ab44c387224d71297e249d1ca7eff2a316c462926ad8ce77e4947ae2872bd3"
+    },
+    "pilotFreeze": {
+      "commit": "d87f0f88912858c904779e5f4ed1645ec2daba94",
+      "path": "results/final-agent-pilot-001/freeze.json",
+      "sha256": "0ae6744862a09eae9b5a45acaeaa9e58dc425af03492fb974c8b7340960412db"
+    },
+    "pilotRuns": {
+      "commit": "d87f0f88912858c904779e5f4ed1645ec2daba94",
+      "path": "results/final-agent-pilot-001/predictions.jsonl",
+      "sha256": "5a39f5bd428cff4aebf813c108556e54dd38c73f793e2c613db645e8ecc66317"
+    },
+    "memory": {
+      "commit": "554ee411455fe0b29d425419488da62fa27b5a0d",
+      "path": "results/a2-memory-v2/delivery-cases.jsonl",
+      "sha256": "6e7fc71607eb01a80e358bd585987cc61c1c9220876d47508d5b1011995e5a55"
+    },
+    "timeout": {
+      "commit": "d87f0f88912858c904779e5f4ed1645ec2daba94",
+      "path": "results/final-agent-development-001/r2-timeout-resolution.json",
+      "sha256": "be2a749d73c9e5c4549e117b146da00f023331dd363fde0f038e913134b96957"
+    }
+  },
+  "debate": {
+    "action": "hold",
+    "taskHash": "f313a884fc963a018dbb1002",
+    "events": [
+      {
+        "reason": [
+          "near_momentum_threshold"
+        ],
+        "triggered": true
+      },
+      {
+        "conflict": true,
+        "reason": "stop_after_round",
+        "triggered": false
+      }
+    ]
+  },
+  "projectionSha256": "054da4685e5781ed7263cf472de5f1d0390d8ec5d1b8cd49db4b65425a667129",
+  "decision": {
+    "task": {
+      "decision_date": "2026-03-24",
+      "horizon_sessions": 5,
+      "symbol": "NVDA",
+      "task_id": "v3-development-nvda-02"
+    },
+    "cutoff": "2026-03-24T20:15:00+00:00",
+    "market": {
+      "date": "2026-03-24",
+      "close": 175.1999969482422,
+      "return_5": -0.036992227771550756,
+      "sma_20": 181.44299850463867,
+      "daily_volatility_20": 0.022975480843326897
+    },
+    "sessions": 184,
+    "filings": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+        "eligibleAt": "2026-02-26T21:15:00Z"
+      },
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000019/nvda-20260225.htm",
+        "eligibleAt": "2026-02-26T21:15:00Z"
+      },
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000019/q4fy26pr.htm",
+        "eligibleAt": "2026-02-26T21:15:00Z"
+      }
+    ],
+    "packetSha256": "2f2aa2dd45b8ebfc757ffe1fd244d4aee23d2454b8c4ce1c7a1422a4cbce9868",
+    "runs": [
+      {
+        "arm": "T0",
+        "task_hash": "ddd1584e14bbbe6d5c037658",
+        "status": "ok",
+        "action": "sell",
+        "risk_veto": null,
+        "verification": {
+          "citation_entailment": "not_assessed",
+          "citation_validity": "passed",
+          "error_code": null,
+          "passed": true,
+          "repairable": false,
+          "suggested_action": "risk_review",
+          "violations": []
+        },
+        "tools": [
+          {
+            "code": null,
+            "dispatch": "react",
+            "name": "market_indicators",
+            "status": "ok"
+          }
+        ],
+        "evidence_ids": [
+          "9ad992b9abe32efc1454ccd4"
+        ],
+        "memory_ids": [],
+        "rag_count": 0,
+        "debate_trace": [
+          {
+            "reason": "disabled",
+            "triggered": false
+          }
+        ],
+        "requests": 0,
+        "latency_seconds": 0.010078929000030712,
+        "recovery_count": 0,
+        "tokens": 0
+      },
+      {
+        "arm": "T1",
+        "task_hash": "ddd1584e14bbbe6d5c037658",
+        "status": "ok",
+        "action": "sell",
+        "risk_veto": null,
+        "verification": {
+          "citation_entailment": "not_assessed",
+          "citation_validity": "passed",
+          "error_code": null,
+          "passed": true,
+          "repairable": false,
+          "suggested_action": "risk_review",
+          "violations": []
+        },
+        "tools": [
+          {
+            "code": null,
+            "dispatch": "prefetch",
+            "name": "xbrl_fundamentals",
+            "status": "ok"
+          },
+          {
+            "code": null,
+            "dispatch": "react",
+            "name": "market_bars",
+            "status": "ok"
+          },
+          {
+            "code": "invalid_arguments",
+            "dispatch": "react",
+            "name": "financial_evidence",
+            "status": "error"
+          },
+          {
+            "code": null,
+            "dispatch": "react",
+            "name": "market_indicators",
+            "status": "ok"
+          }
+        ],
+        "evidence_ids": [
+          "9ad992b9abe32efc1454ccd4",
+          "2fe64a6238176953583fafc4"
+        ],
+        "memory_ids": [],
+        "rag_count": 0,
+        "debate_trace": [
+          {
+            "reason": "disabled",
+            "triggered": false
+          }
+        ],
+        "requests": 3,
+        "latency_seconds": 9.850426418999973,
+        "recovery_count": 0,
+        "tokens": 4637
+      },
+      {
+        "arm": "T2",
+        "task_hash": "ddd1584e14bbbe6d5c037658",
+        "status": "ok",
+        "action": "sell",
+        "risk_veto": null,
+        "verification": {
+          "citation_entailment": "not_assessed",
+          "citation_validity": "passed",
+          "error_code": null,
+          "passed": true,
+          "repairable": false,
+          "suggested_action": "risk_review",
+          "violations": []
+        },
+        "tools": [
+          {
+            "code": null,
+            "dispatch": "prefetch",
+            "name": "xbrl_fundamentals",
+            "status": "ok"
+          },
+          {
+            "code": null,
+            "dispatch": "fixed",
+            "name": "rag_search",
+            "status": "ok"
+          },
+          {
+            "code": null,
+            "dispatch": "react",
+            "name": "market_bars",
+            "status": "ok"
+          },
+          {
+            "code": null,
+            "dispatch": "react",
+            "name": "market_indicators",
+            "status": "ok"
+          }
+        ],
+        "evidence_ids": [
+          "9ad992b9abe32efc1454ccd4",
+          "2fe64a6238176953583fafc4"
+        ],
+        "memory_ids": [],
+        "rag_count": 3,
+        "debate_trace": [
+          {
+            "reason": "disabled",
+            "triggered": false
+          }
+        ],
+        "requests": 3,
+        "latency_seconds": 10.50582499199993,
+        "recovery_count": 0,
+        "tokens": 6585
+      },
+      {
+        "arm": "T3",
+        "task_hash": "ddd1584e14bbbe6d5c037658",
+        "status": "ok",
+        "action": "sell",
+        "risk_veto": null,
+        "verification": {
+          "citation_entailment": "not_assessed",
+          "citation_validity": "passed",
+          "error_code": null,
+          "passed": true,
+          "repairable": false,
+          "suggested_action": "risk_review",
+          "violations": []
+        },
+        "tools": [
+          {
+            "code": null,
+            "dispatch": "prefetch",
+            "name": "xbrl_fundamentals",
+            "status": "ok"
+          },
+          {
+            "code": null,
+            "dispatch": "fixed",
+            "name": "rag_search",
+            "status": "ok"
+          },
+          {
+            "code": null,
+            "dispatch": "react",
+            "name": "market_bars",
+            "status": "ok"
+          },
+          {
+            "code": null,
+            "dispatch": "react",
+            "name": "market_indicators",
+            "status": "ok"
+          }
+        ],
+        "evidence_ids": [
+          "9ad992b9abe32efc1454ccd4",
+          "2fe64a6238176953583fafc4"
+        ],
+        "memory_ids": [
+          "69a9f5aece2e6fda4390fbbe"
+        ],
+        "rag_count": 3,
+        "debate_trace": [
+          {
+            "reason": "disabled",
+            "triggered": false
+          }
+        ],
+        "requests": 3,
+        "latency_seconds": 10.385395191000043,
+        "recovery_count": 0,
+        "tokens": 6728
+      },
+      {
+        "arm": "T4",
+        "task_hash": "ddd1584e14bbbe6d5c037658",
+        "status": "ok",
+        "action": "hold",
+        "risk_veto": null,
+        "verification": {
+          "citation_entailment": "not_assessed",
+          "citation_validity": "passed",
+          "error_code": null,
+          "passed": true,
+          "repairable": false,
+          "suggested_action": "risk_review",
+          "violations": []
+        },
+        "tools": [
+          {
+            "code": null,
+            "dispatch": "prefetch",
+            "name": "xbrl_fundamentals",
+            "status": "ok"
+          },
+          {
+            "code": null,
+            "dispatch": "fixed",
+            "name": "rag_search",
+            "status": "ok"
+          },
+          {
+            "code": null,
+            "dispatch": "react",
+            "name": "market_bars",
+            "status": "ok"
+          },
+          {
+            "code": null,
+            "dispatch": "react",
+            "name": "financial_evidence",
+            "status": "ok"
+          },
+          {
+            "code": null,
+            "dispatch": "react",
+            "name": "market_indicators",
+            "status": "ok"
+          }
+        ],
+        "evidence_ids": [
+          "9ad992b9abe32efc1454ccd4",
+          "d6a62fb7308aeb6900f36a92"
+        ],
+        "memory_ids": [
+          "5e805ad8890c00613b850639"
+        ],
+        "rag_count": 3,
+        "debate_trace": [
+          {
+            "reason": [
+              "sufficient_evidence"
+            ],
+            "triggered": false
+          }
+        ],
+        "requests": 3,
+        "latency_seconds": 14.509231703000069,
+        "recovery_count": 0,
+        "tokens": 7911
+      }
+    ],
+    "config": {
+      "model": "glm-5.3-flash",
+      "temperature": 0,
+      "transport": "local",
+      "retriever": "S3",
+      "context": "C1-segments",
+      "fixed_retrieval_query": "Recent financial results, risks and company outlook"
+    }
+  },
+  "qa": {
+    "id": "financebench_id_04481",
+    "arms": [
+      {
+        "arm": "FB0",
+        "status": "ok",
+        "final_verdict": "incorrect",
+        "evidence_page_hits": 0,
+        "evidence_page_total": 2,
+        "citations": 0,
+        "valid_citations": 0,
+        "tokens_charged": 222,
+        "tool_calls": 0,
+        "latency_seconds": 1.950604,
+        "sha256": "797eaa949f5b6b4455cf7713fb9083cb92ff9547d0203b7219e8ae23b1e9cd8f",
+        "answerStatus": "abstained",
+        "rounds": []
+      },
+      {
+        "arm": "FB1",
+        "status": "ok",
+        "final_verdict": "incorrect",
+        "evidence_page_hits": 1,
+        "evidence_page_total": 2,
+        "citations": 0,
+        "valid_citations": 0,
+        "tokens_charged": 1132,
+        "tool_calls": 2,
+        "latency_seconds": 3.73908,
+        "sha256": "7e37b2f8e63a68633a524dff191cf215b3c0781bc4e8a51552fa64cbc2fd8a9e",
+        "answerStatus": "abstained",
+        "rounds": [
+          {
+            "number": 1,
+            "query": null,
+            "querySha256": "145c1b66ad187cad0cd7547ddde504837105407166cc6ecdd0b727727ca107e1",
+            "ranks": {
+              "bm25": [
+                {
+                  "rank": 1,
+                  "score": 30.598541664557207,
+                  "id": "5ddf67467a149c8e0133",
+                  "location": {
+                    "document": "PEPSICO_2022_10K",
+                    "page": 46
+                  }
+                },
+                {
+                  "rank": 2,
+                  "score": 30.572464914858678,
+                  "id": "1c928c0551d3719d5199",
+                  "location": null
+                },
+                {
+                  "rank": 3,
+                  "score": 28.78250568124308,
+                  "id": "3242469e2fb850ee458b",
+                  "location": {
+                    "document": "PEPSICO_2021_10K",
+                    "page": 96
+                  }
+                },
+                {
+                  "rank": 4,
+                  "score": 26.157775632774072,
+                  "id": "2895ae24776190ed3c05",
+                  "location": null
+                },
+                {
+                  "rank": 5,
+                  "score": 25.773814212665986,
+                  "id": "985cd7e25ae52de34f89",
+                  "location": null
+                },
+                {
+                  "rank": 6,
+                  "score": 25.636882449146224,
+                  "id": "8778d79a06a4b4995004",
+                  "location": null
+                },
+                {
+                  "rank": 7,
+                  "score": 23.25009212875351,
+                  "id": "f694ca64af5ab9ba699c",
+                  "location": null
+                },
+                {
+                  "rank": 8,
+                  "score": 23.11987336007558,
+                  "id": "ba7c97e51d3c529fbad8",
+                  "location": null
+                },
+                {
+                  "rank": 9,
+                  "score": 22.94560611868914,
+                  "id": "afa30fb29f5cdf870095",
+                  "location": null
+                },
+                {
+                  "rank": 10,
+                  "score": 22.565191166713387,
+                  "id": "8682e1945f097f1e5665",
+                  "location": null
+                },
+                {
+                  "rank": 11,
+                  "score": 22.137191792893194,
+                  "id": "eb1eba25608856639ea3",
+                  "location": null
+                },
+                {
+                  "rank": 12,
+                  "score": 21.656056237380053,
+                  "id": "25958a47b4594817f032",
+                  "location": null
+                },
+                {
+                  "rank": 13,
+                  "score": 21.60325064020378,
+                  "id": "e491a45f446efbb34d1b",
+                  "location": null
+                },
+                {
+                  "rank": 14,
+                  "score": 21.55931865752346,
+                  "id": "af83267998eb746a72d8",
+                  "location": null
+                },
+                {
+                  "rank": 15,
+                  "score": 21.071574645749404,
+                  "id": "00049ded10b1938105bf",
+                  "location": null
+                },
+                {
+                  "rank": 16,
+                  "score": 20.69032395040532,
+                  "id": "3464896be97db6fb53ec",
+                  "location": null
+                },
+                {
+                  "rank": 17,
+                  "score": 20.67165932950098,
+                  "id": "2541ca6ee3abdef290f6",
+                  "location": null
+                },
+                {
+                  "rank": 18,
+                  "score": 20.361776123418803,
+                  "id": "3f8f262d039155740150",
+                  "location": {
+                    "document": "PEPSICO_2021_10K",
+                    "page": 62
+                  }
+                },
+                {
+                  "rank": 19,
+                  "score": 20.254267225656477,
+                  "id": "faa3f90e4f9b2de266b1",
+                  "location": null
+                },
+                {
+                  "rank": 20,
+                  "score": 20.248779893953078,
+                  "id": "24345756e149402a7a7f",
+                  "location": null
+                },
+                {
+                  "rank": 21,
+                  "score": 20.095194695845098,
+                  "id": "ee0f59c902e1bfaed914",
+                  "location": null
+                },
+                {
+                  "rank": 22,
+                  "score": 19.864936003947438,
+                  "id": "e1f3331a75e6289eea4e",
+                  "location": null
+                },
+                {
+                  "rank": 23,
+                  "score": 19.307206718216182,
+                  "id": "37884791ac1bfbea77a2",
+                  "location": null
+                },
+                {
+                  "rank": 24,
+                  "score": 19.081000750077646,
+                  "id": "db25393857b1a9154c2a",
+                  "location": null
+                }
+              ],
+              "dense": [
+                {
+                  "rank": 1,
+                  "score": 0.7374035289847669,
+                  "id": "ff298dd56c8769f1976e",
+                  "location": {
+                    "document": "PEPSICO_2022_10K",
+                    "page": 433
+                  }
+                },
+                {
+                  "rank": 2,
+                  "score": 0.7296813261512141,
+                  "id": "39db1cf9e3fccb5433a9",
+                  "location": null
+                },
+                {
+                  "rank": 3,
+                  "score": 0.7286607362190489,
+                  "id": "300cec628aa2f713c299",
+                  "location": null
+                },
+                {
+                  "rank": 4,
+                  "score": 0.7265978353653124,
+                  "id": "3d036a50de9743745369",
+                  "location": null
+                },
+                {
+                  "rank": 5,
+                  "score": 0.7201042849283082,
+                  "id": "5e98f96dfa5c3b0bee69",
+                  "location": null
+                },
+                {
+                  "rank": 6,
+                  "score": 0.7194525818323034,
+                  "id": "e384b407fb3cf21571ec",
+                  "location": null
+                },
+                {
+                  "rank": 7,
+                  "score": 0.7188424660292831,
+                  "id": "f29b22cf547e8683c41c",
+                  "location": null
+                },
+                {
+                  "rank": 8,
+                  "score": 0.7177094784850403,
+                  "id": "b39dd4d287ebe8a90bf9",
+                  "location": null
+                },
+                {
+                  "rank": 9,
+                  "score": 0.717063364077941,
+                  "id": "8d733f2461abec96642b",
+                  "location": null
+                },
+                {
+                  "rank": 10,
+                  "score": 0.7167700040946958,
+                  "id": "2d288c754686a25c8a6f",
+                  "location": null
+                },
+                {
+                  "rank": 11,
+                  "score": 0.7160508416403542,
+                  "id": "3ffa5bb229491b69a349",
+                  "location": null
+                },
+                {
+                  "rank": 12,
+                  "score": 0.7146909586481187,
+                  "id": "19bbe99c9f74d443afa6",
+                  "location": null
+                },
+                {
+                  "rank": 13,
+                  "score": 0.7146845928799143,
+                  "id": "838014d80cebfe1c93c4",
+                  "location": null
+                },
+                {
+                  "rank": 14,
+                  "score": 0.7137670823790507,
+                  "id": "90d052eab863cfc0c76a",
+                  "location": null
+                },
+                {
+                  "rank": 15,
+                  "score": 0.7137478987785812,
+                  "id": "54021e037d2c71928586",
+                  "location": null
+                },
+                {
+                  "rank": 16,
+                  "score": 0.71339042944195,
+                  "id": "3242469e2fb850ee458b",
+                  "location": {
+                    "document": "PEPSICO_2021_10K",
+                    "page": 96
+                  }
+                },
+                {
+                  "rank": 17,
+                  "score": 0.7130431477273237,
+                  "id": "f3a9733488010c992450",
+                  "location": null
+                },
+                {
+                  "rank": 18,
+                  "score": 0.712761490089215,
+                  "id": "5475a163c9a9c91e34ed",
+                  "location": null
+                },
+                {
+                  "rank": 19,
+                  "score": 0.7116419669039428,
+                  "id": "f8ab817937988e42b47b",
+                  "location": null
+                },
+                {
+                  "rank": 20,
+                  "score": 0.7115312477990712,
+                  "id": "3f8f262d039155740150",
+                  "location": {
+                    "document": "PEPSICO_2021_10K",
+                    "page": 62
+                  }
+                },
+                {
+                  "rank": 21,
+                  "score": 0.7114157713874802,
+                  "id": "674137db928328e6bb8d",
+                  "location": null
+                },
+                {
+                  "rank": 22,
+                  "score": 0.7109981824266681,
+                  "id": "17a0f0abe5b4394f27f8",
+                  "location": null
+                },
+                {
+                  "rank": 23,
+                  "score": 0.7108498063068691,
+                  "id": "cfba98cd39de94e93a1a",
+                  "location": null
+                },
+                {
+                  "rank": 24,
+                  "score": 0.7087140251164139,
+                  "id": "ff5cf077c4e66b8d4e53",
+                  "location": null
+                }
+              ],
+              "rrf": [
+                {
+                  "rank": 1,
+                  "score": 0.029030910609857977,
+                  "id": "3242469e2fb850ee458b",
+                  "location": {
+                    "document": "PEPSICO_2021_10K",
+                    "page": 96
+                  }
+                },
+                {
+                  "rank": 2,
+                  "score": 0.02532051282051282,
+                  "id": "3f8f262d039155740150",
+                  "location": {
+                    "document": "PEPSICO_2021_10K",
+                    "page": 62
+                  }
+                },
+                {
+                  "rank": 3,
+                  "score": 0.01639344262295082,
+                  "id": "ff298dd56c8769f1976e",
+                  "location": {
+                    "document": "PEPSICO_2022_10K",
+                    "page": 433
+                  }
+                },
+                {
+                  "rank": 4,
+                  "score": 0.01639344262295082,
+                  "id": "5ddf67467a149c8e0133",
+                  "location": {
+                    "document": "PEPSICO_2022_10K",
+                    "page": 46
+                  }
+                },
+                {
+                  "rank": 5,
+                  "score": 0.016129032258064516,
+                  "id": "1c928c0551d3719d5199",
+                  "location": null
+                },
+                {
+                  "rank": 6,
+                  "score": 0.016129032258064516,
+                  "id": "39db1cf9e3fccb5433a9",
+                  "location": null
+                },
+                {
+                  "rank": 7,
+                  "score": 0.015873015873015872,
+                  "id": "300cec628aa2f713c299",
+                  "location": null
+                },
+                {
+                  "rank": 8,
+                  "score": 0.015625,
+                  "id": "3d036a50de9743745369",
+                  "location": null
+                },
+                {
+                  "rank": 9,
+                  "score": 0.015625,
+                  "id": "2895ae24776190ed3c05",
+                  "location": null
+                },
+                {
+                  "rank": 10,
+                  "score": 0.015384615384615385,
+                  "id": "985cd7e25ae52de34f89",
+                  "location": null
+                },
+                {
+                  "rank": 11,
+                  "score": 0.015384615384615385,
+                  "id": "5e98f96dfa5c3b0bee69",
+                  "location": null
+                },
+                {
+                  "rank": 12,
+                  "score": 0.015151515151515152,
+                  "id": "8778d79a06a4b4995004",
+                  "location": null
+                },
+                {
+                  "rank": 13,
+                  "score": 0.015151515151515152,
+                  "id": "e384b407fb3cf21571ec",
+                  "location": null
+                },
+                {
+                  "rank": 14,
+                  "score": 0.014925373134328358,
+                  "id": "f694ca64af5ab9ba699c",
+                  "location": null
+                },
+                {
+                  "rank": 15,
+                  "score": 0.014925373134328358,
+                  "id": "f29b22cf547e8683c41c",
+                  "location": null
+                },
+                {
+                  "rank": 16,
+                  "score": 0.014705882352941176,
+                  "id": "ba7c97e51d3c529fbad8",
+                  "location": null
+                },
+                {
+                  "rank": 17,
+                  "score": 0.014705882352941176,
+                  "id": "b39dd4d287ebe8a90bf9",
+                  "location": null
+                },
+                {
+                  "rank": 18,
+                  "score": 0.014492753623188406,
+                  "id": "8d733f2461abec96642b",
+                  "location": null
+                },
+                {
+                  "rank": 19,
+                  "score": 0.014492753623188406,
+                  "id": "afa30fb29f5cdf870095",
+                  "location": null
+                },
+                {
+                  "rank": 20,
+                  "score": 0.014285714285714285,
+                  "id": "8682e1945f097f1e5665",
+                  "location": null
+                },
+                {
+                  "rank": 21,
+                  "score": 0.014285714285714285,
+                  "id": "2d288c754686a25c8a6f",
+                  "location": null
+                },
+                {
+                  "rank": 22,
+                  "score": 0.014084507042253521,
+                  "id": "eb1eba25608856639ea3",
+                  "location": null
+                },
+                {
+                  "rank": 23,
+                  "score": 0.014084507042253521,
+                  "id": "3ffa5bb229491b69a349",
+                  "location": null
+                },
+                {
+                  "rank": 24,
+                  "score": 0.013888888888888888,
+                  "id": "19bbe99c9f74d443afa6",
+                  "location": null
+                }
+              ]
+            },
+            "delivered": [
+              {
+                "document": "PEPSICO_2021_10K",
+                "page": 96
+              },
+              {
+                "document": "PEPSICO_2021_10K",
+                "page": 62
+              }
+            ],
+            "before": 3200,
+            "after": 1192,
+            "latencyMs": 546.56
+          },
+          {
+            "number": 2,
+            "query": null,
+            "querySha256": "7c39063b4724d6da8d9b49cdfe605454517fa626dcad31439960ccd41b665771",
+            "ranks": {
+              "bm25": [
+                {
+                  "rank": 1,
+                  "score": 26.453778858540005,
+                  "id": "3242469e2fb850ee458b",
+                  "location": {
+                    "document": "PEPSICO_2021_10K",
+                    "page": 96
+                  }
+                },
+                {
+                  "rank": 2,
+                  "score": 23.529634052621372,
+                  "id": "985cd7e25ae52de34f89",
+                  "location": null
+                },
+                {
+                  "rank": 3,
+                  "score": 23.006356818219245,
+                  "id": "8778d79a06a4b4995004",
+                  "location": null
+                },
+                {
+                  "rank": 4,
+                  "score": 22.860255961864087,
+                  "id": "2895ae24776190ed3c05",
+                  "location": null
+                },
+                {
+                  "rank": 5,
+                  "score": 21.245630542318555,
+                  "id": "afa30fb29f5cdf870095",
+                  "location": null
+                },
+                {
+                  "rank": 6,
+                  "score": 21.070798823941903,
+                  "id": "f694ca64af5ab9ba699c",
+                  "location": null
+                },
+                {
+                  "rank": 7,
+                  "score": 20.047726088655978,
+                  "id": "1c928c0551d3719d5199",
+                  "location": null
+                },
+                {
+                  "rank": 8,
+                  "score": 20.047726088655978,
+                  "id": "5ddf67467a149c8e0133",
+                  "location": null
+                },
+                {
+                  "rank": 9,
+                  "score": 20.027552528311006,
+                  "id": "8682e1945f097f1e5665",
+                  "location": null
+                },
+                {
+                  "rank": 10,
+                  "score": 19.70624554757104,
+                  "id": "ba7c97e51d3c529fbad8",
+                  "location": null
+                },
+                {
+                  "rank": 11,
+                  "score": 19.0153104083489,
+                  "id": "3464896be97db6fb53ec",
+                  "location": {
+                    "document": "PEPSICO_2023Q1_EARNINGS",
+                    "page": 5
+                  }
+                },
+                {
+                  "rank": 12,
+                  "score": 18.665597301284997,
+                  "id": "3f8f262d039155740150",
+                  "location": {
+                    "document": "PEPSICO_2021_10K",
+                    "page": 62
+                  }
+                },
+                {
+                  "rank": 13,
+                  "score": 18.523585014083537,
+                  "id": "eb1eba25608856639ea3",
+                  "location": null
+                },
+                {
+                  "rank": 14,
+                  "score": 18.523585014083537,
+                  "id": "25958a47b4594817f032",
+                  "location": null
+                },
+                {
+                  "rank": 15,
+                  "score": 18.49784965770764,
+                  "id": "af83267998eb746a72d8",
+                  "location": null
+                },
+                {
+                  "rank": 16,
+                  "score": 18.432476980342315,
+                  "id": "ee0f59c902e1bfaed914",
+                  "location": {
+                    "document": "PEPSICO_2022_10K",
+                    "page": 63
+                  }
+                },
+                {
+                  "rank": 17,
+                  "score": 18.28288436138989,
+                  "id": "faa3f90e4f9b2de266b1",
+                  "location": null
+                },
+                {
+                  "rank": 18,
+                  "score": 18.28288436138989,
+                  "id": "24345756e149402a7a7f",
+                  "location": null
+                },
+                {
+                  "rank": 19,
+                  "score": 17.99340565641266,
+                  "id": "00049ded10b1938105bf",
+                  "location": null
+                },
+                {
+                  "rank": 20,
+                  "score": 17.553331919840062,
+                  "id": "7f9acc5dace4dd4b01ab",
+                  "location": null
+                },
+                {
+                  "rank": 21,
+                  "score": 17.553331919840062,
+                  "id": "1d1c19bf78f4f19e31f6",
+                  "location": null
+                },
+                {
+                  "rank": 22,
+                  "score": 17.112039048916213,
+                  "id": "2541ca6ee3abdef290f6",
+                  "location": null
+                },
+                {
+                  "rank": 23,
+                  "score": 16.736385512802972,
+                  "id": "37884791ac1bfbea77a2",
+                  "location": null
+                },
+                {
+                  "rank": 24,
+                  "score": 16.66936966907725,
+                  "id": "9babeac2aa500ac7d632",
+                  "location": null
+                }
+              ],
+              "dense": [
+                {
+                  "rank": 1,
+                  "score": 0.7434725484586844,
+                  "id": "3d036a50de9743745369",
+                  "location": null
+                },
+                {
+                  "rank": 2,
+                  "score": 0.7373318757340136,
+                  "id": "ff298dd56c8769f1976e",
+                  "location": null
+                },
+                {
+                  "rank": 3,
+                  "score": 0.7346406602664692,
+                  "id": "e384b407fb3cf21571ec",
+                  "location": null
+                },
+                {
+                  "rank": 4,
+                  "score": 0.7301659541993684,
+                  "id": "3464896be97db6fb53ec",
+                  "location": {
+                    "document": "PEPSICO_2023Q1_EARNINGS",
+                    "page": 5
+                  }
+                },
+                {
+                  "rank": 5,
+                  "score": 0.7295350544508781,
+                  "id": "8d733f2461abec96642b",
+                  "location": null
+                },
+                {
+                  "rank": 6,
+                  "score": 0.7292423056788675,
+                  "id": "f8ab817937988e42b47b",
+                  "location": null
+                },
+                {
+                  "rank": 7,
+                  "score": 0.7285676174364987,
+                  "id": "3f8f262d039155740150",
+                  "location": {
+                    "document": "PEPSICO_2021_10K",
+                    "page": 62
+                  }
+                },
+                {
+                  "rank": 8,
+                  "score": 0.7282298982388568,
+                  "id": "6cb9f294315279483d77",
+                  "location": null
+                },
+                {
+                  "rank": 9,
+                  "score": 0.7277636260713837,
+                  "id": "f3a9733488010c992450",
+                  "location": null
+                },
+                {
+                  "rank": 10,
+                  "score": 0.7271189152158802,
+                  "id": "ee0f59c902e1bfaed914",
+                  "location": {
+                    "document": "PEPSICO_2022_10K",
+                    "page": 63
+                  }
+                },
+                {
+                  "rank": 11,
+                  "score": 0.723280734262484,
+                  "id": "5e98f96dfa5c3b0bee69",
+                  "location": null
+                },
+                {
+                  "rank": 12,
+                  "score": 0.7230098811278073,
+                  "id": "56a693db0ffddab3b9b9",
+                  "location": null
+                },
+                {
+                  "rank": 13,
+                  "score": 0.7225951307887678,
+                  "id": "8d0b5d7d54c040ec0ad1",
+                  "location": null
+                },
+                {
+                  "rank": 14,
+                  "score": 0.7215712649659131,
+                  "id": "838014d80cebfe1c93c4",
+                  "location": null
+                },
+                {
+                  "rank": 15,
+                  "score": 0.7213753279438372,
+                  "id": "300cec628aa2f713c299",
+                  "location": null
+                },
+                {
+                  "rank": 16,
+                  "score": 0.7204378682500451,
+                  "id": "083e89abd22c286f1a87",
+                  "location": null
+                },
+                {
+                  "rank": 17,
+                  "score": 0.7202918883077006,
+                  "id": "c8e8f69a8386a5b3b3f9",
+                  "location": null
+                },
+                {
+                  "rank": 18,
+                  "score": 0.7199549345229124,
+                  "id": "19bbe99c9f74d443afa6",
+                  "location": null
+                },
+                {
+                  "rank": 19,
+                  "score": 0.7191253764164965,
+                  "id": "54021e037d2c71928586",
+                  "location": null
+                },
+                {
+                  "rank": 20,
+                  "score": 0.7188411101715618,
+                  "id": "09913f94b2113dce190c",
+                  "location": null
+                },
+                {
+                  "rank": 21,
+                  "score": 0.7177239926551557,
+                  "id": "c4b12637e901ca0a76f2",
+                  "location": null
+                },
+                {
+                  "rank": 22,
+                  "score": 0.7173009818043842,
+                  "id": "aecdfe868071a42f713d",
+                  "location": null
+                },
+                {
+                  "rank": 23,
+                  "score": 0.7165498125418066,
+                  "id": "8ee3409c6606757d11de",
+                  "location": null
+                },
+                {
+                  "rank": 24,
+                  "score": 0.7160627632182451,
+                  "id": "ce724f8775ea8add37ad",
+                  "location": null
+                }
+              ],
+              "rrf": [
+                {
+                  "rank": 1,
+                  "score": 0.029709507042253523,
+                  "id": "3464896be97db6fb53ec",
+                  "location": {
+                    "document": "PEPSICO_2023Q1_EARNINGS",
+                    "page": 5
+                  }
+                },
+                {
+                  "rank": 2,
+                  "score": 0.028814262023217248,
+                  "id": "3f8f262d039155740150",
+                  "location": {
+                    "document": "PEPSICO_2021_10K",
+                    "page": 62
+                  }
+                },
+                {
+                  "rank": 3,
+                  "score": 0.027443609022556388,
+                  "id": "ee0f59c902e1bfaed914",
+                  "location": {
+                    "document": "PEPSICO_2022_10K",
+                    "page": 63
+                  }
+                },
+                {
+                  "rank": 4,
+                  "score": 0.01639344262295082,
+                  "id": "3242469e2fb850ee458b",
+                  "location": {
+                    "document": "PEPSICO_2021_10K",
+                    "page": 96
+                  }
+                },
+                {
+                  "rank": 5,
+                  "score": 0.01639344262295082,
+                  "id": "3d036a50de9743745369",
+                  "location": null
+                },
+                {
+                  "rank": 6,
+                  "score": 0.016129032258064516,
+                  "id": "985cd7e25ae52de34f89",
+                  "location": null
+                },
+                {
+                  "rank": 7,
+                  "score": 0.016129032258064516,
+                  "id": "ff298dd56c8769f1976e",
+                  "location": null
+                },
+                {
+                  "rank": 8,
+                  "score": 0.015873015873015872,
+                  "id": "8778d79a06a4b4995004",
+                  "location": null
+                },
+                {
+                  "rank": 9,
+                  "score": 0.015873015873015872,
+                  "id": "e384b407fb3cf21571ec",
+                  "location": null
+                },
+                {
+                  "rank": 10,
+                  "score": 0.015625,
+                  "id": "2895ae24776190ed3c05",
+                  "location": null
+                },
+                {
+                  "rank": 11,
+                  "score": 0.015384615384615385,
+                  "id": "8d733f2461abec96642b",
+                  "location": null
+                },
+                {
+                  "rank": 12,
+                  "score": 0.015384615384615385,
+                  "id": "afa30fb29f5cdf870095",
+                  "location": null
+                },
+                {
+                  "rank": 13,
+                  "score": 0.015151515151515152,
+                  "id": "f694ca64af5ab9ba699c",
+                  "location": null
+                },
+                {
+                  "rank": 14,
+                  "score": 0.015151515151515152,
+                  "id": "f8ab817937988e42b47b",
+                  "location": null
+                },
+                {
+                  "rank": 15,
+                  "score": 0.014925373134328358,
+                  "id": "1c928c0551d3719d5199",
+                  "location": null
+                },
+                {
+                  "rank": 16,
+                  "score": 0.014705882352941176,
+                  "id": "6cb9f294315279483d77",
+                  "location": null
+                },
+                {
+                  "rank": 17,
+                  "score": 0.014705882352941176,
+                  "id": "5ddf67467a149c8e0133",
+                  "location": null
+                },
+                {
+                  "rank": 18,
+                  "score": 0.014492753623188406,
+                  "id": "f3a9733488010c992450",
+                  "location": null
+                },
+                {
+                  "rank": 19,
+                  "score": 0.014492753623188406,
+                  "id": "8682e1945f097f1e5665",
+                  "location": null
+                },
+                {
+                  "rank": 20,
+                  "score": 0.014285714285714285,
+                  "id": "ba7c97e51d3c529fbad8",
+                  "location": null
+                },
+                {
+                  "rank": 21,
+                  "score": 0.014084507042253521,
+                  "id": "5e98f96dfa5c3b0bee69",
+                  "location": null
+                },
+                {
+                  "rank": 22,
+                  "score": 0.013888888888888888,
+                  "id": "56a693db0ffddab3b9b9",
+                  "location": null
+                },
+                {
+                  "rank": 23,
+                  "score": 0.0136986301369863,
+                  "id": "eb1eba25608856639ea3",
+                  "location": null
+                },
+                {
+                  "rank": 24,
+                  "score": 0.0136986301369863,
+                  "id": "8d0b5d7d54c040ec0ad1",
+                  "location": null
+                }
+              ]
+            },
+            "delivered": [
+              {
+                "document": "PEPSICO_2023Q1_EARNINGS",
+                "page": 5
+              },
+              {
+                "document": "PEPSICO_2022_10K",
+                "page": 63
+              }
+            ],
+            "before": 1192,
+            "after": 132,
+            "latencyMs": 508.5
+          }
+        ]
+      },
+      {
+        "arm": "FB2",
+        "status": "ok",
+        "final_verdict": "correct",
+        "evidence_page_hits": 2,
+        "evidence_page_total": 2,
+        "citations": 2,
+        "valid_citations": 2,
+        "tokens_charged": 2969,
+        "tool_calls": 2,
+        "latency_seconds": 15.260425,
+        "sha256": "f84b747cf035409747b6818edea1f5342528691c657f692aac8dbdf72d176439",
+        "answerStatus": "answered",
+        "rounds": [
+          {
+            "number": 1,
+            "query": "PepsiCo FY2022 operating profit depreciation amortization cash flow statement",
+            "querySha256": "dc7b9a6c75c62fb0f9cbd7418ab688c247fbdce1e09a102cc735b0e9368c77bc",
+            "ranks": {
+              "bm25": [
+                {
+                  "rank": 1,
+                  "score": 24.47195719558939,
+                  "id": "a95c16c28fa5844ba487",
+                  "location": null
+                },
+                {
+                  "rank": 2,
+                  "score": 21.922592198964264,
+                  "id": "3464896be97db6fb53ec",
+                  "location": {
+                    "document": "PEPSICO_2023Q1_EARNINGS",
+                    "page": 5
+                  }
+                },
+                {
+                  "rank": 3,
+                  "score": 21.89058106889518,
+                  "id": "3f8f262d039155740150",
+                  "location": {
+                    "document": "PEPSICO_2021_10K",
+                    "page": 62
+                  }
+                },
+                {
+                  "rank": 4,
+                  "score": 21.6574607479525,
+                  "id": "ee0f59c902e1bfaed914",
+                  "location": {
+                    "document": "PEPSICO_2022_10K",
+                    "page": 63
+                  }
+                },
+                {
+                  "rank": 5,
+                  "score": 19.451108786247516,
+                  "id": "2895ae24776190ed3c05",
+                  "location": null
+                },
+                {
+                  "rank": 6,
+                  "score": 18.798873923159846,
+                  "id": "ba7c97e51d3c529fbad8",
+                  "location": null
+                },
+                {
+                  "rank": 7,
+                  "score": 18.692641910070662,
+                  "id": "a681eae57eba0b98aa29",
+                  "location": null
+                },
+                {
+                  "rank": 8,
+                  "score": 18.692641910070662,
+                  "id": "e6e6fe98845b0855cc2c",
+                  "location": null
+                },
+                {
+                  "rank": 9,
+                  "score": 16.720830837177502,
+                  "id": "5cf3141671852f916de8",
+                  "location": null
+                },
+                {
+                  "rank": 10,
+                  "score": 16.57336460434131,
+                  "id": "54ec10a62b36c9e647ae",
+                  "location": null
+                },
+                {
+                  "rank": 11,
+                  "score": 16.386282656300853,
+                  "id": "e4c0023cd07848b32898",
+                  "location": null
+                },
+                {
+                  "rank": 12,
+                  "score": 16.320067617918685,
+                  "id": "c59c0b4e2c14790678bf",
+                  "location": null
+                },
+                {
+                  "rank": 13,
+                  "score": 16.309258328777076,
+                  "id": "1c928c0551d3719d5199",
+                  "location": null
+                },
+                {
+                  "rank": 14,
+                  "score": 16.309258328777076,
+                  "id": "5ddf67467a149c8e0133",
+                  "location": null
+                },
+                {
+                  "rank": 15,
+                  "score": 15.658524881321066,
+                  "id": "b488e439ea26716a1aba",
+                  "location": null
+                },
+                {
+                  "rank": 16,
+                  "score": 15.658524881321066,
+                  "id": "ff224d3a1d7a49a2d1e3",
+                  "location": null
+                },
+                {
+                  "rank": 17,
+                  "score": 15.502063386336891,
+                  "id": "3242469e2fb850ee458b",
+                  "location": null
+                },
+                {
+                  "rank": 18,
+                  "score": 15.132952021860987,
+                  "id": "bf2dfec8a96963c9dbd2",
+                  "location": null
+                },
+                {
+                  "rank": 19,
+                  "score": 15.06298879334447,
+                  "id": "faa3f90e4f9b2de266b1",
+                  "location": null
+                },
+                {
+                  "rank": 20,
+                  "score": 15.06298879334447,
+                  "id": "24345756e149402a7a7f",
+                  "location": null
+                },
+                {
+                  "rank": 21,
+                  "score": 14.88128888466043,
+                  "id": "af2162421de6de661ed0",
+                  "location": null
+                },
+                {
+                  "rank": 22,
+                  "score": 14.320535166150757,
+                  "id": "8778d79a06a4b4995004",
+                  "location": null
+                },
+                {
+                  "rank": 23,
+                  "score": 14.174946686628768,
+                  "id": "fc723634cc74606be1fd",
+                  "location": {
+                    "document": "PEPSICO_2023Q1_EARNINGS",
+                    "page": 3
+                  }
+                },
+                {
+                  "rank": 24,
+                  "score": 13.426830722369466,
+                  "id": "848c36eee8ec8da9c718",
+                  "location": null
+                }
+              ],
+              "dense": [
+                {
+                  "rank": 1,
+                  "score": 0.8231208885255524,
+                  "id": "3f8f262d039155740150",
+                  "location": {
+                    "document": "PEPSICO_2021_10K",
+                    "page": 62
+                  }
+                },
+                {
+                  "rank": 2,
+                  "score": 0.8195642276201854,
+                  "id": "ee0f59c902e1bfaed914",
+                  "location": {
+                    "document": "PEPSICO_2022_10K",
+                    "page": 63
+                  }
+                },
+                {
+                  "rank": 3,
+                  "score": 0.8126108292419277,
+                  "id": "f8ab817937988e42b47b",
+                  "location": null
+                },
+                {
+                  "rank": 4,
+                  "score": 0.8073590626959681,
+                  "id": "3464896be97db6fb53ec",
+                  "location": {
+                    "document": "PEPSICO_2023Q1_EARNINGS",
+                    "page": 5
+                  }
+                },
+                {
+                  "rank": 5,
+                  "score": 0.804508569804088,
+                  "id": "56a693db0ffddab3b9b9",
+                  "location": null
+                },
+                {
+                  "rank": 6,
+                  "score": 0.7868019834148703,
+                  "id": "7ef4437ad43ca1bb6a80",
+                  "location": null
+                },
+                {
+                  "rank": 7,
+                  "score": 0.7860556180857372,
+                  "id": "6cb9f294315279483d77",
+                  "location": null
+                },
+                {
+                  "rank": 8,
+                  "score": 0.7851852466322953,
+                  "id": "9794ee84fa444edb5a92",
+                  "location": null
+                },
+                {
+                  "rank": 9,
+                  "score": 0.7709774599117684,
+                  "id": "7f9acc5dace4dd4b01ab",
+                  "location": null
+                },
+                {
+                  "rank": 10,
+                  "score": 0.7688116435544811,
+                  "id": "ca8a5f2ece79d49d4b2f",
+                  "location": null
+                },
+                {
+                  "rank": 11,
+                  "score": 0.7674887708035396,
+                  "id": "19bbe99c9f74d443afa6",
+                  "location": null
+                },
+                {
+                  "rank": 12,
+                  "score": 0.765046269855314,
+                  "id": "fc723634cc74606be1fd",
+                  "location": {
+                    "document": "PEPSICO_2023Q1_EARNINGS",
+                    "page": 3
+                  }
+                },
+                {
+                  "rank": 13,
+                  "score": 0.7637093862711134,
+                  "id": "6013d1bd6d9d457c9d83",
+                  "location": null
+                },
+                {
+                  "rank": 14,
+                  "score": 0.7635404395105094,
+                  "id": "34c84d3a41df517b6e1e",
+                  "location": null
+                },
+                {
+                  "rank": 15,
+                  "score": 0.761212855158295,
+                  "id": "c78e6c9d9779f6112262",
+                  "location": null
+                },
+                {
+                  "rank": 16,
+                  "score": 0.7602604207405071,
+                  "id": "bd7aa3700d545fb76bca",
+                  "location": null
+                },
+                {
+                  "rank": 17,
+                  "score": 0.7593580273116882,
+                  "id": "5e98f96dfa5c3b0bee69",
+                  "location": null
+                },
+                {
+                  "rank": 18,
+                  "score": 0.7591873603233273,
+                  "id": "fb4777fef849a6d25c61",
+                  "location": null
+                },
+                {
+                  "rank": 19,
+                  "score": 0.7584639410047106,
+                  "id": "1d1c19bf78f4f19e31f6",
+                  "location": null
+                },
+                {
+                  "rank": 20,
+                  "score": 0.7581158029281361,
+                  "id": "47b0166ea8700b66b4d5",
+                  "location": null
+                },
+                {
+                  "rank": 21,
+                  "score": 0.7580899594459349,
+                  "id": "e384b407fb3cf21571ec",
+                  "location": null
+                },
+                {
+                  "rank": 22,
+                  "score": 0.7573129497366631,
+                  "id": "e1f3331a75e6289eea4e",
+                  "location": null
+                },
+                {
+                  "rank": 23,
+                  "score": 0.7532993533544553,
+                  "id": "54021e037d2c71928586",
+                  "location": null
+                },
+                {
+                  "rank": 24,
+                  "score": 0.7531767465961771,
+                  "id": "ab2d82e9b6c097cafdb1",
+                  "location": null
+                }
+              ],
+              "rrf": [
+                {
+                  "rank": 1,
+                  "score": 0.032266458495966696,
+                  "id": "3f8f262d039155740150",
+                  "location": {
+                    "document": "PEPSICO_2021_10K",
+                    "page": 62
+                  }
+                },
+                {
+                  "rank": 2,
+                  "score": 0.031754032258064516,
+                  "id": "ee0f59c902e1bfaed914",
+                  "location": {
+                    "document": "PEPSICO_2022_10K",
+                    "page": 63
+                  }
+                },
+                {
+                  "rank": 3,
+                  "score": 0.031754032258064516,
+                  "id": "3464896be97db6fb53ec",
+                  "location": {
+                    "document": "PEPSICO_2023Q1_EARNINGS",
+                    "page": 5
+                  }
+                },
+                {
+                  "rank": 4,
+                  "score": 0.025937081659973226,
+                  "id": "fc723634cc74606be1fd",
+                  "location": {
+                    "document": "PEPSICO_2023Q1_EARNINGS",
+                    "page": 3
+                  }
+                },
+                {
+                  "rank": 5,
+                  "score": 0.01639344262295082,
+                  "id": "a95c16c28fa5844ba487",
+                  "location": null
+                },
+                {
+                  "rank": 6,
+                  "score": 0.015873015873015872,
+                  "id": "f8ab817937988e42b47b",
+                  "location": null
+                },
+                {
+                  "rank": 7,
+                  "score": 0.015384615384615385,
+                  "id": "2895ae24776190ed3c05",
+                  "location": null
+                },
+                {
+                  "rank": 8,
+                  "score": 0.015384615384615385,
+                  "id": "56a693db0ffddab3b9b9",
+                  "location": null
+                },
+                {
+                  "rank": 9,
+                  "score": 0.015151515151515152,
+                  "id": "ba7c97e51d3c529fbad8",
+                  "location": null
+                },
+                {
+                  "rank": 10,
+                  "score": 0.015151515151515152,
+                  "id": "7ef4437ad43ca1bb6a80",
+                  "location": null
+                },
+                {
+                  "rank": 11,
+                  "score": 0.014925373134328358,
+                  "id": "a681eae57eba0b98aa29",
+                  "location": null
+                },
+                {
+                  "rank": 12,
+                  "score": 0.014925373134328358,
+                  "id": "6cb9f294315279483d77",
+                  "location": null
+                },
+                {
+                  "rank": 13,
+                  "score": 0.014705882352941176,
+                  "id": "e6e6fe98845b0855cc2c",
+                  "location": null
+                },
+                {
+                  "rank": 14,
+                  "score": 0.014705882352941176,
+                  "id": "9794ee84fa444edb5a92",
+                  "location": null
+                },
+                {
+                  "rank": 15,
+                  "score": 0.014492753623188406,
+                  "id": "7f9acc5dace4dd4b01ab",
+                  "location": null
+                },
+                {
+                  "rank": 16,
+                  "score": 0.014492753623188406,
+                  "id": "5cf3141671852f916de8",
+                  "location": null
+                },
+                {
+                  "rank": 17,
+                  "score": 0.014285714285714285,
+                  "id": "54ec10a62b36c9e647ae",
+                  "location": null
+                },
+                {
+                  "rank": 18,
+                  "score": 0.014285714285714285,
+                  "id": "ca8a5f2ece79d49d4b2f",
+                  "location": null
+                },
+                {
+                  "rank": 19,
+                  "score": 0.014084507042253521,
+                  "id": "e4c0023cd07848b32898",
+                  "location": null
+                },
+                {
+                  "rank": 20,
+                  "score": 0.014084507042253521,
+                  "id": "19bbe99c9f74d443afa6",
+                  "location": null
+                },
+                {
+                  "rank": 21,
+                  "score": 0.013888888888888888,
+                  "id": "c59c0b4e2c14790678bf",
+                  "location": null
+                },
+                {
+                  "rank": 22,
+                  "score": 0.0136986301369863,
+                  "id": "1c928c0551d3719d5199",
+                  "location": null
+                },
+                {
+                  "rank": 23,
+                  "score": 0.0136986301369863,
+                  "id": "6013d1bd6d9d457c9d83",
+                  "location": null
+                },
+                {
+                  "rank": 24,
+                  "score": 0.013513513513513514,
+                  "id": "34c84d3a41df517b6e1e",
+                  "location": null
+                }
+              ]
+            },
+            "delivered": [
+              {
+                "document": "PEPSICO_2021_10K",
+                "page": 62
+              },
+              {
+                "document": "PEPSICO_2022_10K",
+                "page": 63
+              }
+            ],
+            "before": 3200,
+            "after": 1155,
+            "latencyMs": 565.38
+          },
+          {
+            "number": 2,
+            "query": "PepsiCo 2022 income statement net revenue operating profit",
+            "querySha256": "a9fcf77dea57aeeea2139c328dd822054a551ee6072346db1421f8318ca2bdf7",
+            "ranks": {
+              "bm25": [
+                {
+                  "rank": 1,
+                  "score": 26.891194053147093,
+                  "id": "fc723634cc74606be1fd",
+                  "location": {
+                    "document": "PEPSICO_2023Q1_EARNINGS",
+                    "page": 3
+                  }
+                },
+                {
+                  "rank": 2,
+                  "score": 25.784696790737023,
+                  "id": "7ef4437ad43ca1bb6a80",
+                  "location": {
+                    "document": "PEPSICO_2022_10K",
+                    "page": 61
+                  }
+                },
+                {
+                  "rank": 3,
+                  "score": 23.533920893409974,
+                  "id": "9794ee84fa444edb5a92",
+                  "location": {
+                    "document": "PEPSICO_2021_10K",
+                    "page": 60
+                  }
+                },
+                {
+                  "rank": 4,
+                  "score": 22.501318892157673,
+                  "id": "0c28d47a3971a10593b9",
+                  "location": null
+                },
+                {
+                  "rank": 5,
+                  "score": 22.28694326442622,
+                  "id": "72cc262773259392106f",
+                  "location": null
+                },
+                {
+                  "rank": 6,
+                  "score": 21.84016590498293,
+                  "id": "ebfdd796516b9cfb8241",
+                  "location": {
+                    "document": "PEPSICO_2023Q1_EARNINGS",
+                    "page": 12
+                  }
+                },
+                {
+                  "rank": 7,
+                  "score": 21.012343508431993,
+                  "id": "e1f3331a75e6289eea4e",
+                  "location": null
+                },
+                {
+                  "rank": 8,
+                  "score": 20.85261541097189,
+                  "id": "5f66bb02de43f125a842",
+                  "location": null
+                },
+                {
+                  "rank": 9,
+                  "score": 19.69529111573532,
+                  "id": "eac738ea8b2329bd64df",
+                  "location": null
+                },
+                {
+                  "rank": 10,
+                  "score": 19.573461036275667,
+                  "id": "ff5038b2d2b999c6d07c",
+                  "location": null
+                },
+                {
+                  "rank": 11,
+                  "score": 19.416142819230654,
+                  "id": "300cec628aa2f713c299",
+                  "location": null
+                },
+                {
+                  "rank": 12,
+                  "score": 19.336565030700328,
+                  "id": "1d729e05b36d82f5173f",
+                  "location": null
+                },
+                {
+                  "rank": 13,
+                  "score": 19.277271822409208,
+                  "id": "96226c01c5b6e07579a7",
+                  "location": null
+                },
+                {
+                  "rank": 14,
+                  "score": 19.27298937058394,
+                  "id": "0f835a3d1e0f0fb060ca",
+                  "location": null
+                },
+                {
+                  "rank": 15,
+                  "score": 18.951573169758884,
+                  "id": "e44bc921fd5c8c88c2e9",
+                  "location": null
+                },
+                {
+                  "rank": 16,
+                  "score": 18.908364977533374,
+                  "id": "07d377af86bfde2b6f83",
+                  "location": null
+                },
+                {
+                  "rank": 17,
+                  "score": 18.821390465391907,
+                  "id": "6e9a607742149e390385",
+                  "location": null
+                },
+                {
+                  "rank": 18,
+                  "score": 18.757835927516965,
+                  "id": "1a67dccdba4d2a108a96",
+                  "location": null
+                },
+                {
+                  "rank": 19,
+                  "score": 18.281269981237198,
+                  "id": "4e81442c00dbf21aa576",
+                  "location": null
+                },
+                {
+                  "rank": 20,
+                  "score": 18.12530326320555,
+                  "id": "ee6fc596fa4affb49bc7",
+                  "location": null
+                },
+                {
+                  "rank": 21,
+                  "score": 18.122993560323742,
+                  "id": "aaf0e4a9b37e4ddc04f6",
+                  "location": null
+                },
+                {
+                  "rank": 22,
+                  "score": 18.088123773918067,
+                  "id": "a0557700063d93e66361",
+                  "location": null
+                },
+                {
+                  "rank": 23,
+                  "score": 17.97113063095876,
+                  "id": "5a2be521a97ca66bef69",
+                  "location": null
+                },
+                {
+                  "rank": 24,
+                  "score": 17.903055244085568,
+                  "id": "0cbb688254df4c7dfac6",
+                  "location": null
+                }
+              ],
+              "dense": [
+                {
+                  "rank": 1,
+                  "score": 0.858089064767096,
+                  "id": "7ef4437ad43ca1bb6a80",
+                  "location": {
+                    "document": "PEPSICO_2022_10K",
+                    "page": 61
+                  }
+                },
+                {
+                  "rank": 2,
+                  "score": 0.855992636609356,
+                  "id": "9794ee84fa444edb5a92",
+                  "location": {
+                    "document": "PEPSICO_2021_10K",
+                    "page": 60
+                  }
+                },
+                {
+                  "rank": 3,
+                  "score": 0.8513022839404422,
+                  "id": "7f9acc5dace4dd4b01ab",
+                  "location": null
+                },
+                {
+                  "rank": 4,
+                  "score": 0.8429134447216671,
+                  "id": "fc723634cc74606be1fd",
+                  "location": {
+                    "document": "PEPSICO_2023Q1_EARNINGS",
+                    "page": 3
+                  }
+                },
+                {
+                  "rank": 5,
+                  "score": 0.8355197679042257,
+                  "id": "3f8f262d039155740150",
+                  "location": null
+                },
+                {
+                  "rank": 6,
+                  "score": 0.8314899576127901,
+                  "id": "ee0f59c902e1bfaed914",
+                  "location": null
+                },
+                {
+                  "rank": 7,
+                  "score": 0.8299728013651888,
+                  "id": "1d1c19bf78f4f19e31f6",
+                  "location": null
+                },
+                {
+                  "rank": 8,
+                  "score": 0.8168443464700248,
+                  "id": "3464896be97db6fb53ec",
+                  "location": null
+                },
+                {
+                  "rank": 9,
+                  "score": 0.8121961701423864,
+                  "id": "47b0166ea8700b66b4d5",
+                  "location": null
+                },
+                {
+                  "rank": 10,
+                  "score": 0.8081557220014517,
+                  "id": "52b95163acaaf12363d0",
+                  "location": null
+                },
+                {
+                  "rank": 11,
+                  "score": 0.8067230416151672,
+                  "id": "bb5d5ad747ea49b536ba",
+                  "location": null
+                },
+                {
+                  "rank": 12,
+                  "score": 0.8066143725821363,
+                  "id": "ebfdd796516b9cfb8241",
+                  "location": {
+                    "document": "PEPSICO_2023Q1_EARNINGS",
+                    "page": 12
+                  }
+                },
+                {
+                  "rank": 13,
+                  "score": 0.8065586268490429,
+                  "id": "bd7aa3700d545fb76bca",
+                  "location": null
+                },
+                {
+                  "rank": 14,
+                  "score": 0.7991317271544226,
+                  "id": "fb4777fef849a6d25c61",
+                  "location": null
+                },
+                {
+                  "rank": 15,
+                  "score": 0.7988931415266682,
+                  "id": "56a693db0ffddab3b9b9",
+                  "location": null
+                },
+                {
+                  "rank": 16,
+                  "score": 0.7968623235329129,
+                  "id": "34c84d3a41df517b6e1e",
+                  "location": null
+                },
+                {
+                  "rank": 17,
+                  "score": 0.7940603859251256,
+                  "id": "19bbe99c9f74d443afa6",
+                  "location": null
+                },
+                {
+                  "rank": 18,
+                  "score": 0.793721818283839,
+                  "id": "f8ab817937988e42b47b",
+                  "location": null
+                },
+                {
+                  "rank": 19,
+                  "score": 0.7922055209032041,
+                  "id": "ca8a5f2ece79d49d4b2f",
+                  "location": null
+                },
+                {
+                  "rank": 20,
+                  "score": 0.7897350735001482,
+                  "id": "37884791ac1bfbea77a2",
+                  "location": null
+                },
+                {
+                  "rank": 21,
+                  "score": 0.7871799094151537,
+                  "id": "eac738ea8b2329bd64df",
+                  "location": null
+                },
+                {
+                  "rank": 22,
+                  "score": 0.7868322903398969,
+                  "id": "e1f3331a75e6289eea4e",
+                  "location": null
+                },
+                {
+                  "rank": 23,
+                  "score": 0.7856515948804869,
+                  "id": "e5358dbf9f805d4f7df3",
+                  "location": null
+                },
+                {
+                  "rank": 24,
+                  "score": 0.784668948420752,
+                  "id": "53a2bf370587fab0e307",
+                  "location": null
+                }
+              ],
+              "rrf": [
+                {
+                  "rank": 1,
+                  "score": 0.03252247488101534,
+                  "id": "7ef4437ad43ca1bb6a80",
+                  "location": {
+                    "document": "PEPSICO_2022_10K",
+                    "page": 61
+                  }
+                },
+                {
+                  "rank": 2,
+                  "score": 0.032018442622950824,
+                  "id": "fc723634cc74606be1fd",
+                  "location": {
+                    "document": "PEPSICO_2023Q1_EARNINGS",
+                    "page": 3
+                  }
+                },
+                {
+                  "rank": 3,
+                  "score": 0.03200204813108039,
+                  "id": "9794ee84fa444edb5a92",
+                  "location": {
+                    "document": "PEPSICO_2021_10K",
+                    "page": 60
+                  }
+                },
+                {
+                  "rank": 4,
+                  "score": 0.02904040404040404,
+                  "id": "ebfdd796516b9cfb8241",
+                  "location": {
+                    "document": "PEPSICO_2023Q1_EARNINGS",
+                    "page": 12
+                  }
+                },
+                {
+                  "rank": 5,
+                  "score": 0.02712049508554787,
+                  "id": "e1f3331a75e6289eea4e",
+                  "location": null
+                },
+                {
+                  "rank": 6,
+                  "score": 0.026838432635534086,
+                  "id": "eac738ea8b2329bd64df",
+                  "location": null
+                },
+                {
+                  "rank": 7,
+                  "score": 0.015873015873015872,
+                  "id": "7f9acc5dace4dd4b01ab",
+                  "location": null
+                },
+                {
+                  "rank": 8,
+                  "score": 0.015625,
+                  "id": "0c28d47a3971a10593b9",
+                  "location": null
+                },
+                {
+                  "rank": 9,
+                  "score": 0.015384615384615385,
+                  "id": "3f8f262d039155740150",
+                  "location": null
+                },
+                {
+                  "rank": 10,
+                  "score": 0.015384615384615385,
+                  "id": "72cc262773259392106f",
+                  "location": null
+                },
+                {
+                  "rank": 11,
+                  "score": 0.015151515151515152,
+                  "id": "ee0f59c902e1bfaed914",
+                  "location": null
+                },
+                {
+                  "rank": 12,
+                  "score": 0.014925373134328358,
+                  "id": "1d1c19bf78f4f19e31f6",
+                  "location": null
+                },
+                {
+                  "rank": 13,
+                  "score": 0.014705882352941176,
+                  "id": "5f66bb02de43f125a842",
+                  "location": null
+                },
+                {
+                  "rank": 14,
+                  "score": 0.014705882352941176,
+                  "id": "3464896be97db6fb53ec",
+                  "location": null
+                },
+                {
+                  "rank": 15,
+                  "score": 0.014492753623188406,
+                  "id": "47b0166ea8700b66b4d5",
+                  "location": null
+                },
+                {
+                  "rank": 16,
+                  "score": 0.014285714285714285,
+                  "id": "ff5038b2d2b999c6d07c",
+                  "location": null
+                },
+                {
+                  "rank": 17,
+                  "score": 0.014285714285714285,
+                  "id": "52b95163acaaf12363d0",
+                  "location": null
+                },
+                {
+                  "rank": 18,
+                  "score": 0.014084507042253521,
+                  "id": "300cec628aa2f713c299",
+                  "location": null
+                },
+                {
+                  "rank": 19,
+                  "score": 0.014084507042253521,
+                  "id": "bb5d5ad747ea49b536ba",
+                  "location": null
+                },
+                {
+                  "rank": 20,
+                  "score": 0.013888888888888888,
+                  "id": "1d729e05b36d82f5173f",
+                  "location": null
+                },
+                {
+                  "rank": 21,
+                  "score": 0.0136986301369863,
+                  "id": "96226c01c5b6e07579a7",
+                  "location": null
+                },
+                {
+                  "rank": 22,
+                  "score": 0.0136986301369863,
+                  "id": "bd7aa3700d545fb76bca",
+                  "location": null
+                },
+                {
+                  "rank": 23,
+                  "score": 0.013513513513513514,
+                  "id": "fb4777fef849a6d25c61",
+                  "location": null
+                },
+                {
+                  "rank": 24,
+                  "score": 0.013513513513513514,
+                  "id": "0f835a3d1e0f0fb060ca",
+                  "location": null
+                }
+              ]
+            },
+            "delivered": [
+              {
+                "document": "PEPSICO_2022_10K",
+                "page": 61
+              },
+              {
+                "document": "PEPSICO_2023Q1_EARNINGS",
+                "page": 3
+              }
+            ],
+            "before": 1155,
+            "after": 34,
+            "latencyMs": 565.47
+          }
+        ]
+      }
+    ],
+    "cohort": 99
+  },
+  "memory": {
+    "case": "09d3a939af199dd81ed7",
+    "views": [
+      {
+        "mode": "C0",
+        "budget": 1800,
+        "selected_ids": [
+          "6efa818030e92236cbf7",
+          "3c9525bb25963084b92a",
+          "e52162d4a1f5328846db"
+        ],
+        "injected_ids": [
+          "6efa818030e92236cbf7",
+          "3c9525bb25963084b92a"
+        ],
+        "raw_bytes": 1852,
+        "context_bytes": 1233,
+        "eligible_date": 2,
+        "decision_date_present": 2,
+        "pit_violations": 0,
+        "recalled_relevant": 1,
+        "injected_relevant": 0
+      },
+      {
+        "mode": "C1",
+        "budget": 1800,
+        "selected_ids": [
+          "6efa818030e92236cbf7",
+          "3c9525bb25963084b92a",
+          "e52162d4a1f5328846db"
+        ],
+        "injected_ids": [
+          "6efa818030e92236cbf7",
+          "3c9525bb25963084b92a",
+          "e52162d4a1f5328846db"
+        ],
+        "raw_bytes": 1852,
+        "context_bytes": 1157,
+        "eligible_date": 3,
+        "decision_date_present": 0,
+        "pit_violations": 0,
+        "recalled_relevant": 1,
+        "injected_relevant": 1
+      }
+    ]
+  },
+  "timeouts": [
+    {
+      "error_code": "timeout",
+      "charged_tokens": 9435,
+      "reservation_tokens": 9435,
+      "status": "failed",
+      "is_retry": 0,
+      "usage_known": 0
+    },
+    {
+      "error_code": "timeout",
+      "charged_tokens": 5067,
+      "reservation_tokens": 5067,
+      "status": "failed",
+      "is_retry": 0,
+      "usage_known": 0
+    }
+  ]
+}
