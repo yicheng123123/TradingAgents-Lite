@@ -16,13 +16,14 @@ function Study({ t, title, hypothesis, setup, baseline, method, result, reading,
       <Brief items={[[t('假设', 'Hypothesis'), hypothesis], [t('设置', 'Experiment Setup'), setup], [t('基线', 'Baseline'), baseline],
         [t('方法', 'Method'), method], [t('结果', 'Results'), result], [t('解释', 'Interpretation'), reading], [t('局限', 'Limitations'), limits]]}/>
     </details>
-    <div className="study-sources"><Source id={source} t={t}/><SourceLink url={repo + '/blob/f90cdaca4ebc66be0815f958deb0c46308ee9759/' + reproduction}>{t('复现入口', 'Reproduction')}</SourceLink></div>
+    <div className="study-sources"><Source id={source} t={t}/><SourceLink url={repo + '/blob/' + (source === 'retrieval_v8_public' ? archives.retrieval_v8.sourceCommit : 'f90cdaca4ebc66be0815f958deb0c46308ee9759') + '/' + reproduction}>{t('复现入口', 'Reproduction')}</SourceLink></div>
   </section>
 }
 
 export function Evaluation({ t, section }: { t: T; section: string }) {
   const memory = archives.memory
   const harness = archives.harness
+  const v8 = archives.retrieval_v8.public
   return <>
     <PageHeading title={t('实验评测', 'Evaluation')} description={t('以研究问题组织真实数字，结论与实验局限一起展示。', 'Published results organized by research question, with interpretation and limitations.')}>
       <Provenance synthetic={false} t={t}/>
@@ -45,15 +46,15 @@ export function Evaluation({ t, section }: { t: T; section: string }) {
       <Benchmark t={t} view="finance"/>
     </>}
     {section === 'retrieval' && <>
-      <Study t={t} title={t('多粒度候选和重排序能找回更多证据吗？', 'Do multi-granularity retrieval and reranking recover more evidence?')}
-        hypothesis={t('页级候选融合可补足被切碎的财务上下文。', 'Page-level fusion can recover fragmented financial context.')}
-        setup={t('99 道公开复评题；另有 49 道校准题用于配置选择。', '99 public re-evaluation questions; a separate 49-question calibration split.')}
-        baseline="V1/R3 39.90% · V6 59.09% Page Recall@5"
-        method="V7 · Chunk / Page / Table fusion + Qwen3-Reranker"
-        result="68.01% Page Recall@5 · 93.43% Candidate Oracle@5"
-        reading={t('公开点估计提高。Oracle 用 Gold 标签计算，代表可用候选覆盖的理论上限。', 'The public point estimate improved. The gold-label oracle represents the candidate pool’s theoretical ceiling.')}
-        limits={t('80% 目标未达到；V6–V7 配对区间跨零，公开题复用且没有独立泛化验证。', 'V7 missed the 80% goal. The paired V6–V7 interval crosses zero. The public questions were reused and independent generalization is unverified.')}
-        source="retrieval_v7_public" reproduction="benchmarks/retrieval/REPORT.md"/>
+      <Study t={t} title={t('金融微调能把更多支持页排进前五吗？', 'Does financial fine-tuning bring more supporting pages into the top five?')}
+        hypothesis={t('用相近但错误的报表页训练排序模型，可以提高支持页的排名。', 'Training against similar but incorrect filing pages can improve support-page ranking.')}
+        setup={t('99 道公开复评题，共用冻结候选池和评分。', '99 public questions replayed with the same frozen candidates and scoring.')}
+        baseline={"Qwen3-Reranker-0.6B · " + pct(v8.base["recall@5"], 2)}
+        method="Qwen3-Reranker-0.6B + Financial LoRA"
+        result={pct(v8.lora["recall@5"], 2) + " Page Recall@5 · " + pct(v8.candidateOracleAt5, 2) + " Candidate Oracle@5"}
+        reading={t('较初始检索基线累计提升 36.03 个百分点。两组共用原候选池，变化来自排序。', 'A 36.03-point gain over the initial retrieval baseline. The Base and LoRA runs share candidates, isolating the ranking change.')}
+        limits={t('公开题已用于历史复评，开发集参与模型选择。独立泛化尚待验证。', 'The public questions have prior use, and Pilot Development informed checkpoint selection. Independent generalization remains unverified.')}
+        source="retrieval_v8_public" reproduction="results/a1-v8-lora-reranker/COMMANDS.md"/>
       <Benchmark t={t} view="retrieval"/>
     </>}
     {section === 'decision' && <>

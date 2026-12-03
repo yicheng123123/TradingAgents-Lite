@@ -2,7 +2,7 @@
 
 These concise reports and aggregate summaries are the release reading path. The pinned originals retain their exact adjacent dependencies, traces and freezes.
 
-- [Public retrieval A1 V1–V7](retrieval/REPORT.md)
+- [Public retrieval A1 V1–V8](retrieval/REPORT.md)
 - [Episodic Memory V1–V2](memory/REPORT.md)
 - [Bounded Recovery and D2](harness/REPORT.md)
 - [FinanceBench Agentic QA](financebench/REPORT.md)

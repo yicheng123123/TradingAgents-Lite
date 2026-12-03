@@ -4,6 +4,8 @@ import { Context, Retrieval } from './labs'
 import { CaseSources, Comparison, EvidenceRows, StudyPicker } from './study'
 import { filedRows, localized, studies, type Study, type StudyId } from './studies'
 import { number } from './data'
+import { LoraComparison, LoraDevelopment, LoraTraining } from './lora-retrieval'
+import { RecallChart, recall } from './retrieval-chart'
 import { Brief, SectionNav, SourceLink } from './product-ui'
 import { Badge, Flow, PageHeading, Panel, Provenance, Source, Table } from './ui'
 
@@ -77,7 +79,7 @@ function FilingSearch({ t, study }: { t: T; study: Study }) {
 }
 
 export function RagExplorer({ t, section, caseId, select }: { t: T; section: string; caseId: StudyId; select: (id: StudyId) => void }) {
-  const v7 = archives.retrieval_v7
+  const v8 = archives.retrieval_v8
   const study = studies[caseId]
   return <>
     <PageHeading title={t('RAG 探索', 'RAG Explorer')} description={t('检索增强问答（RAG）先找外部证据，再用证据回答。这里以同一个真实财务问题走完流程。', 'Retrieval-augmented answers first look for evidence. Walk through the process with the same financial question.')}/>
@@ -102,11 +104,20 @@ export function RagExplorer({ t, section, caseId, select }: { t: T; section: str
         <Brief items={[
           [t('证据被截断', 'Why passages can fail'), t('财务指标、年份和单位可能被拆进不同片段，命中关键词仍会算错。', 'A metric, year and unit can land in different chunks, so a match can still yield a wrong calculation.')],
           [t('更完整的候选', 'Preserve candidate context'), t('把段落、页面和表格候选在页级合并，再按问题与页面的匹配度排序。', 'Combine chunk, page and table candidates at page level, then rank their correspondence to the question.')],
-          [t('观察到的效果', 'Observed outcome'), t('公开前五条页级召回 68.01%。标签辅助的候选上限 93.43%，最大差距仍在排序。', 'Public top-five page recall reached 68.01%. A 93.43% label-based ceiling leaves the larger gap in ranking.')],
+          [t('观察到的效果', 'Observed outcome'), t('在固定候选池里加入金融 LoRA 重排序，进一步提高正确证据页的排名。', 'Financial LoRA reranking moves more supporting pages to the top of the same candidate pool.')],
         ]}/>
-        <p className="callout">{t('公开复评 ', 'Public re-evaluation: ')}{pct(v7.public.recallAt5, 2)} · {t('独立校准分区 ', 'Separate calibration split: ')}{pct(v7.calibration.recallAt5, 2)}. {t('未达到 80% 研究目标；独立泛化尚未验证，默认检索配置保持原样。', 'The 80% goal was missed; independent generalization remains unverified and runtime defaults are unchanged.')}</p>
-        <details className="logical-map"><summary>{t('展开研究代号、排序协议和完整结果', 'Expand research IDs, ranking protocol and full results')}</summary><Retrieval t={t} view="history"/></details>
+        <p className="callout">{t('公开复评 ', 'Public re-evaluation: ')}{pct(v8.public.base["recall@5"], 2)} → {pct(v8.public.lora["recall@5"], 2)} · FinanceBench {v8.public.n} {t("题", "questions")}</p>
+        <RecallChart t={t}/>
+        <Flow nodes={[
+          t('初始基线', 'Initial baseline') + ' · ' + number(recall[0].value, 2) + '%',
+          t('财务混合检索', 'Financial hybrid retrieval') + ' · ' + number(recall.find(({ version }) => version === 'V6')!.value, 2) + '%',
+          t('多粒度页级重排', 'Multi-granularity page reranking') + ' · ' + pct(v8.public.base['recall@5'], 2),
+          t('金融 LoRA 重排', 'Financial LoRA reranking') + ' · ' + pct(v8.public.lora['recall@5'], 2),
+        ]}/>
+        <p>{recall.map(({ version, value }) => version + ' ' + number(value, 2) + '%').join(' · ')}</p>
+        <details className="logical-map"><summary>{t('早期检索协议与候选池分析', 'Earlier retrieval protocol and candidate analysis')}</summary><Retrieval t={t} view="history"/></details>
       </Panel>
+      <LoraTraining t={t}/><LoraComparison t={t}/><LoraDevelopment t={t}/>
     </>}
   </>
 }

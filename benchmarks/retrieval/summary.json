@@ -7,7 +7,8 @@
     "V3/S3": 53.54,
     "V4": 55.05,
     "V6": 59.09,
-    "V7": 68.01
+    "V7": 68.01,
+    "V8": 75.93
   },
   "target_v6": 70,
   "target_v7": 80,
@@ -27,7 +28,10 @@
       "p95_latency_seconds": 31.63,
       "delta_vs_r3_percentage_points": 28.11,
       "delta_vs_v6_percentage_points": 8.92,
-      "paired_vs_v6_company_cluster_95_ci_percentage_points": [-2.06, 19.33],
+      "paired_vs_v6_company_cluster_95_ci_percentage_points": [
+        -2.06,
+        19.33
+      ],
       "paired_vs_v6_questions": {
         "improved": 18,
         "regressed": 10,
@@ -57,5 +61,67 @@
       "Candidate Oracle is a label-dependent theoretical ceiling, not a deployable algorithm.",
       "The public result is below the 80% research target."
     ]
+  },
+  "v8": {
+    "source_commit": "4b0fd6d86ccda02f2281b38483646764c030ba36",
+    "archive_tag": "archive/a1-v8-lora-reranker",
+    "public_replay": {
+      "n": 99,
+      "base": {
+        "mrr@10": 0.5245590828924162,
+        "ndcg@10": 0.574034877937891,
+        "recall@1": 0.3282828282828283,
+        "recall@10": 0.7760942760942761,
+        "recall@3": 0.6212121212121212,
+        "recall@5": 0.68013468013468
+      },
+      "lora": {
+        "mrr@10": 0.6328924162257495,
+        "ndcg@10": 0.6755958623292779,
+        "recall@1": 0.4393939393939394,
+        "recall@10": 0.8653198653198654,
+        "recall@3": 0.6835016835016835,
+        "recall@5": 0.7592592592592593
+      },
+      "candidateOracleAt5": 0.9343434343434344,
+      "deltaUnrounded": 0.07912457912457913,
+      "pairedCi": [
+        0.01075268817204301,
+        0.16185897435897434
+      ],
+      "pairedCounts": {
+        "improved": 15,
+        "declined": 7,
+        "unchanged": 77
+      },
+      "matchedSupportPages": 115,
+      "baseMedianSupportRank": 3,
+      "loraMedianSupportRank": 2,
+      "forwardLatencyMs": {
+        "mean": 13521.472519141418,
+        "p50": 13092.91696500003,
+        "p95": 16196.191682100038
+      }
+    },
+    "pilot_development": {
+      "n": 50,
+      "baseRecallAt5": 0.49004761904761907,
+      "loraRecallAt5": 0.7990952380952381
+    },
+    "pilot_training": {
+      "parameters": 4587520,
+      "totalParameters": 600364032,
+      "queries": 200,
+      "pairs": 600,
+      "steps": 50,
+      "epochs": 1,
+      "optimizerStepSeconds": 763.725518,
+      "peakAllocatedBytes": 2638123008,
+      "peakReservedBytes": 2885681152
+    },
+    "runtime_default": false,
+    "display_delta_vs_v7_pp": 7.92,
+    "display_delta_vs_r3_pp": 36.03,
+    "research_status": "complete"
   }
 }

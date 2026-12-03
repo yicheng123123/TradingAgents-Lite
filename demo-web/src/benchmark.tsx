@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Bar, BarChart, CartesianGrid, Cell, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { archives, bp, number, pct, type T } from './data'
+import { LoraComparison, LoraDevelopment } from './lora-retrieval'
 import { profiles } from './execution'
 import { axis, Badge, Chart, Metric, Panel, Source, Table, tooltip } from './ui'
 
@@ -30,15 +31,16 @@ export function Benchmark({ t, view }: { t: T; view: 'finance' | 'retrieval' | '
   }
   const qaLabels=[t('仅模型','Model only'),t('固定检索','Fixed search'),t('按需检索','On-demand'),t('已知证据','Oracle')]
   const retrievalLabels=[t('基线','Baseline'),t('加权融合','Fusion'),t('统一重排','Rerank'),t('向量模型','Embeddings'),
-    t('财务重排','Finance'),t('多粒度检索','Multi-scale')]
+    t('财务重排','Finance'),t('多粒度检索','Multi-scale'),t('金融 LoRA','LoRA')]
   const decisionLabel=(arm:string) => profiles(t)[Number(arm.slice(1))] ?? arm
   const decisionTick=[t('规则','Rule'),t('基础','Basic'),t('固定检索','Fixed search'),t('历史经验','Memory'),t('条件辩论','Debate')]
   const tick=(arm:string) => view==='finance'?qaLabels[Number(arm.slice(-1))]:
-    view==='retrieval'?retrievalLabels[['V1/R3','V2','V3','V4','V6','V7'].indexOf(arm)]:decisionTick[Number(arm.slice(1))]
+    view==='retrieval'?retrievalLabels[['V1/R3','V2','V3','V4','V6','V7','V8'].indexOf(arm)]:decisionTick[Number(arm.slice(1))]
   const chartData = view === 'finance' ? archives.financebench.map((row) => ({ arm: row.arm, value: row.answer_correct / row.answer_total * 100 }))
     : view === 'retrieval' ? [
       ...Object.entries(archives.retrieval.recall_at_5_percent).map(([arm, value]) => ({ arm, value })),
       { arm: 'V7', value: archives.retrieval_v7.public.recallAt5 * 100 },
+      { arm: 'V8', value: archives.retrieval_v8.public.lora['recall@5'] * 100 },
     ] : chosen.groups.map((row) => ({ arm: row.arm, value: row[metric] == null ? null : row[metric] *
       (metric === 'meanAlpha' ? 10000 : ['direction', 'nonhold', 'completion'].includes(metric) ? 100 : 1) }))
   const chartLabel = view === 'finance' ? t('答案准确率 (%)', 'Answer accuracy (%)')
@@ -73,15 +75,7 @@ export function Benchmark({ t, view }: { t: T; view: 'finance' | 'retrieval' | '
           </ResponsiveContainer>
         </Chart>
       </Panel>
-      {view === 'retrieval' ? <Panel title={t('多粒度检索公开结果', 'Multi-scale public results')} note={t('Calibration 不进入此图或公开分母', 'Calibration is kept out of this chart and public denominator')}>
-        <div className="definition-list">
-          <Metric label="Page Recall@5" value={pct(retrievalV7.public.recallAt5, 2)} color="accent"/>
-          <Metric label="Candidate Oracle@5" value={pct(retrievalV7.public.candidateOracleAt5, 2)} note={t('标签依赖的理论上限', 'Label-dependent theoretical ceiling')}/>
-          <Metric label={t('文档召回@5', 'Document Recall@5')} value={pct(retrievalV7.public.documentRecallAt5, 2)}/>
-          <Metric label={t('Mean / P95 延迟', 'Mean / P95 latency')} value={number(retrievalV7.public.meanLatencyMs / 1000, 2) + ' / ' + number(retrievalV7.public.p95LatencyMs / 1000, 2) + ' s'}/>
-        </div>
-        <Source id="retrieval_v7_public" t={t}/>
-      </Panel> : view === 'finance' ? <Panel title={t('问答结论', 'Question answering findings')} note={t('固定与按需检索 · 各 99 题','Fixed vs. on-demand retrieval · 99 questions each')}>
+      {view === 'retrieval' ? <LoraComparison t={t}/> : view === 'finance' ? <Panel title={t('问答结论', 'Question answering findings')} note={t('固定与按需检索 · 各 99 题','Fixed vs. on-demand retrieval · 99 questions each')}>
         <div className="definition-list">
           <Metric label="Fixed RAG" value={pct(archives.financebench[1].answer_correct / archives.financebench[1].answer_total)} note="46 / 99"/>
           <Metric label="Agentic RAG" value={pct(archives.financebench[2].answer_correct / archives.financebench[2].answer_total)} note="68 / 99" color="accent"/>
@@ -109,6 +103,8 @@ export function Benchmark({ t, view }: { t: T; view: 'finance' | 'retrieval' | '
       <p className="muted fine">{t('页级召回是证据代理指标。问答内容公开，可能受预训练暴露影响；未解决评分由原实验中的独立 Codex 审核完成。', 'Page recall is an evidence proxy. The public questions may have been seen during pretraining. The original evaluation used independent Codex adjudication for unresolved scores.')}</p>
       <Source id="financebench" t={t}/>
     </Panel> : view === 'retrieval' ? <>
+      <LoraDevelopment t={t}/>
+      <details className="logical-map"><summary>{t('早期检索评测与配置', 'Earlier retrieval evaluations and configuration')}</summary>
       <div className="overview-grid">
         <Panel title={t('Calibration · 配置选择集', 'Calibration · configuration-selection split')}
           note={t('49 道题 · 与公开复评分开统计', '49 questions · reported separately from public re-evaluation')}>
@@ -133,7 +129,7 @@ export function Benchmark({ t, view }: { t: T; view: 'finance' | 'retrieval' | '
             <Metric label={t('池内排序损失', 'In-pool ranking loss')} value={number(retrievalOracleLoss, 2) + ' pp'}/>
             <Metric label={t('候选覆盖损失', 'Candidate coverage loss')} value={number(retrievalCoverageLoss, 2) + ' pp'}/>
           </div>
-          <p className="callout">{t('Candidate Oracle@5 依赖 Gold 标签，仅是离线理论上限，不是可部署算法。公开复评未达到 80% 研究目标。', 'Candidate Oracle@5 depends on Gold labels and is an offline ceiling, not a deployable method. Public re-evaluation fell short of the 80% research target.')}</p>
+          <p className="callout">{t('Candidate Oracle@5 用标签衡量固定候选池的理论上限。', 'Candidate Oracle@5 uses labels to measure the fixed candidate pool’s theoretical ceiling.')}</p>
           <Source id="retrieval_v7_public" t={t}/>
         </Panel>
       </div>
@@ -146,7 +142,7 @@ export function Benchmark({ t, view }: { t: T; view: 'finance' | 'retrieval' | '
         </div>
         <p className="callout">{t('多粒度检索是未微调的质量优先研究配置，默认运行配置保持原样。FinanceBench 公开题已在历史实验中重复使用；独立泛化验证尚未完成。', 'Multi-scale retrieval is an untuned research configuration; runtime defaults are unchanged. FinanceBench public questions have prior reuse; independent generalization validation is incomplete.')}</p>
         <Source id="retrieval_v7_freeze" t={t}/>
-      </Panel>
+      </Panel></details>
     </> : <>
       <Panel title={cohortNames[cohort] + t(' · 分组结果', ' · Arm statistics')}>
         <Table label={t('金融决策分组结果', 'Financial decision arm statistics')} headers={[t('组别', 'Arm'), t('完成', 'Completed'), 'Mean α (bp)', 'Median α (bp)', t('方向命中率', 'Direction accuracy'), 'Non-Hold', t('记账 Token', 'Charged tokens'), 'P95 (s)']}>
@@ -163,11 +159,11 @@ export function Benchmark({ t, view }: { t: T; view: 'finance' | 'retrieval' | '
         </Table>
       </Panel>
     </>}
-    <Panel title={t('结果边界', 'Evaluation limits')}>
+    <details className="logical-map"><summary>{t('指标与实验条件', 'Metrics and conditions')}</summary>
       {view === 'retrieval' ? <ul className="limitations">
-        <li>{t('公开 Page Recall@5 为 68.01%，未达到80%研究目标；Calibration 80.61% 单独报告。', 'Public Page Recall@5 was 68.01%, below the 80% research target; Calibration at 80.61% is reported separately.')}</li>
+        <li>{t('公开复评、Pilot 开发集和早期校准集分别统计。', 'Public replay, Pilot Development and earlier Calibration use separate splits.')}</li>
         <li>{t('该结果来自曾重复用于历史复评的公开数据，不能作为独立泛化结果。', 'The study uses public data previously reused in historical re-evaluations, so it is not independent generalization evidence.')}</li>
-        <li>{t('多粒度检索延迟较高，归档未做微调。', 'The multi-scale method is slower. The archived run used no fine-tuning.')}</li>
+        <li>{t('金融 LoRA 是基于固定候选池的排序实验。', 'Financial LoRA measures reranking over frozen candidates.')}</li>
         <li>{t('FinanceBench 46.5%→68.7% 是此前的问答准确率结果，与页级证据召回使用不同评测口径。', 'FinanceBench 46.5%→68.7% is an earlier QA accuracy result, measured separately from page-level recall.')}</li>
       </ul> : <ul className="limitations">
         <li>{t('历史财务重排达到 59.09%，多粒度方案达到 68.01%。金融决策采用固定查询，问答实验独立评估按需追加检索。', 'Financial reranking reached 59.09%; multi-scale retrieval reached 68.01%. Financial decisions use fixed queries, while on-demand searches were evaluated separately for QA.')}</li>
@@ -175,6 +171,6 @@ export function Benchmark({ t, view }: { t: T; view: 'finance' | 'retrieval' | '
         <li>{t('Development 有两次未重试的真实 API 超时。完整 80 题包含 20 道用于配置选择的 Pilot 题。', 'Development includes two terminal API timeouts. Its 80 tasks include the 20 used for Pilot selection.')}</li>
         <li>{t('留出集的检索配置增量区间跨零。实际投资表现未做验证，引用合法性只反映审计约束。', 'The Holdout interval crosses zero. Live investment performance was not measured. Citation validity checks audit constraints.')}</li>
       </ul>}
-    </Panel>
+    </details>
   </>
 }

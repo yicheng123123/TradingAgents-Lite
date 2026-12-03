@@ -129,3 +129,9 @@ H1 default; H2 research. RAG increment not established.
 ## Archived branch tips
 
 The [remote branch archive register](archive/experiment-branches.md) lists every former experiment branch, its annotated tag, full SHA and exact reproduction entry. The original frozen reports and adjacent artifacts above remain available by SHA and through their archive tag histories.
+
+## A1 V8 · Financial LoRA reranker
+
+Final public result of 75.93% Page Recall@5 on 99 FinanceBench questions, with 93.43% Candidate Oracle@5. Pilot Development and the public replay use separate splits. Retrieval research is complete.
+
+[Archive tag](https://github.com/yicheng123123/TradingAgents-Lite/tree/archive/a1-v8-lora-reranker) · [Frozen commit](https://github.com/yicheng123123/TradingAgents-Lite/commit/4b0fd6d86ccda02f2281b38483646764c030ba36) · [Final report](https://github.com/yicheng123123/TradingAgents-Lite/blob/4b0fd6d86ccda02f2281b38483646764c030ba36/results/a1-v8-lora-reranker/REPORT.md) · [Reproduction](https://github.com/yicheng123123/TradingAgents-Lite/blob/4b0fd6d86ccda02f2281b38483646764c030ba36/results/a1-v8-lora-reranker/COMMANDS.md)

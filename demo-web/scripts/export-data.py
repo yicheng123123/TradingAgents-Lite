@@ -11,6 +11,7 @@ MANIFEST = ROOT / "demo-web/DATA-SOURCES.json"
 RELEASE = "3590531e36be1ed59195490f895267f11cc57782"
 FINAL = "d87f0f88912858c904779e5f4ed1645ec2daba94"
 V7 = "3c9b9f26db28a92e35a6e2ac7bcaf92e99caf64c"
+V8 = "4b0fd6d86ccda02f2281b38483646764c030ba36"
 V6 = "1b2eab0486e8faa114779f4e06febf04e832e8f0"
 URL = "https://github.com/yicheng123123/TradingAgents-Lite/blob"
 sources = {}
@@ -107,6 +108,58 @@ def v7_retrieval(r3_recall_at_5):
     }
 
 
+def v8_retrieval():
+    def archive(key, filename, definition, split):
+        return json.loads(source(key, f"results/a1-v8-lora-reranker/{filename}", definition,
+                                 commit=V8, evidence_type="real_aggregate_json", dataset_split=split))
+
+    replay = archive("retrieval_v8_public", "public-replay-results.json",
+                     "99-question public replay on frozen V7 candidates. Page Recall@k, paired company bootstrap and reranker-only latency.",
+                     "public_test")
+    dev = archive("retrieval_v8_pilot_dev", "pilot-results.json",
+                  "50 Pilot Development queries used for checkpoint acceptance. Support-page Recall@5; reported separately from FinanceBench.",
+                  "pilot_development")
+    profile = archive("retrieval_v8_resources", "resource-profile.json",
+                      "Trainable and total parameter counts and logged Pilot optimizer time.",
+                      "pilot_train")
+    negatives = archive("retrieval_v8_negatives", "pilot-hard-negatives.json",
+                        "Screened Pilot hard-negative categories and training pair counts.", "pilot_train")
+    training = replay["pilot_training"]
+    paired = replay["paired_recall_at_5"]
+    counts = {key: paired[key] for key in ("improved", "declined", "unchanged")}
+    baseline, tuned = (replay[arm]["page"] for arm in ("base_v7", "pilot_lora"))
+    assert replay["denominator"] == sum(counts.values()) == 99
+    assert replay["base_v7"]["candidate_oracle_at_5"] == replay["pilot_lora"]["candidate_oracle_at_5"]
+    assert sum(negatives["negative_counts"].values()) == training["training_pairs"]
+    return {
+        "sourceCommit": V8,
+        "public": {
+            "n": replay["denominator"], "base": baseline, "lora": tuned,
+            "candidateOracleAt5": replay["pilot_lora"]["candidate_oracle_at_5"],
+            "deltaUnrounded": paired["mean_delta"],
+            "pairedCi": paired["company_cluster_bootstrap_95_ci"]["ci_95"],
+            "pairedCounts": counts,
+            "matchedSupportPages": replay["pilot_lora"]["rank_migration"]["matched"],
+            "baseMedianSupportRank": replay["base_v7"]["rank_migration"]["median_after"],
+            "loraMedianSupportRank": replay["pilot_lora"]["rank_migration"]["median_after"],
+            "forwardLatencyMs": replay["pilot_lora"]["latency"]["reranker_ms"],
+        },
+        "pilotDev": {
+            "n": dev["dev_count"],
+            "baseRecallAt5": dev["base"]["support_page_recall_at_5"],
+            "loraRecallAt5": dev["pilot_lora"]["support_page_recall_at_5"],
+        },
+        "training": {
+            "parameters": profile["trainable_parameters"], "totalParameters": profile["total_parameters"],
+            "queries": training["train_queries"], "pairs": training["training_pairs"],
+            "steps": training["optimizer_steps"], "epochs": training["epochs"],
+            "optimizerStepSeconds": profile["one_epoch_training_step_seconds_sum"],
+            "peakAllocatedBytes": training["peak_training_allocated_bytes"],
+            "peakReservedBytes": training["peak_training_reserved_bytes"],
+        },
+    }
+
+
 def financial_groups(groups, layout):
     if layout == "pilot":
         fields = ("n", "ok", "future_evidence_violations", "total_tokens", "mean_tokens", "latency_p95_seconds")
@@ -177,7 +230,7 @@ def exports():
         "sources": sources,
         "financebench": [{"arm": arm} | {k: finance["results"][arm][k] for k in finance_keys}
                          for arm in finance["arms"]],
-        "retrieval": retrieval, "retrieval_v7": retrieval_v7,
+        "retrieval": retrieval, "retrieval_v7": retrieval_v7, "retrieval_v8": v8_retrieval(),
         "memory": memory, "harness": harness, "timeouts": timeouts,
         "decision": {
             "pilot": {"groups": financial_groups(pilot["groups"], "pilot"), "pairs": pairwise(pilot["pairs"]),
@@ -205,6 +258,7 @@ def manifest(content):
         artifact("demo-web/src/data/archives.json", "archived_aggregates",
                  ("financebench", "retrieval", "retrieval_v6_public", "retrieval_v7_public", "retrieval_v7_calibration",
                   "retrieval_v7_company_holdout", "retrieval_v7_candidate_coverage", "retrieval_v7_freeze",
+                  "retrieval_v8_public", "retrieval_v8_pilot_dev", "retrieval_v8_resources", "retrieval_v8_negatives",
                   "memory", "harness", "pilot", "development", "holdout", "timeouts", "resume"),
                  content.encode("utf-8")),
         artifact("demo-web/src/data/mock.json", "synthetic_mock_outputs", ("mock", "context", "debate")),

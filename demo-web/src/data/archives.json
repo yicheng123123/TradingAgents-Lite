@@ -219,6 +219,46 @@
       "sha256": "7f6112552deceb8088192b189c6f62dfe84cac3e710b2bffe3c7a2a79c9c2fe0",
       "definition": "Conservative reservation formula and atomic local ledger.",
       "url": "https://github.com/yicheng123123/TradingAgents-Lite/blob/3590531e36be1ed59195490f895267f11cc57782/tradingagents_lite/token_budget.py"
+    },
+    "retrieval_v8_public": {
+      "type": "real_aggregate_json",
+      "data_type": "real_aggregate_json",
+      "dataset_split": "public_test",
+      "commit": "4b0fd6d86ccda02f2281b38483646764c030ba36",
+      "path": "results/a1-v8-lora-reranker/public-replay-results.json",
+      "sha256": "fee9ff6717f326c892ce84fc0456d6cf18229885a0142994ff33305c29829939",
+      "definition": "99-question public replay on frozen V7 candidates. Page Recall@k, paired company bootstrap and reranker-only latency.",
+      "url": "https://github.com/yicheng123123/TradingAgents-Lite/blob/4b0fd6d86ccda02f2281b38483646764c030ba36/results/a1-v8-lora-reranker/public-replay-results.json"
+    },
+    "retrieval_v8_pilot_dev": {
+      "type": "real_aggregate_json",
+      "data_type": "real_aggregate_json",
+      "dataset_split": "pilot_development",
+      "commit": "4b0fd6d86ccda02f2281b38483646764c030ba36",
+      "path": "results/a1-v8-lora-reranker/pilot-results.json",
+      "sha256": "dec92c9c95179c254a2b1179bb5431be19ce50a9cc0cc823a0491d9ad580474e",
+      "definition": "50 Pilot Development queries used for checkpoint acceptance. Support-page Recall@5; reported separately from FinanceBench.",
+      "url": "https://github.com/yicheng123123/TradingAgents-Lite/blob/4b0fd6d86ccda02f2281b38483646764c030ba36/results/a1-v8-lora-reranker/pilot-results.json"
+    },
+    "retrieval_v8_resources": {
+      "type": "real_aggregate_json",
+      "data_type": "real_aggregate_json",
+      "dataset_split": "pilot_train",
+      "commit": "4b0fd6d86ccda02f2281b38483646764c030ba36",
+      "path": "results/a1-v8-lora-reranker/resource-profile.json",
+      "sha256": "0d33b9bbded75649e306422b31c44b966d09072c2ac6281e066c1378e7110a69",
+      "definition": "Trainable and total parameter counts and logged Pilot optimizer time.",
+      "url": "https://github.com/yicheng123123/TradingAgents-Lite/blob/4b0fd6d86ccda02f2281b38483646764c030ba36/results/a1-v8-lora-reranker/resource-profile.json"
+    },
+    "retrieval_v8_negatives": {
+      "type": "real_aggregate_json",
+      "data_type": "real_aggregate_json",
+      "dataset_split": "pilot_train",
+      "commit": "4b0fd6d86ccda02f2281b38483646764c030ba36",
+      "path": "results/a1-v8-lora-reranker/pilot-hard-negatives.json",
+      "sha256": "93779f42ff88097ce103258632fbea32fe6cf656a64d3860991a468c67557d3a",
+      "definition": "Screened Pilot hard-negative categories and training pair counts.",
+      "url": "https://github.com/yicheng123123/TradingAgents-Lite/blob/4b0fd6d86ccda02f2281b38483646764c030ba36/results/a1-v8-lora-reranker/pilot-hard-negatives.json"
     }
   },
   "financebench": [
@@ -336,6 +376,63 @@
       "publicDatasetPreviouslyReused": true,
       "realGlmRequests": 0,
       "realGlmTokens": 0
+    }
+  },
+  "retrieval_v8": {
+    "sourceCommit": "4b0fd6d86ccda02f2281b38483646764c030ba36",
+    "public": {
+      "n": 99,
+      "base": {
+        "mrr@10": 0.5245590828924162,
+        "ndcg@10": 0.574034877937891,
+        "recall@1": 0.3282828282828283,
+        "recall@10": 0.7760942760942761,
+        "recall@3": 0.6212121212121212,
+        "recall@5": 0.68013468013468
+      },
+      "lora": {
+        "mrr@10": 0.6328924162257495,
+        "ndcg@10": 0.6755958623292779,
+        "recall@1": 0.4393939393939394,
+        "recall@10": 0.8653198653198654,
+        "recall@3": 0.6835016835016835,
+        "recall@5": 0.7592592592592593
+      },
+      "candidateOracleAt5": 0.9343434343434344,
+      "deltaUnrounded": 0.07912457912457913,
+      "pairedCi": [
+        0.01075268817204301,
+        0.16185897435897434
+      ],
+      "pairedCounts": {
+        "improved": 15,
+        "declined": 7,
+        "unchanged": 77
+      },
+      "matchedSupportPages": 115,
+      "baseMedianSupportRank": 3,
+      "loraMedianSupportRank": 2,
+      "forwardLatencyMs": {
+        "mean": 13521.472519141418,
+        "p50": 13092.91696500003,
+        "p95": 16196.191682100038
+      }
+    },
+    "pilotDev": {
+      "n": 50,
+      "baseRecallAt5": 0.49004761904761907,
+      "loraRecallAt5": 0.7990952380952381
+    },
+    "training": {
+      "parameters": 4587520,
+      "totalParameters": 600364032,
+      "queries": 200,
+      "pairs": 600,
+      "steps": 50,
+      "epochs": 1,
+      "optimizerStepSeconds": 763.725518,
+      "peakAllocatedBytes": 2638123008,
+      "peakReservedBytes": 2885681152
     }
   },
   "memory": {

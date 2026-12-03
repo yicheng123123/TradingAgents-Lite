@@ -66,7 +66,7 @@ export function Retrieval({ t, view = 'pipeline' }: { t: T; view?: 'pipeline' | 
         <Panel title={t('真实公开复评 · Recall@5', 'Archived public Recall@5')} note={t('FinanceBench 99 题 · 页级命中代理', '99 FinanceBench items · page-level proxy')}
           action={<Provenance synthetic={false} t={t}/>}>
           <RecallChart t={t}/><div className="metric-strip">{recall.map((row) => <Metric key={row.version} label={row.version} value={number(row.value, 2) + '%'}/>)}</div>
-          <p className="callout">{t('V7 在 99 道公开题达到 68.01%，未达到 80% 研究目标。Calibration 的 80.61% 单独统计。V7 不替换默认配置：H1 仍为默认候选，H2 仍使用 V3/S3。', 'V7 reached 68.01% on 99 public questions, below its 80% research target. The 80.61% Calibration score is reported separately. V7 does not replace runtime profiles: H1 remains the default candidate and H2 still uses V3/S3.')}</p>
+          <p className="callout">{t('曲线汇总使用相同 99 道公开题的排序结果。V5 和 V5.1 评测上下文送达，因此没有额外的页级排名点。', 'The curve tracks ranking results on the same 99 public questions. V5 and V5.1 studied context delivery, so they add no page-ranking point.')}</p>
           <Source id="retrieval_v7_public" t={t}/>
           <Source id="retrieval" t={t}/>
         </Panel>

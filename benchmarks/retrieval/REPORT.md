@@ -1,8 +1,8 @@
 # Public FinanceBench Retrieval
 
-## V1–V7 public re-evaluation
+## V1–V8 public re-evaluation
 
-The highest recorded result is **68.01% Page Recall@5** from A1-V7, on the same 99-question public FinanceBench retrieval set used in previous re-evaluations.
+The final retrieval research result is **75.93% Page Recall@5** from the financial LoRA reranker, on the same 99-question public FinanceBench set used in earlier re-evaluations.
 
 | Version | Page Recall@5 | Status |
 |---|---:|---|
@@ -11,7 +11,8 @@ The highest recorded result is **68.01% Page Recall@5** from A1-V7, on the same 
 | V3 / S3 | 53.54% | H2 retrieval remains based on this configuration |
 | V4 / E3 | 55.05% | Embedding comparison |
 | V6 | 59.09% | Historical research result |
-| V7 | **68.01%** | Unfine-tuned page-ranking research configuration |
+| V7 | 68.01% | Multi-granularity page ranking |
+| V8 | **75.93%** | Financial hard-negative LoRA on the frozen V7 candidate pool |
 
 V7 improved by **28.11 percentage points** over R3 and **8.92 points** over V6. Its company-cluster paired 95% interval against V6 is **[−2.06, +19.33] points**, which includes zero; 18 questions improved, 10 regressed and 71 tied. Recall@1/3/10 were 32.83% / 62.12% / 77.61%. Document Recall@5 was 95.96%.
 
@@ -38,4 +39,25 @@ V5 and V5.1 used S3 candidates to study context delivery and financial-row prese
 - [Candidate coverage](https://github.com/yicheng123123/TradingAgents-Lite/blob/3c9b9f26db28a92e35a6e2ac7bcaf92e99caf64c/results/a1-v7-page-ranking/candidate-coverage.json)
 - [Reproduction commands](https://github.com/yicheng123123/TradingAgents-Lite/blob/3c9b9f26db28a92e35a6e2ac7bcaf92e99caf64c/results/a1-v7-page-ranking/COMMANDS.md)
 
-The full source, freeze, test record and local experiment artifacts are retained at the fixed V7 commit. No real GLM request or GLM token was used. Private Test and V3 Holdout were not accessed. No reranker training or independent generalization evaluation has been completed.
+The full source, freeze, test record and local experiment artifacts are retained at the fixed V7 commit. No real GLM request or GLM token was used. Private Test and V3 Holdout were not accessed. V7 used its original untuned reranker. The independent generalization evaluation remains unrun.
+
+## V8 financial LoRA
+
+The finished Pilot used 200 train queries and 600 pairs, one epoch and 50 optimizer steps. LoRA trained 4,587,520 of 600,364,032 parameters (0.7641%). The GPU step log totals 763.73 seconds on an RTX 4060 Laptop GPU with peak allocated/reserved memory of 2.64/2.89 GB.
+
+Each pair uses a support page verified against its source filing and a high-ranked non-support page. Screening excludes alternate support, partial support and unreliable text. The loss averages softplus(score_negative − score_positive) within each query and then across queries.
+
+| Page ranking metric | Base | Financial LoRA |
+|---|---:|---:|
+| Recall@1 | 32.83% | 43.94% |
+| Recall@3 | 62.12% | 68.35% |
+| Recall@5 | 68.01% | 75.93% |
+| Recall@10 | 77.61% | 86.53% |
+| MRR@10 | 0.5246 | 0.6329 |
+| Candidate Oracle@5 | 93.43% | 93.43% |
+
+The displayed Recall@5 values differ by 7.92 percentage points. The unrounded mean paired difference rounds to 7.91 points, with a company-clustered 95% CI of [+1.08, +16.19] points. Across 99 questions, 15 improved, 7 declined and 77 tied. The improvement over V1/R3 is 36.03 points. V8 model forward latency is 13.52 s mean and 16.20 s P95, excluding tokenization, retrieval and input assembly.
+
+The 50-question Pilot Development split went from 49.00% to 79.91% support-page Recall@5 and informed checkpoint acceptance. The final public replay used frozen candidates and a single frozen prediction run. The planned independent test and larger training run were closed at Pilot scale. V8 remains a research configuration.
+
+[Final report](https://github.com/yicheng123123/TradingAgents-Lite/blob/4b0fd6d86ccda02f2281b38483646764c030ba36/results/a1-v8-lora-reranker/REPORT.md) · [Independent scores](https://github.com/yicheng123123/TradingAgents-Lite/blob/4b0fd6d86ccda02f2281b38483646764c030ba36/results/a1-v8-lora-reranker/public-replay-results.json) · [Freeze](https://github.com/yicheng123123/TradingAgents-Lite/blob/4b0fd6d86ccda02f2281b38483646764c030ba36/results/a1-v8-lora-reranker/freeze.json) · [Reproduction](https://github.com/yicheng123123/TradingAgents-Lite/blob/4b0fd6d86ccda02f2281b38483646764c030ba36/results/a1-v8-lora-reranker/COMMANDS.md)

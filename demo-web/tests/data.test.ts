@@ -49,10 +49,27 @@ describe('published metrics', () => {
     expect(archives.sources.retrieval_v7_public.data_type).toBe('real_aggregate_json')
     expect(archives.sources.retrieval_v7_public.commit).toBe(v7.sourceCommit)
     expect(archives.sources.retrieval_v6_public.commit).toBe('1b2eab0486e8faa114779f4e06febf04e832e8f0')
-    const retrievalTalk = interview.find((step) => step.page === 'rag-explorer')!
-    expect(retrievalTalk.zh).toContain('68.01%')
-    expect(retrievalTalk.zh).toContain('93.43%')
-    expect(retrievalTalk.zh).toContain('没有替代默认运行时检索器')
+  })
+  test('V8 uses the frozen public candidate pool and reports Pilot Development separately', () => {
+    const v8 = archives.retrieval_v8
+    expect(v8.public.n).toBe(99)
+    expect(v8.public.base['recall@5']).toBe(archives.retrieval_v7.public.recallAt5)
+    expect(v8.public.lora['recall@5']).toBeCloseTo(.7593, 4)
+    expect(v8.public.candidateOracleAt5).toBe(archives.retrieval_v7.public.candidateOracleAt5)
+    expect(v8.public.pairedCounts).toEqual({ improved: 15, declined: 7, unchanged: 77 })
+    expect(v8.pilotDev.n).toBe(50)
+    expect(v8.pilotDev.baseRecallAt5).toBeCloseTo(.49, 4)
+    expect(v8.pilotDev.loraRecallAt5).toBeCloseTo(.7991, 4)
+    expect(v8.training.parameters).toBe(4587520)
+    expect(v8.training.pairs).toBe(600)
+    expect(archives.sources.retrieval_v8_public.commit).toBe(v8.sourceCommit)
+    expect(archives.sources.retrieval_v8_pilot_dev.dataset_split).toBe('pilot_development')
+    const step = interview.find((step) => step.page === 'rag-explorer')!
+    expect(step.section).toBe('optimization')
+    for (const lang of [step.zh, step.en]) {
+      expect(lang).toContain('75.93%')
+      expect(lang).toContain('93.43%')
+    }
   })
 })
 describe('replays', () => {

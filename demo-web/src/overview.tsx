@@ -5,14 +5,14 @@ import { href } from './routes'
 import { Source } from './ui'
 
 export function Overview({ t, begin }: { t: T; begin: () => void }) {
-  const { financebench, harness, decision, retrieval_v7: v7 } = archives
+  const { financebench, harness, decision, retrieval_v8: v8 } = archives
   const total = decision.holdout.groups.reduce((n, row) => n + row.planned, 0)
   const completed = decision.holdout.groups.reduce((n, row) => n + row.completed, 0)
   const results: { label: string; value: string; note: string; source: SourceKey; path: string }[] = [
     { label: t('金融问答', 'Financial answers'), value: pct(financebench[1].answer_correct / financebench[1].answer_total) + ' → ' + pct(financebench[2].answer_correct / financebench[2].answer_total),
       note: t('允许 Agent 按需追加检索后，回答正确的比例提高。', 'More answers were correct when the agent could retrieve evidence as needed.'), source: 'financebench', path: 'qa' },
-    { label: t('证据进入前五', 'Evidence in the top five'), value: number(archives.retrieval.recall_at_5_percent['V1/R3'], 2) + '% → ' + pct(v7.public.recallAt5, 2),
-      note: t('在公开复评中，前五条检索结果覆盖了更多正确的证据页。', 'The top five results recovered more relevant pages in the public re-evaluation.'), source: 'retrieval_v7_public', path: 'retrieval' },
+    { label: t('证据页 Recall@5', 'Evidence Page Recall@5'), value: number(archives.retrieval.recall_at_5_percent['V1/R3'], 2) + '% → ' + pct(v8.public.lora['recall@5'], 2),
+      note: t('多粒度检索与金融 LoRA 重排序累计提高 36.03 个百分点。', 'Multi-granularity search and financial LoRA reranking improved recall by 36.03 points.'), source: 'retrieval_v8_public', path: 'retrieval' },
     { label: t('故障下完成任务', 'Completion under faults'), value: pct(harness.fault_success_F0[0] / harness.fault_success_F0[1]) + ' → ' + pct(harness.fault_success_F1[0] / harness.fault_success_F1[1]),
       note: t('在离线故障注入中，有界恢复帮助更多任务完成。', 'Bounded recovery completed more cases in offline fault injection.'), source: 'harness', path: 'reliability' },
     { label: t('最终留出集', 'Final holdout'), value: completed + '/' + total,
