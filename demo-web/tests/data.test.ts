@@ -1,5 +1,9 @@
 import { describe, expect, test } from 'vitest'
 import { archives, bp, mock, replayFor } from '../src/data'
+import { resolveRoute } from '../src/routes'
+import { replayReducer } from '../src/replay'
+import { filedRows, researchSource, scoresUrl, studies } from '../src/studies'
+import { faults, record } from '../src/execution'
 import { interview } from '../src/interview'
 import { candidates, d2Gate, rankedCandidates, rankMemory } from '../src/models'
 
@@ -44,7 +48,7 @@ describe('published metrics', () => {
     expect(archives.sources.retrieval_v7_public.data_type).toBe('real_aggregate_json')
     expect(archives.sources.retrieval_v7_public.commit).toBe(v7.sourceCommit)
     expect(archives.sources.retrieval_v6_public.commit).toBe('1b2eab0486e8faa114779f4e06febf04e832e8f0')
-    const retrievalTalk = interview.find((step) => step.route === 'retrieval')!
+    const retrievalTalk = interview.find((step) => step.page === 'rag-explorer')!
     expect(retrievalTalk.zh).toContain('68.01%')
     expect(retrievalTalk.zh).toContain('93.43%')
     expect(retrievalTalk.zh).toContain('没有替代默认运行时检索器')
@@ -102,4 +106,57 @@ test('context excerpts preserve ordered source spans and document units', () => 
     expect(option.excerpt).toContain('2024')
     for (const [begin, end] of option.offsets) expect(option.excerpt).toContain(fixture.text.slice(begin, end))
   }
+})
+
+test('legacy deep links keep their intended destination', () => {
+  expect(resolveRoute('#/trace')).toEqual({ page: 'agent-playground', section: 'trace' })
+  expect(resolveRoute('#/context')).toEqual({ page: 'rag-explorer', section: 'context' })
+  expect(resolveRoute('#/benchmark')).toEqual({ page: 'evaluation', section: 'retrieval' })
+  expect(resolveRoute('#/evaluation/unknown')).toEqual({ page: 'evaluation', section: 'qa' })
+  expect(interview.map((step) => step.duration)).toEqual([30, 90, 60, 60, 60])
+})
+test('replay ignores parked ticks and changes cases without mixing state', () => {
+  const initial = { scenario: 'basic' as const, step: 0, playing: false, selected: 0, inspecting: false }
+  expect(replayReducer(initial, { type: 'tick', length: 2 })).toBe(initial)
+  const playing = replayReducer(initial, { type: 'run', length: 2 })
+  const advanced = replayReducer(playing, { type: 'tick', length: 2 })
+  expect(advanced.step).toBe(1)
+  const inspected = replayReducer(advanced, { type: 'inspect', index: 0 })
+  const terminal = replayReducer(inspected, { type: 'tick', length: 2 })
+  expect(terminal).toMatchObject({ step: 2, selected: 0, playing: false })
+  expect(replayReducer(terminal, { type: 'case', scenario: 'pit' })).toEqual({ ...initial, scenario: 'pit' })
+})
+
+test('selected public cases preserve score provenance and SEC calculation inputs', () => {
+  expect(researchSource.scoreSha256).toMatch(/^[a-f0-9]{64}$/)
+  expect(scoresUrl).toContain('c52b494a0954e22b20f4d28ad2ef71160ecaf761')
+  expect(filedRows(studies.nike, true).map((row) => row.value)).toEqual([5841, 564, -7447])
+  const [revenue, profit, depreciation] = filedRows(studies.pepsico, true)
+  expect(100 * (profit.value + depreciation.value) / revenue.value).toBeCloseTo(16.5, 1)
+  expect(studies.nike.results.map((score) => score.final_verdict)).toEqual(['correct', 'incorrect', 'correct'])
+  expect(studies.pepsico.results.map((score) => score.evidence_page_hits)).toEqual([0, 1, 2])
+})
+
+test('NVIDIA case only uses packet sources available by the archived cutoff', () => {
+  expect(record.decision.task.symbol).toBe('NVDA')
+  expect(record.decision.runs.map((r)=>r.action)).toEqual(['sell','sell','sell','sell','hold'])
+  expect(record.decision.runs.map((r)=>r.memory_ids.length)).toEqual([0,0,0,1,1])
+  expect(record.decision.runs[4].debate_trace[0].triggered).toBe(false)
+  expect(record.decision.filings.every((f)=>Date.parse(f.eligibleAt)<=Date.parse(record.decision.cutoff))).toBe(true)
+})
+test('PepsiCo archive preserves both abstentions and actual round-by-round delivery', () => {
+  const [basic,fixed,agentic]=record.qa.arms
+  expect([basic.answerStatus,fixed.answerStatus,agentic.answerStatus]).toEqual(['abstained','abstained','answered'])
+  expect([basic.evidence_page_hits,fixed.evidence_page_hits,agentic.evidence_page_hits]).toEqual([0,1,2])
+  expect(agentic.rounds.map((r)=>r.delivered.find((row)=>row.document==='PEPSICO_2022_10K')?.page)).toEqual([63,61])
+  expect(fixed.rounds.every((r)=>r.query===null)).toBe(true)
+  expect(agentic.rounds.every((r)=>r.after<r.before)).toBe(true)
+})
+test('Python fixture retains charged reservations for unknown timeout usage', () => {
+  const detail=faults.tests.find((f)=>f.id==='timeout')!.detail
+  expect([faults.realRequests,faults.realTokens]).toEqual([0,0])
+  expect(detail.retries).toBe(0)
+  expect(detail.usage_unknown).toBe(true)
+  expect(detail.charged_tokens).toBe(detail.reserved_tokens)
+  expect(record.timeouts.map((item)=>item.charged_tokens)).toEqual([9435,5067])
 })

@@ -1,9 +1,8 @@
-export const interview = [
-  { route: 'overview', duration: 40, zh: '介绍 PIT 研究流程，指出公开基准的分母与离线消融。说明 H1 是默认候选。', en: 'Introduce the PIT workflow, public benchmark denominators and offline ablations. Point out H1 as the default candidate.' },
-  { route: 'research', duration: 45, zh: '运行基础 Agent，暂停并步进一次。切到轨迹查看 Analyst、工具、Trader、Verifier 和风险门。', en: 'Run Basic, pause and step once. Open Trace to show Analyst, the tool loop, Trader, Verifier and the risk gate.' },
-  { route: 'retrieval', duration: 45, zh: '早期系统以 Chunk 为单位检索，但金融财报中的指标、年份、数值和单位可能被切分到不同片段。通过多粒度索引、页级候选融合及更强的 Qwen3-Reranker，最高公开 Page Recall@5 从39.90%提升至68.01%。进一步分析发现候选池 Oracle 已达到93.43%，剩余误差主要来自排序阶段。V7 是研究配置，没有替代默认运行时检索器；公开题已有历史复评，独立泛化验证尚未完成。', en: 'Early retrieval operated on chunks, which can separate a financial metric from its year, value or unit. Multi-granularity indexing, page-level candidate fusion and a stronger Qwen3-Reranker raised the best public Page Recall@5 from 39.90% to 68.01%. Candidate Oracle reached 93.43%, leaving most remaining loss in ranking. V7 is a research configuration and has not replaced the runtime default. The public questions were reused in prior evaluations; independent generalization validation is incomplete.' },
-  { route: 'context', duration: 40, zh: '选择财务查询，对照原文与摘要。指出年份、单位、数值和省略区段，预算以 UTF-8 字节计。', en: 'Select a financial query and compare the source and excerpt. Point out years, units, values and omission markers. The budget uses UTF-8 bytes.' },
-  { route: 'memory', duration: 45, zh: '调整 Memory 排名权重，打开条件辩论并改变证据数量或预算。说明两个模块的离线收益与真实 Pilot 限制。', en: 'Change Memory weights, then open Debate and vary the evidence or budget. Explain the offline findings and Pilot limitations.' },
-  { route: 'harness', duration: 45, zh: '选择 Provider Timeout 并逐步查看。真实的两笔用量未知，保守记账后跳过失败终态，恢复未执行任务。', en: 'Step through Provider Timeout. Actual usage is unknown for both historical requests. Resume skips terminal failures after reconciliation.' },
-  { route: 'benchmark', duration: 40, zh: '比较 H1 与 H2 的 Alpha、区间和成本。最终区间跨零，H1 保留为默认候选。', en: 'Compare H1 and H2 Alpha, interval and cost. The final interval crosses zero, and H1 remains the default candidate.' },
-] as const
+import type { Destination } from './routes'
+export const interview: (Destination & { duration: number; zh: string; en: string })[] = [
+  { page: 'overview', duration: 30, zh: '从英伟达的数据中心增长进入真实历史运行。', en: 'Open the recorded NVIDIA research task and read the data center question.' },
+  { page: 'agent-playground', section: 'report', duration: 90, zh: '先读财报结论，点击研究阶段，再查看财报证据和同题评分。', en: 'Read the finding first, inspect a research stage, and then open filing evidence and case scores.' },
+  { page: 'rag-explorer', section: 'retrieval', duration: 60, zh: '比较百事两轮真实查询和送达页。独立的公开页级复评达到 68.01%，候选理论上限 93.43%。该研究没有替代默认运行时检索器。', en: 'Compare the two recorded PepsiCo queries and delivered pages. In a separate public retrieval study, page recall was 68.01%, with a 93.43% label-based ceiling. The runtime retriever remains unchanged.' },
+  { page: 'agent-engineering', section: 'reliability', duration: 60, zh: '选择模型超时，检查 Python 的实际异常和记账，再对照两次真实批次失败。', en: 'Inspect the injected Python timeout and its charge, then compare the two archived batch failures.' },
+  { page: 'evaluation', section: 'decision', duration: 60, zh: '比较基础配置与带检索配置的区间和成本；切换到问答与检索，区分三种实验的结论。', en: 'Compare confidence intervals and costs for the base and retrieval profiles. Switch to QA and retrieval to separate the three experimental conclusions.' },
+]

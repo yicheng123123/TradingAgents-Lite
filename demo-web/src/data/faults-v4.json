@@ -1,0 +1,502 @@
+{
+  "sourceSha256": {
+    "tradingagents_lite/a3_benchmark.py": "b82c7911f06c2f494fa1637ff5d9a037094c65e06f629b31f45d324b5572c213",
+    "tradingagents_lite/agents.py": "80ad88be2fe6c161dbcb9d266a7a0823e2f4d6bbe89eef9eb97517ad0328d3a8",
+    "tradingagents_lite/demo.py": "2356587ca0ec88c4960df3b56168931db2debbafe2dd9c04702f85429f4a2410",
+    "tradingagents_lite/provider.py": "9d26a4c0da6fd0362926d067e4cb0c1068f1d8d6dd22f6ea1344f8db07402651",
+    "tradingagents_lite/token_budget.py": "7f6112552deceb8088192b189c6f62dfe84cac3e710b2bffe3c7a2a79c9c2fe0",
+    "tradingagents_lite/workflow.py": "e1fd55fcb4a2efb0df665f4910a7681f3764a9d557249f583f1530c449f2c0d0",
+    "tradingagents_lite/verifier.py": "40a2c51164b338969d2cef410a92d973196d7fe1fccb38e76c23bb594953a1aa"
+  },
+  "realRequests": 0,
+  "realTokens": 0,
+  "tests": [
+    {
+      "id": "normal",
+      "events": [
+        {
+          "node": "tools",
+          "kind": "tool",
+          "tool_name": "market_indicators",
+          "error_code": null,
+          "recovery_status": "not_needed",
+          "retry_count": 0,
+          "output": {}
+        },
+        {
+          "node": "prepare",
+          "kind": "node",
+          "tool_name": null,
+          "error_code": null,
+          "recovery_status": "not_needed",
+          "retry_count": 0,
+          "output": {}
+        },
+        {
+          "node": "analyst",
+          "kind": "node",
+          "tool_name": null,
+          "error_code": null,
+          "recovery_status": "not_needed",
+          "retry_count": 0,
+          "output": {}
+        },
+        {
+          "node": "route",
+          "kind": "node",
+          "tool_name": null,
+          "error_code": null,
+          "recovery_status": "not_needed",
+          "retry_count": 0,
+          "output": {}
+        },
+        {
+          "node": "trader",
+          "kind": "node",
+          "tool_name": null,
+          "error_code": null,
+          "recovery_status": "not_needed",
+          "retry_count": 0,
+          "output": {}
+        },
+        {
+          "node": "verifier",
+          "kind": "node",
+          "tool_name": null,
+          "error_code": null,
+          "recovery_status": "not_needed",
+          "retry_count": 0,
+          "output": {}
+        },
+        {
+          "node": "risk",
+          "kind": "node",
+          "tool_name": null,
+          "error_code": null,
+          "recovery_status": "not_needed",
+          "retry_count": 0,
+          "output": {}
+        }
+      ],
+      "completed": true,
+      "decision": "hold",
+      "errors": [],
+      "recovered": false,
+      "detail": {}
+    },
+    {
+      "id": "json",
+      "events": [
+        {
+          "node": "prepare",
+          "kind": "node",
+          "tool_name": null,
+          "error_code": null,
+          "recovery_status": "not_needed",
+          "retry_count": 0,
+          "output": {}
+        },
+        {
+          "node": "analyst",
+          "kind": "control",
+          "tool_name": null,
+          "error_code": "ValidationError",
+          "recovery_status": "retrying",
+          "retry_count": 0,
+          "output": {}
+        },
+        {
+          "node": "analyst",
+          "kind": "control",
+          "tool_name": null,
+          "error_code": "ValidationError",
+          "recovery_status": "pending",
+          "retry_count": 1,
+          "output": {}
+        },
+        {
+          "node": "analyst",
+          "kind": "node",
+          "tool_name": null,
+          "error_code": null,
+          "recovery_status": "not_needed",
+          "retry_count": 0,
+          "output": {}
+        },
+        {
+          "node": "tools",
+          "kind": "tool",
+          "tool_name": "market_indicators",
+          "error_code": null,
+          "recovery_status": "not_needed",
+          "retry_count": 0,
+          "output": {}
+        },
+        {
+          "node": "tools",
+          "kind": "node",
+          "tool_name": null,
+          "error_code": null,
+          "recovery_status": "not_needed",
+          "retry_count": 0,
+          "output": {}
+        },
+        {
+          "node": "analyst",
+          "kind": "control",
+          "tool_name": null,
+          "error_code": null,
+          "recovery_status": "recovered",
+          "retry_count": 1,
+          "output": {}
+        },
+        {
+          "node": "analyst",
+          "kind": "node",
+          "tool_name": null,
+          "error_code": null,
+          "recovery_status": "not_needed",
+          "retry_count": 0,
+          "output": {}
+        },
+        {
+          "node": "route",
+          "kind": "node",
+          "tool_name": null,
+          "error_code": null,
+          "recovery_status": "not_needed",
+          "retry_count": 0,
+          "output": {}
+        },
+        {
+          "node": "trader",
+          "kind": "node",
+          "tool_name": null,
+          "error_code": null,
+          "recovery_status": "not_needed",
+          "retry_count": 0,
+          "output": {}
+        },
+        {
+          "node": "verifier",
+          "kind": "node",
+          "tool_name": null,
+          "error_code": null,
+          "recovery_status": "not_needed",
+          "retry_count": 0,
+          "output": {}
+        },
+        {
+          "node": "risk",
+          "kind": "node",
+          "tool_name": null,
+          "error_code": null,
+          "recovery_status": "not_needed",
+          "retry_count": 0,
+          "output": {}
+        }
+      ],
+      "completed": true,
+      "decision": "buy",
+      "errors": [
+        "ValidationError"
+      ],
+      "recovered": true,
+      "detail": {}
+    },
+    {
+      "id": "budget",
+      "events": [
+        {
+          "node": "tools",
+          "kind": "tool",
+          "tool_name": "market_indicators",
+          "error_code": null,
+          "recovery_status": "not_needed",
+          "retry_count": 0,
+          "output": {}
+        },
+        {
+          "node": "prepare",
+          "kind": "node",
+          "tool_name": null,
+          "error_code": null,
+          "recovery_status": "not_needed",
+          "retry_count": 0,
+          "output": {}
+        },
+        {
+          "node": "analyst",
+          "kind": "node",
+          "tool_name": null,
+          "error_code": "token_budget_exhausted",
+          "recovery_status": "not_needed",
+          "retry_count": 0,
+          "output": {}
+        },
+        {
+          "node": "route",
+          "kind": "node",
+          "tool_name": null,
+          "error_code": null,
+          "recovery_status": "not_needed",
+          "retry_count": 0,
+          "output": {}
+        },
+        {
+          "node": "trader",
+          "kind": "node",
+          "tool_name": null,
+          "error_code": null,
+          "recovery_status": "not_needed",
+          "retry_count": 0,
+          "output": {}
+        },
+        {
+          "node": "verifier",
+          "kind": "node",
+          "tool_name": null,
+          "error_code": null,
+          "recovery_status": "not_needed",
+          "retry_count": 0,
+          "output": {}
+        },
+        {
+          "node": "risk",
+          "kind": "node",
+          "tool_name": null,
+          "error_code": null,
+          "recovery_status": "not_needed",
+          "retry_count": 0,
+          "output": {}
+        }
+      ],
+      "completed": false,
+      "decision": "hold",
+      "errors": [
+        "token_budget_exhausted"
+      ],
+      "recovered": false,
+      "detail": {}
+    },
+    {
+      "id": "citation",
+      "events": [
+        {
+          "node": "prepare",
+          "kind": "node",
+          "tool_name": null,
+          "error_code": null,
+          "recovery_status": "not_needed",
+          "retry_count": 0,
+          "output": {}
+        },
+        {
+          "node": "analyst",
+          "kind": "node",
+          "tool_name": null,
+          "error_code": null,
+          "recovery_status": "not_needed",
+          "retry_count": 0,
+          "output": {}
+        },
+        {
+          "node": "tools",
+          "kind": "tool",
+          "tool_name": "market_indicators",
+          "error_code": null,
+          "recovery_status": "not_needed",
+          "retry_count": 0,
+          "output": {}
+        },
+        {
+          "node": "tools",
+          "kind": "node",
+          "tool_name": null,
+          "error_code": null,
+          "recovery_status": "not_needed",
+          "retry_count": 0,
+          "output": {}
+        },
+        {
+          "node": "analyst",
+          "kind": "node",
+          "tool_name": null,
+          "error_code": null,
+          "recovery_status": "not_needed",
+          "retry_count": 0,
+          "output": {}
+        },
+        {
+          "node": "route",
+          "kind": "node",
+          "tool_name": null,
+          "error_code": null,
+          "recovery_status": "not_needed",
+          "retry_count": 0,
+          "output": {}
+        },
+        {
+          "node": "trader",
+          "kind": "control",
+          "tool_name": null,
+          "error_code": "invalid_citation",
+          "recovery_status": "retrying",
+          "retry_count": 0,
+          "output": {}
+        },
+        {
+          "node": "trader",
+          "kind": "control",
+          "tool_name": null,
+          "error_code": null,
+          "recovery_status": "recovered",
+          "retry_count": 1,
+          "output": {}
+        },
+        {
+          "node": "trader",
+          "kind": "node",
+          "tool_name": null,
+          "error_code": null,
+          "recovery_status": "not_needed",
+          "retry_count": 0,
+          "output": {}
+        },
+        {
+          "node": "verifier",
+          "kind": "node",
+          "tool_name": null,
+          "error_code": null,
+          "recovery_status": "not_needed",
+          "retry_count": 0,
+          "output": {}
+        },
+        {
+          "node": "risk",
+          "kind": "node",
+          "tool_name": null,
+          "error_code": null,
+          "recovery_status": "not_needed",
+          "retry_count": 0,
+          "output": {}
+        }
+      ],
+      "completed": true,
+      "decision": "buy",
+      "errors": [
+        "invalid_citation"
+      ],
+      "recovered": true,
+      "detail": {}
+    },
+    {
+      "id": "future",
+      "events": [
+        {
+          "node": "prepare",
+          "kind": "node",
+          "tool_name": null,
+          "error_code": null,
+          "recovery_status": "not_needed",
+          "retry_count": 0,
+          "output": {}
+        },
+        {
+          "node": "analyst",
+          "kind": "node",
+          "tool_name": null,
+          "error_code": null,
+          "recovery_status": "not_needed",
+          "retry_count": 0,
+          "output": {}
+        },
+        {
+          "node": "tools",
+          "kind": "tool",
+          "tool_name": "market_bars",
+          "error_code": null,
+          "recovery_status": "not_needed",
+          "retry_count": 0,
+          "output": {}
+        },
+        {
+          "node": "tools",
+          "kind": "node",
+          "tool_name": null,
+          "error_code": null,
+          "recovery_status": "not_needed",
+          "retry_count": 0,
+          "output": {}
+        },
+        {
+          "node": "analyst",
+          "kind": "node",
+          "tool_name": null,
+          "error_code": null,
+          "recovery_status": "not_needed",
+          "retry_count": 0,
+          "output": {}
+        },
+        {
+          "node": "route",
+          "kind": "node",
+          "tool_name": null,
+          "error_code": "future_evidence",
+          "recovery_status": "not_needed",
+          "retry_count": 0,
+          "output": {}
+        },
+        {
+          "node": "risk",
+          "kind": "node",
+          "tool_name": null,
+          "error_code": null,
+          "recovery_status": "not_needed",
+          "retry_count": 0,
+          "output": {}
+        }
+      ],
+      "completed": false,
+      "decision": "hold",
+      "errors": [
+        "future_evidence"
+      ],
+      "recovered": false,
+      "detail": {}
+    },
+    {
+      "id": "timeout",
+      "events": [],
+      "completed": false,
+      "decision": null,
+      "errors": [
+        "timeout"
+      ],
+      "recovered": false,
+      "detail": {
+        "attempt": 1,
+        "status": "error",
+        "error_code": "timeout",
+        "usage_unknown": true,
+        "reserved_tokens": 1229,
+        "charged_tokens": 1229,
+        "retries": 0
+      }
+    },
+    {
+      "id": "tools",
+      "events": [],
+      "completed": false,
+      "decision": null,
+      "errors": [
+        "tool_budget"
+      ],
+      "recovered": false,
+      "detail": {
+        "requested": 2,
+        "allowed": 1
+      }
+    }
+  ]
+}

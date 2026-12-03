@@ -3,13 +3,13 @@ import { useState } from 'react'
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { archives, mock, number, pct, type T } from './data'
 import { candidates, d2Gate, memoryCutoff, rankedCandidates, rankMemory } from './models'
-import { RecallChart, recall } from './overview'
-import { axis, Badge, Chart, Flow, Metric, PageHeading, Panel, Provenance, Slider, Source, Table, tooltip } from './ui'
+import { RecallChart, recall } from './retrieval-chart'
+import { axis, Badge, Chart, Flow, Metric, Panel, Provenance, Slider, Source, Table, tooltip } from './ui'
 
 const stages = ['BM25', 'Dense', 'Dedup', 'RRF', 'Cross-Encoder', 'Top-K'] as const
 type Stage = typeof stages[number]
 
-export function Retrieval({ t }: { t: T }) {
+export function Retrieval({ t, view = 'pipeline' }: { t: T; view?: 'pipeline' | 'history' }) {
   const v7 = archives.retrieval_v7
   const v7PoolLoss = (v7.public.candidateOracleAt5 - v7.public.recallAt5) * 100
   const v7CoverageLoss = (1 - v7.public.candidateOracleAt5) * 100
@@ -24,14 +24,20 @@ export function Retrieval({ t }: { t: T }) {
     : stage === 'Cross-Encoder' ? [...rows].sort((a, b) => a.rerankRank - b.rerankRank)
     : stage === 'Dedup' ? [...rows].sort((a, b) => a.id.localeCompare(b.id)) : rows
   const example = candidates.find((row) => row.id === selected)!
+  const reference = rankedCandidates(60)
+  const changes = rows.filter((row) => row.rrfRank !== reference.find((item) => item.id === row.id)?.rrfRank)
+  const inclusionChanges = rows.filter((row) => (row.rerankRank <= top) !== (row.rerankRank <= 5))
+  const summary = stage === 'Top-K' ? inclusionChanges.map((row) => row.id + ' · ' + (row.rerankRank <= top ? t('进入', 'entered') : t('离开', 'left')))
+    : changes.map((row) => row.id + ' #' + reference.find((item) => item.id === row.id)?.rrfRank + ' → #' + row.rrfRank)
   return <>
-    <PageHeading title={t('检索实验室', 'Retrieval Lab')} description={t('检查候选池与重排序，再与公开页级召回结果对照。', 'Inspect the candidate pool and reranking alongside the public page recall results.')}/>
-    <div className="workspace">
+    {view === 'pipeline' && <div className="workspace">
       <div className="stack">
         <Panel title={t('混合检索过程', 'Hybrid retrieval pipeline')} note={t('查询 · 2024 年经营现金流是多少？', 'Query · What was 2024 operating cash flow?')}
           action={<Provenance synthetic t={t}/>}>
           <div className="node-flow">{stages.map((item) => <button type="button" key={item}
             aria-pressed={item === stage} className={'button ' + (item === stage ? 'active' : '')} onClick={() => setStage(item)}>{item}</button>)}</div>
+          <p className="ranking-delta" aria-live="polite">{stage === 'Top-K' ? t('相对默认 Top-5：', 'Compared with default Top-5: ') : t('相对 RRF k=60：', 'Compared with RRF k=60: ')}
+            {summary.length ? summary.join(' · ') : t('名次或入选范围未变。', 'No rank or membership change.')}</p>
           <Table label={t('候选排序', 'Candidate ranks')} headers={[t('候选文档', 'Candidate'), 'BM25 / #', 'Dense / #', 'RRF / #', 'Cross-Encoder / #']}>
             {displayed.map((row) => <tr key={row.id} className={selected === row.id ? 'highlight-row' : ''}><td>
               <button className="table-button" type="button" onClick={() => select(row.id)}>{row.id} <span>{t(row.titleZh, row.title)}</span></button>
@@ -40,6 +46,23 @@ export function Retrieval({ t }: { t: T }) {
           </Table>
           <p className="muted fine">{t('BM25、Dense 与交叉编码器分数为合成输入。RRF 由浏览器按两路名次实时计算。H2 的 S3 直接对去重并集重排序。', 'BM25, Dense and cross-encoder scores are synthetic inputs. The browser computes RRF from the two rankings. H2 S3 reranks the deduplicated union directly.')}</p>
         </Panel>
+      </div>
+      <div className="stack">
+        <Panel title={t('候选证据', 'Candidate evidence')} note={example.id} action={<BookOpen size={17} className="muted"/>}>
+          <h3>{t(example.titleZh, example.title)}</h3><p className="quote" lang="en">{example.excerpt}</p>
+          <Provenance synthetic t={t}/>
+        </Panel>
+        <Panel title={t('排名参数', 'Ranking controls')} action={<ListFilter size={17} className="muted"/>}>
+          <Slider label="RRF k" value={k} min={1} max={120} onChange={(value) => { setK(value); setStage('RRF') }}/>
+          <code className="formula">Σ 1 / (k + rank)</code>
+          <p className="muted">{t('k 越小，靠前名次权重越高；Top-K 控制末端返回多少证据。合成重排分数不随 k 改变。', 'Smaller k gives top ranks more weight. Top-K controls how many passages are returned. Simulated reranker scores stay fixed.')}</p>
+          <Slider label="Top-K" value={top} min={1} max={8} onChange={(value) => { setTop(value); setStage('Top-K') }}/>
+          <button type="button" className="button" onClick={() => { setK(60); setTop(5); setStage('RRF') }}><RotateCcw size={14}/>{t('重置参数', 'Reset parameters')}</button>
+          <Source id="rrf" t={t}/><Source id="s3" t={t}/>
+        </Panel>
+      </div>
+    </div>}
+    {view === 'history' && <>
         <Panel title={t('真实公开复评 · Recall@5', 'Archived public Recall@5')} note={t('FinanceBench 99 题 · 页级命中代理', '99 FinanceBench items · page-level proxy')}
           action={<Provenance synthetic={false} t={t}/>}>
           <RecallChart t={t}/><div className="metric-strip">{recall.map((row) => <Metric key={row.version} label={row.version} value={number(row.value, 2) + '%'}/>)}</div>
@@ -47,21 +70,6 @@ export function Retrieval({ t }: { t: T }) {
           <Source id="retrieval_v7_public" t={t}/>
           <Source id="retrieval" t={t}/>
         </Panel>
-      </div>
-      <div className="stack">
-        <Panel title={t('排名参数', 'Ranking controls')} action={<ListFilter size={17} className="muted"/>}>
-          <Slider label="RRF k" value={k} min={1} max={120} onChange={setK}/>
-          <code className="formula">Σ 1 / (k + rank)</code>
-          <Slider label="Top-K" value={top} min={1} max={8} onChange={(value) => { setTop(value); setStage('Top-K') }}/>
-          <button type="button" className="button" onClick={() => { setK(60); setTop(5); setStage('RRF') }}><RotateCcw size={14}/>{t('重置参数', 'Reset parameters')}</button>
-          <Source id="rrf" t={t}/><Source id="s3" t={t}/>
-        </Panel>
-        <Panel title={t('候选证据', 'Candidate evidence')} note={example.id} action={<BookOpen size={17} className="muted"/>}>
-          <h3>{t(example.titleZh, example.title)}</h3><p className="quote" lang="en">{example.excerpt}</p>
-          <Provenance synthetic t={t}/>
-        </Panel>
-      </div>
-    </div>
     <Panel title={t('V7 多粒度候选与页级排序', 'V7 multi-granularity candidates and page ranking')}
       note={t('未微调的质量优先研究配置 · 不改变 v1.0 运行时默认值', 'Unfine-tuned quality-first research configuration · v1.0 runtime defaults unchanged')}>
       <Flow nodes={[
@@ -79,7 +87,7 @@ export function Retrieval({ t }: { t: T }) {
       </div>
       <p className="callout">{t('Oracle 用 Gold 标签离线计算，是理论上限，不是可部署算法。Calibration 49 题的 Recall@5 为 ', 'Oracle is computed offline from Gold labels. It is a theoretical ceiling, not a deployable algorithm. Calibration on 49 questions reached ')}{pct(v7.calibration.recallAt5, 2)}{t('，不可与公开复评混报。', ' and must remain separate from the public result.')}</p>
       <div className="inline-sources"><Source id="retrieval_v6_public" t={t}/><Source id="retrieval_v7_public" t={t}/><Source id="retrieval_v7_calibration" t={t}/></div>
-    </Panel>
+    </Panel></>}
   </>
 }
 
@@ -101,9 +109,7 @@ export function Context({ t }: { t: T }) {
   }
   if (mode === 'all' && cursor < ctx.text.length) parts.push(<span className="omitted" key="tail">{ctx.text.slice(cursor)}</span>)
   return <>
-    <PageHeading title={t('上下文工程', 'Context Engineering')} description={t('查看 C1 如何保留与查询相关的财务行、期间和单位。', 'See how C1 keeps relevant financial rows, periods and units.')}>
-      <Provenance synthetic t={t}/>
-    </PageHeading>
+
     <div className="workspace">
       <div className="stack">
         <Panel title={t('原始 Chunk', 'Original chunk')} note="chunk:demo-context · USD millions">
@@ -115,21 +121,22 @@ export function Context({ t }: { t: T }) {
           <div className="tags"><Badge tone="good">{t('保留片段', 'Retained text')}</Badge><Badge>{t('其余原文', 'Omitted source')}</Badge>
             <Badge>2024 / 2023</Badge><Badge>USD millions</Badge></div>
         </Panel>
-        <Panel title={t('送达的证据', 'Delivered evidence')} note={selection?.reason ?? t('没有可容纳的证据行', 'No evidence row fits')}>
-          <p className="delivered" lang="en">{selection?.excerpt ?? t('提高预算以显示证据。', 'Increase the budget to deliver evidence.')}</p>
-          {selection && <p className="mono muted">Spans: {selection.spans.map(([a, b]) => '[' + a + ', ' + b + ')').join(' · ')}</p>}
-          <Source id="context" t={t}/>
-        </Panel>
       </div>
       <div className="stack">
         <Panel title={t('查询与预算', 'Query and budget')}>
           <label className="field">{t('查询示例', 'Sample query')}<select value={query} onChange={(e) => setQuery(Number(e.currentTarget.value))}>
             {ctx.cases.map((item, index) => <option value={index} key={item.question}>{item.question}</option>)}
           </select></label>
+          <p className="muted" lang="en">{sample.question}</p>
           <div className="tags">{sample.terms.map((word) => <Badge key={word}>{word}</Badge>)}</div>
           <Slider label={t('证据预算', 'Evidence budget')} value={budget} min={100} max={ctx.maxBudget} step={25} unit=" B" onChange={setBudget}/>
           <div className="definition-list"><Metric label={t('原始文本', 'Original text')} value={number(ctx.bytes) + ' B'}/><Metric label={t('序列化上下文', 'Serialized context')} value={number(used) + ' B'}/><Metric label={t('剩余预算', 'Remaining budget')} value={number(budget - used) + ' B'}/></div>
           <p className="muted fine">{t('计量使用 UTF-8。演示封装包含 Evidence ID、摘录与片段索引。', 'Measurements use UTF-8. The demo envelope includes evidence ID, excerpt and spans.')}</p>
+        </Panel>
+        <Panel title={t('送达的证据', 'Delivered evidence')} note={selection?.reason ?? t('没有可容纳的证据行', 'No evidence row fits')}>
+          <p className="delivered" lang="en">{selection?.excerpt ?? t('提高预算以显示证据。', 'Increase the budget to deliver evidence.')}</p>
+          {selection && <p className="mono muted">Spans: {selection.spans.map(([a, b]) => '[' + a + ', ' + b + ')').join(' · ')}</p>}
+          <Source id="context" t={t}/>
         </Panel>
       </div>
     </div>
@@ -142,9 +149,9 @@ export function Memory({ t }: { t: T }) {
   const { ranking, context, used, excluded } = rankMemory(weights)
   const data = archives.memory
   return <>
-    <PageHeading title={t('记忆实验室', 'Memory Lab')} description={t('按决策时点过滤历史经验，试验 M3 排名与注入预算。', 'Filter past experience at the decision cutoff and explore M3 ranking and injection limits.')}>
-      <a className="button" href="#/debate">{t('打开条件辩论', 'Open Debate')}<ArrowRight size={15}/></a>
-    </PageHeading>
+    <div className="tags">
+      <a className="button" href="#/agent-engineering/debate">{t('打开条件辩论', 'Open Debate')}<ArrowRight size={15}/></a>
+    </div>
     <Panel title={t('Episodic Memory 生命周期', 'Episodic memory lifecycle')}>
       <Flow nodes={[t('历史决策', 'Past decision'), t('独立结算', 'Settlement'), 'Reflection', 'SQLite', 'Qdrant', t('时点召回', 'PIT recall'), t('注入 Trader', 'Trader injection')]}/>
     </Panel>
@@ -191,9 +198,9 @@ export function Debate({ t }: { t: T }) {
     risk_gate_expected: t('日波动率 > 4%', 'Daily volatility > 4%'),
   }
   return <>
-    <PageHeading title={t('条件辩论', 'Conditional Debate')} description={t('重现 D2 三个触发条件及三次请求的预算预留检查。', 'Explore the three D2 trigger conditions and reservation check for three requests.')}>
+    <div className="tags">
       <Provenance synthetic t={t}/>
-    </PageHeading>
+    </div>
     <div className="workspace">
       <div className="stack">
         <Panel title={t('顺序角色流程', 'Sequential role flow')}
