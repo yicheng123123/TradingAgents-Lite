@@ -2,9 +2,9 @@
   "artifact_sha256": {
     "COMMANDS.md": "72d33fe32ce6157379e879c25c45fc202d209f3e7741f7d12cd8beae3ebffb33",
     "DATASET_CARD.md": "bc2303c5991916cecc64ec92f25634633a08d493d23e3d4ba038fdbd4f4700bb",
-    "PILOT_REPORT.md": "0a6d30e26bcb0e34e54a70467bd699a988e5ddbb32c5b0b4c6a935ca7f9db7f9",
-    "REPORT.md": "03b4ba0e3edb59cd0cb0edb1d8eb7255c2b075f2fd2140434425fc5700596ea6",
-    "TESTS.md": "b4104530bb3a5bf068f718cbd699a51bc8983d0edce57f3710845e1a449446d7",
+    "PILOT_REPORT.md": "b4e5e0deaccded17fc9ebbd4dc8affe212a9c30cd6d562973d11886d343fa89b",
+    "REPORT.md": "6a0c730d01614f2e33e1508b3a33f64c11d8181a9bb84b9d277d9ba718b1ba6e",
+    "TESTS.md": "89a8ba4211881f26194096aca6930919a555b2b960b1e18cbcf77ce954b5949e",
     "adapter-manifest.json": "8410a1d897e89bd467697534bc97347f25458f96d2c7d781e2bdbf96860d252b",
     "data_manifest": "3298e4f520478ab881cc1087b75ca15c5a0532a4ad4e5a497e82791a0ac855a9",
     "frozen_inference_code": "ac96caf0b5983a2c72efe0f9049a4e2c4ff2b86bc794dae50a080199df1cd217",

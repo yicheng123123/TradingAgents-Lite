@@ -3,7 +3,7 @@
 ## V8 复评相关回归
 
 - 新增独立评分器元数据测试：7项V8专项测试全部通过。
-- V7/V8 Retrieval 子集：44 passed、2 skipped。
+- V7/V8 Retrieval 子集在新增独立评分器元数据专项测试前为 43 passed、2 skipped。加入该测试后为 44 passed、2 skipped。
 - 推理源文件恢复到预测前冻结 SHA-256；99条输入、9876候选对、V7排名、Adapter和预测SHA核验通过。
 - 评分器只在prediction freeze有效后读取Gold/证据标签；V7 Base 复现Recall@5 68.01%、Candidate Oracle@5 93.43%。
 
@@ -27,3 +27,5 @@
 - 正式推理未采集GPU利用率曲线和峰值显存。13.52/13.09/16.20秒是reranker forward mean/P50/P95，不含tokenizer/检索/上下文装配。
 
 历史V7/V8检索、数据审计与负例挖掘结果保留。
+
+归档阶段仅复核既有诊断。未额外加载测试数据，未打开 Private Gold 或金融决策 Holdout。
