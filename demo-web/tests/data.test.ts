@@ -1,5 +1,7 @@
 import { describe, expect, test } from 'vitest'
 import { archives, bp, mock, replayFor } from '../src/data'
+import { resolveRoute } from '../src/routes'
+import { replayReducer } from '../src/replay'
 import { interview } from '../src/interview'
 import { candidates, d2Gate, rankedCandidates, rankMemory } from '../src/models'
 
@@ -44,7 +46,7 @@ describe('published metrics', () => {
     expect(archives.sources.retrieval_v7_public.data_type).toBe('real_aggregate_json')
     expect(archives.sources.retrieval_v7_public.commit).toBe(v7.sourceCommit)
     expect(archives.sources.retrieval_v6_public.commit).toBe('1b2eab0486e8faa114779f4e06febf04e832e8f0')
-    const retrievalTalk = interview.find((step) => step.route === 'retrieval')!
+    const retrievalTalk = interview.find((step) => step.page === 'rag-explorer')!
     expect(retrievalTalk.zh).toContain('68.01%')
     expect(retrievalTalk.zh).toContain('93.43%')
     expect(retrievalTalk.zh).toContain('没有替代默认运行时检索器')
@@ -102,4 +104,23 @@ test('context excerpts preserve ordered source spans and document units', () => 
     expect(option.excerpt).toContain('2024')
     for (const [begin, end] of option.offsets) expect(option.excerpt).toContain(fixture.text.slice(begin, end))
   }
+})
+
+test('legacy deep links keep their intended destination', () => {
+  expect(resolveRoute('#/trace')).toEqual({ page: 'agent-playground', section: 'trace' })
+  expect(resolveRoute('#/context')).toEqual({ page: 'rag-explorer', section: 'context' })
+  expect(resolveRoute('#/benchmark')).toEqual({ page: 'evaluation', section: 'retrieval' })
+  expect(resolveRoute('#/evaluation/unknown')).toEqual({ page: 'evaluation', section: 'qa' })
+  expect(interview.map((step) => step.duration)).toEqual([30, 90, 60, 60, 60])
+})
+test('replay ignores parked ticks and changes cases without mixing state', () => {
+  const initial = { scenario: 'basic' as const, step: 0, playing: false, selected: 0, inspecting: false }
+  expect(replayReducer(initial, { type: 'tick', length: 2 })).toBe(initial)
+  const playing = replayReducer(initial, { type: 'run', length: 2 })
+  const advanced = replayReducer(playing, { type: 'tick', length: 2 })
+  expect(advanced.step).toBe(1)
+  const inspected = replayReducer(advanced, { type: 'inspect', index: 0 })
+  const terminal = replayReducer(inspected, { type: 'tick', length: 2 })
+  expect(terminal).toMatchObject({ step: 2, selected: 0, playing: false })
+  expect(replayReducer(terminal, { type: 'case', scenario: 'pit' })).toEqual({ ...initial, scenario: 'pit' })
 })

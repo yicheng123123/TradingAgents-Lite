@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Bar, BarChart, CartesianGrid, Cell, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { archives, bp, number, pct, type T } from './data'
-import { axis, Badge, Chart, Metric, PageHeading, Panel, Provenance, Source, Table, tooltip } from './ui'
+import { axis, Badge, Chart, Metric, Panel, Source, Table, tooltip } from './ui'
 
 const names = ['LLM Only', 'Fixed RAG', 'Agentic RAG', 'Oracle Evidence']
 const cohorts = ['pilot', 'development', 'additional', 'holdout'] as const
@@ -9,8 +9,7 @@ type Cohort = typeof cohorts[number]
 const metrics = ['meanAlpha', 'direction', 'nonhold', 'completion', 'meanTokens', 'p95'] as const
 type MetricKey = typeof metrics[number]
 
-export function Benchmark({ t }: { t: T }) {
-  const [view, setView] = useState<'finance' | 'retrieval' | 'decisions'>('retrieval')
+export function Benchmark({ t, view }: { t: T; view: 'finance' | 'retrieval' | 'decisions' }) {
   const [cohort, setCohort] = useState<Cohort>('holdout')
   const [metric, setMetric] = useState<MetricKey>('meanAlpha')
   const { decision } = archives
@@ -38,14 +37,6 @@ export function Benchmark({ t }: { t: T }) {
   const chartLabel = view === 'finance' ? t('答案准确率 (%)', 'Answer accuracy (%)')
     : view === 'retrieval' ? t('公开 Page Recall@5 (%)', 'Public Page Recall@5 (%)') : labels[metric]
   return <>
-    <PageHeading title={t('基准评测', 'Benchmark')} description={t('真实发布归档 · 问答、金融决策与质量成本的原始统计口径。', 'Published evaluation records for question answering, financial decisions and resource costs.')}>
-      <Provenance synthetic={false} t={t}/>
-    </PageHeading>
-    <div className="segmented" role="group" aria-label={t('评测类型', 'Evaluation type')}>
-      <button type="button" aria-pressed={view === 'finance'} onClick={() => setView('finance')}>FinanceBench</button>
-      <button type="button" aria-pressed={view === 'retrieval'} onClick={() => setView('retrieval')}>{t('检索复评', 'Retrieval')}</button>
-      <button type="button" aria-pressed={view === 'decisions'} onClick={() => setView('decisions')}>{t('金融决策', 'Financial decisions')}</button>
-    </div>
     {view === 'decisions' && <div className="harness-controls cohort-controls">
       <label className="field">{t('任务集', 'Cohort')}<select value={cohort} onChange={(e) => setCohort(e.currentTarget.value as Cohort)}>
         {cohorts.map((key) => <option key={key} value={key}>{cohortNames[key]}</option>)}</select></label>
@@ -83,6 +74,13 @@ export function Benchmark({ t }: { t: T }) {
           <Metric label={t('Mean / P95 延迟', 'Mean / P95 latency')} value={number(retrievalV7.public.meanLatencyMs / 1000, 2) + ' / ' + number(retrievalV7.public.p95LatencyMs / 1000, 2) + ' s'}/>
         </div>
         <Source id="retrieval_v7_public" t={t}/>
+      </Panel> : view === 'finance' ? <Panel title={t('问答结论', 'Question answering findings')} note="FB1 vs FB2 · 99 / 99">
+        <div className="definition-list">
+          <Metric label="Fixed RAG" value={pct(archives.financebench[1].answer_correct / archives.financebench[1].answer_total)} note="46 / 99"/>
+          <Metric label="Agentic RAG" value={pct(archives.financebench[2].answer_correct / archives.financebench[2].answer_total)} note="68 / 99" color="accent"/>
+        </div>
+        <p className="callout">{t('在此问答实验中，模型可以用观察结果决定是否追加检索。', 'In this QA experiment, the model could use observations to decide whether to retrieve more evidence.')}</p>
+        <Source id="financebench" t={t}/>
       </Panel> : <Panel title={t('Holdout 配置结论', 'Holdout profile decision')} note={t('H2 − H1 · 有效共同任务 ', 'H2 − H1 · valid common tasks ') + increment.n}
         action={<Badge tone="good">{t('默认候选', 'Default')} H1</Badge>}>
         <div className="definition-list">

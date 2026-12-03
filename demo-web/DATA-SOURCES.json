@@ -236,7 +236,7 @@
     {
       "path": "demo-web/src/harness.tsx",
       "type": "synthetic_fault_examples",
-      "sha256": "abfb46b0768b9ab850303eb6526f6998cecb22cf50c4fb971ebe83486401bb61",
+      "sha256": "0df3cb7803613dbc4a5886cae7eba3cb7657c1d86d95ea0cd3629cc46b513558",
       "sources": [
         {
           "type": "synthetic",

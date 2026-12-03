@@ -1,7 +1,7 @@
 import { ArrowRight, Check, Circle, CircleAlert, RotateCcw, ShieldCheck, SkipForward } from 'lucide-react'
 import { useState } from 'react'
 import { archives, number, type T } from './data'
-import { Badge, Flow, Metric, PageHeading, Panel, Provenance, Source, Table } from './ui'
+import { Badge, Flow, Metric, Panel, Provenance, Source, Table } from './ui'
 
 const faults = ['Normal', 'Invalid JSON', 'Tool Timeout', 'Provider Timeout', 'Invalid Citation', 'Future Evidence', 'Budget Exhausted'] as const
 type Fault = typeof faults[number]
@@ -47,8 +47,8 @@ function scenario(fault: Fault): Step[] {
   }
 }
 
-export function Harness({ t, openArchived }: { t: T; openArchived: () => void }) {
-  const [fault, setFault] = useState<Fault>('Normal')
+export function Harness({ t, openArchived, guided = false }: { t: T; openArchived: () => void; guided?: boolean }) {
+  const [fault, setFault] = useState<Fault>(guided ? 'Provider Timeout' : 'Normal')
   const [at, setAt] = useState(0)
   const steps = scenario(fault)
   const elapsed = steps[at - 1]
@@ -57,7 +57,6 @@ export function Harness({ t, openArchived }: { t: T; openArchived: () => void })
     return arms.reduce((n, row) => n + row.completed, 0) + '/' + arms.reduce((n, row) => n + row.planned, 0)
   }
   return <>
-    <PageHeading title="Agent Harness" description={t('逐步检查预算、结构化校验、故障隔离与续跑。', 'Step through metering, structured validation, fault isolation and continuation.')}/>
     <div className="overview-metrics">
       <div className="metric-card"><Metric label={t('离线恢复完成', 'Offline fault recovery')} value="5/60 → 45/60"/><Source id="harness" t={t}/></div>
       <div className="metric-card"><Metric label="Development" value={counts('development')} note={t('两次供应商超时保留为失败', 'Two provider timeouts remained failures')}/><Source id="development" t={t}/></div>
