@@ -34,11 +34,14 @@ def last_effective_hidden(hidden, attention_mask):
 
 def yes_no_scores(ranker, ids):
     torch = ranker.torch
-    device = ranker.model.lm_head.weight.device
+    # PEFT wraps AutoModelForCausalLM; resolve the wrapped base model so both
+    # the transformer forward pass and the yes/no head include active LoRA weights.
+    lm_model = ranker.model.get_base_model() if hasattr(ranker.model, "get_base_model") else ranker.model
+    device = lm_model.lm_head.weight.device
     batch = ranker.tokenizer.pad({"input_ids": ids}, padding=True, return_tensors="pt").to(device)
-    states = ranker.model.model(**batch, use_cache=False).last_hidden_state
+    states = lm_model.model(**batch, use_cache=False).last_hidden_state
     hidden = last_effective_hidden(states, batch["attention_mask"])
-    weight = ranker.model.lm_head.weight[[ranker.no, ranker.yes]]
+    weight = lm_model.lm_head.weight[[ranker.no, ranker.yes]]
     logits = torch.nn.functional.linear(hidden, weight).float()
     return logits[:, 1] - logits[:, 0]
 
@@ -61,6 +64,9 @@ def add_adapter(ranker, *, gradient_checkpointing=True):
     trainable = [(name, param) for name, param in adapter.named_parameters() if param.requires_grad]
     if not trainable or any(".lora_" not in name for name, _ in trainable):
         raise ValueError("Only LoRA parameters may be trainable")
+    # Every scorer reads ranker.model. Rebind it so inference and training operate
+    # through the exact same PEFT-wrapped module, rather than silently scoring Base.
+    ranker.model = adapter
     if gradient_checkpointing:
         ranker.model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
     return adapter

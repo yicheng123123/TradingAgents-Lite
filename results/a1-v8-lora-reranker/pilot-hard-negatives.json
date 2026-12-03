@@ -1,0 +1,40 @@
+{
+  "ambiguous_text_page_count": 54,
+  "base_dev_hits_at_5": 38,
+  "base_dev_page_hit_at_5": 0.76,
+  "base_dev_required_input_coverage_at_5": 0.6,
+  "candidate_pages": 24720,
+  "candidate_recall_by_input": 1.0,
+  "candidate_support_inputs": 451,
+  "glm_requests": 0,
+  "glm_tokens": 0,
+  "index_manifest_sha256": "e643b8232c3603445672616b353b4995487949c89640ad35434c6db4f22417bc",
+  "mining_version": 2,
+  "negative_counts": {
+    "negative_other_high_rank": 454,
+    "negative_statement_type": 114,
+    "negative_wrong_fiscal_period": 32
+  },
+  "negative_pairs_sha256": "11aa4d5224ee9b2cb025bf63a78ceacf501f177ae9a24009e8777d97c1c206af",
+  "queries": 250,
+  "retrieval_results_sha256": "d8d653215b3b4229bb54ffd25fabbee78605b15eac9cf3c72942d9c3a6f2c8cb",
+  "source_page_count": 3121,
+  "status": "passed",
+  "support_inputs": 451,
+  "text_quality_filter": {
+    "effect": "candidate classified uncertain_text_encoding; never selected as a negative",
+    "rule": "at least 200 alphabetic characters and more than 5 percent non-ASCII alphabetic characters"
+  },
+  "train_pairs": 600,
+  "train_queries_outside_2_to_3_negative_range": 0,
+  "train_queries_with_2plus_safe_negatives": 200,
+  "uncertain_counts": {
+    "uncertain_metric_mention_or_alternative": 1940,
+    "uncertain_partial_support": 97,
+    "uncertain_text_encoding": 511,
+    "uncertain_value_match": 4
+  },
+  "v1_negative_pairs_sha256": "87446d7f4de249b1055678a03e5de77c432305c99ebcdf8c188d7543d896b5e1",
+  "v1_retrieval_results_sha256": "aea2ce2003b6789326ac82ac1765d9c9a74239e77fa260ddde38ccd1d7a88e89",
+  "v1_summary_sha256": "e0ae158b30b69fa2173fe582fa9e065a56bb52b6d0a87dbeaa292e5287e33b34"
+}

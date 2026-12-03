@@ -1,0 +1,62 @@
+{
+  "dev": {
+    "by_issuer": {
+      "BAC": 10,
+      "GS": 10,
+      "LLY": 10,
+      "MRK": 10,
+      "WFC": 10
+    },
+    "by_type": {
+      "cross_year_comparison": 10,
+      "direct_metric": 10,
+      "growth": 10,
+      "multi_page_evidence": 5,
+      "period_distinction": 5,
+      "ratio": 10
+    },
+    "evidence_source_offsets_verified": 164,
+    "formula_verified": 50,
+    "human_review_pending": 50,
+    "records": 50,
+    "sha256": "c9427e239a7824c11abbeb0154dae0a552aecc9f07d2bf9ebfb764f43b751e23",
+    "visually_transcribed_evidence_referenced": 3
+  },
+  "generator_source_sha256": "a39ab95b82847d731b03527be97b8292c838190e484a67795b072a8e67c4d2a4",
+  "glm_requests": 0,
+  "independent_test_accessed": false,
+  "manual_review_note": "No human query-label review is recorded; visual source checks remain separately flagged.",
+  "page_cache_sha256": "99dd4275cb0d1a28d0f8628ccb2ac52d3ea93e3df5659194c10510684983e15e",
+  "scope": "pilot_train_and_pilot_dev_only",
+  "source_manifest_sha256": "c6e22984356a49163c358f164493109ae53afd8a522083450bfd9f45a2097514",
+  "status": "passed",
+  "train": {
+    "by_issuer": {
+      "AAPL": 20,
+      "CRM": 20,
+      "CSCO": 20,
+      "GOOGL": 20,
+      "INTC": 20,
+      "META": 20,
+      "NVDA": 20,
+      "ORCL": 20,
+      "QCOM": 20,
+      "TXN": 20
+    },
+    "by_type": {
+      "cross_year_comparison": 40,
+      "direct_metric": 40,
+      "growth": 40,
+      "multi_page_evidence": 20,
+      "period_distinction": 20,
+      "ratio": 40
+    },
+    "evidence_source_offsets_verified": 454,
+    "formula_verified": 200,
+    "human_review_pending": 200,
+    "records": 200,
+    "sha256": "f5200af43b4cc86db2bb7a389491a7a1abc1ff263f4a1afc0823a9e8a3b022f8",
+    "visually_transcribed_evidence_referenced": 36
+  },
+  "verifier_source_sha256": "1c40d334c2fea2c5c9f7889278c578a8954c710341c3c1a002e8296cdfd397a7"
+}

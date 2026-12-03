@@ -1,0 +1,28 @@
+{
+  "base_dev_hits_at_5": 38,
+  "base_dev_page_hit_at_5": 0.76,
+  "base_dev_required_input_coverage_at_5": 0.6,
+  "candidate_pages": 24720,
+  "candidate_recall_by_input": 1.0,
+  "candidate_support_inputs": 451,
+  "glm_requests": 0,
+  "glm_tokens": 0,
+  "index_manifest_sha256": "e643b8232c3603445672616b353b4995487949c89640ad35434c6db4f22417bc",
+  "negative_counts": {
+    "negative_other_high_rank": 459,
+    "negative_statement_type": 109,
+    "negative_wrong_fiscal_period": 32
+  },
+  "negative_pairs_sha256": "87446d7f4de249b1055678a03e5de77c432305c99ebcdf8c188d7543d896b5e1",
+  "queries": 250,
+  "retrieval_results_sha256": "aea2ce2003b6789326ac82ac1765d9c9a74239e77fa260ddde38ccd1d7a88e89",
+  "status": "passed",
+  "support_inputs": 451,
+  "train_pairs": 600,
+  "train_queries_with_2plus_safe_negatives": 200,
+  "uncertain_counts": {
+    "uncertain_metric_mention_or_alternative": 1950,
+    "uncertain_partial_support": 107,
+    "uncertain_value_match": 4
+  }
+}

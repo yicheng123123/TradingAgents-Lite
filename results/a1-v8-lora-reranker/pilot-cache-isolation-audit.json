@@ -1,0 +1,15 @@
+{
+  "current_cache_sha256": "df746a38d06f67eb9bc975b0537cf6d53db82844deb7524070bee73dcd4cef7e",
+  "glm_requests": 0,
+  "glm_tokens": 0,
+  "handling": "Preserved the cache; did not delete or roll back embeddings. The completed V8 index and resumed mining use the separate data/a1-v8/pilot-p4-v1 directory and V8 embeddings.",
+  "historical_v7_data_or_index_hashes_changed": false,
+  "row_delta": 2014,
+  "rows_after_current_read": 9241,
+  "rows_before_interrupted_build_observed": 7227,
+  "status": "recorded_operational_cache_deviation",
+  "v7_freeze_sha256_current": "be22014577992bf5a76376058733d760d7bbd6b7bd8042f3b9db2e188f30f7db",
+  "v7_ignored_small_embedding_cache": "data/a1-v7/small-cache/embeddings.sqlite",
+  "v7_tracked_worktree_clean": true,
+  "v7_worktree_commit": "3c9b9f26db28a92e35a6e2ac7bcaf92e99caf64c"
+}

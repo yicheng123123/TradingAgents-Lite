@@ -1,0 +1,583 @@
+{
+  "schema_version": 1,
+  "status": "issuer_split_frozen_before_query_generation",
+  "frozen_at_utc": "2026-12-02T11:49:45Z",
+  "groups": {
+    "pilot_train": [
+      {
+        "ticker": "AAPL",
+        "cik": "0000320193",
+        "legal_name": "Apple Inc."
+      },
+      {
+        "ticker": "NVDA",
+        "cik": "0001045810",
+        "legal_name": "NVIDIA CORP"
+      },
+      {
+        "ticker": "GOOGL",
+        "cik": "0001652044",
+        "legal_name": "Alphabet Inc."
+      },
+      {
+        "ticker": "META",
+        "cik": "0001326801",
+        "legal_name": "Meta Platforms, Inc."
+      },
+      {
+        "ticker": "ORCL",
+        "cik": "0001341439",
+        "legal_name": "ORACLE CORP"
+      },
+      {
+        "ticker": "CSCO",
+        "cik": "0000858877",
+        "legal_name": "CISCO SYSTEMS, INC."
+      },
+      {
+        "ticker": "QCOM",
+        "cik": "0000804328",
+        "legal_name": "QUALCOMM INC/DE"
+      },
+      {
+        "ticker": "INTC",
+        "cik": "0000050863",
+        "legal_name": "INTEL CORP"
+      },
+      {
+        "ticker": "TXN",
+        "cik": "0000097476",
+        "legal_name": "TEXAS INSTRUMENTS INC"
+      },
+      {
+        "ticker": "CRM",
+        "cik": "0001108524",
+        "legal_name": "Salesforce, Inc."
+      }
+    ],
+    "pilot_dev": [
+      {
+        "ticker": "GS",
+        "cik": "0000886982",
+        "legal_name": "GOLDMAN SACHS GROUP INC"
+      },
+      {
+        "ticker": "BAC",
+        "cik": "0000070858",
+        "legal_name": "BANK OF AMERICA CORP /DE/"
+      },
+      {
+        "ticker": "WFC",
+        "cik": "0000072971",
+        "legal_name": "WELLS FARGO & COMPANY/MN"
+      },
+      {
+        "ticker": "MRK",
+        "cik": "0000310158",
+        "legal_name": "Merck & Co., Inc."
+      },
+      {
+        "ticker": "LLY",
+        "cik": "0000059478",
+        "legal_name": "ELI LILLY & Co"
+      }
+    ],
+    "formal_train_expansion": [
+      {
+        "ticker": "ABBV",
+        "cik": "0001551152",
+        "legal_name": "AbbVie Inc."
+      },
+      {
+        "ticker": "AMGN",
+        "cik": "0000318154",
+        "legal_name": "AMGEN INC"
+      },
+      {
+        "ticker": "GILD",
+        "cik": "0000882095",
+        "legal_name": "GILEAD SCIENCES, INC."
+      },
+      {
+        "ticker": "BMY",
+        "cik": "0000014272",
+        "legal_name": "BRISTOL MYERS SQUIBB CO"
+      },
+      {
+        "ticker": "MDT",
+        "cik": "0001613103",
+        "legal_name": "Medtronic plc"
+      },
+      {
+        "ticker": "ABT",
+        "cik": "0000001800",
+        "legal_name": "ABBOTT LABORATORIES"
+      },
+      {
+        "ticker": "DHR",
+        "cik": "0000313616",
+        "legal_name": "DANAHER CORP /DE/"
+      },
+      {
+        "ticker": "TMO",
+        "cik": "0000097745",
+        "legal_name": "THERMO FISHER SCIENTIFIC INC."
+      },
+      {
+        "ticker": "CAT",
+        "cik": "0000018230",
+        "legal_name": "CATERPILLAR INC"
+      },
+      {
+        "ticker": "DE",
+        "cik": "0000315189",
+        "legal_name": "DEERE & CO"
+      },
+      {
+        "ticker": "HON",
+        "cik": "0000773840",
+        "legal_name": "HONEYWELL INTERNATIONAL INC"
+      },
+      {
+        "ticker": "UPS",
+        "cik": "0001090727",
+        "legal_name": "UNITED PARCEL SERVICE INC"
+      },
+      {
+        "ticker": "FDX",
+        "cik": "0001048911",
+        "legal_name": "FEDEX CORP"
+      },
+      {
+        "ticker": "GE",
+        "cik": "0000040545",
+        "legal_name": "GENERAL ELECTRIC CO"
+      },
+      {
+        "ticker": "UNP",
+        "cik": "0000100885",
+        "legal_name": "UNION PACIFIC CORP"
+      },
+      {
+        "ticker": "ETN",
+        "cik": "0001551182",
+        "legal_name": "Eaton Corp plc"
+      },
+      {
+        "ticker": "EMR",
+        "cik": "0000032604",
+        "legal_name": "EMERSON ELECTRIC CO"
+      },
+      {
+        "ticker": "PGR",
+        "cik": "0000080661",
+        "legal_name": "PROGRESSIVE CORP/OH/"
+      },
+      {
+        "ticker": "TRV",
+        "cik": "0000086312",
+        "legal_name": "TRAVELERS COMPANIES, INC."
+      },
+      {
+        "ticker": "PG",
+        "cik": "0000080424",
+        "legal_name": "PROCTER & GAMBLE Co"
+      }
+    ],
+    "formal_dev_expansion": [
+      {
+        "ticker": "CL",
+        "cik": "0000021665",
+        "legal_name": "COLGATE PALMOLIVE CO"
+      },
+      {
+        "ticker": "HD",
+        "cik": "0000354950",
+        "legal_name": "HOME DEPOT, INC."
+      },
+      {
+        "ticker": "LOW",
+        "cik": "0000060667",
+        "legal_name": "LOWES COMPANIES INC"
+      },
+      {
+        "ticker": "MCD",
+        "cik": "0000063908",
+        "legal_name": "MCDONALDS CORP"
+      },
+      {
+        "ticker": "DIS",
+        "cik": "0001744489",
+        "legal_name": "Walt Disney Co"
+      }
+    ],
+    "independent_test": [
+      {
+        "ticker": "V",
+        "cik": "0001403161",
+        "legal_name": "VISA INC."
+      },
+      {
+        "ticker": "CVX",
+        "cik": "0000093410",
+        "legal_name": "CHEVRON CORP"
+      },
+      {
+        "ticker": "COP",
+        "cik": "0001163165",
+        "legal_name": "CONOCOPHILLIPS"
+      },
+      {
+        "ticker": "SLB",
+        "cik": "0000087347",
+        "legal_name": "SLB LIMITED/NV"
+      },
+      {
+        "ticker": "EOG",
+        "cik": "0000821189",
+        "legal_name": "EOG RESOURCES INC"
+      },
+      {
+        "ticker": "NEE",
+        "cik": "0000753308",
+        "legal_name": "NEXTERA ENERGY INC"
+      },
+      {
+        "ticker": "DUK",
+        "cik": "0001326160",
+        "legal_name": "Duke Energy CORP"
+      },
+      {
+        "ticker": "SO",
+        "cik": "0000092122",
+        "legal_name": "SOUTHERN CO"
+      },
+      {
+        "ticker": "CEG",
+        "cik": "0001868275",
+        "legal_name": "Constellation Energy Corp"
+      },
+      {
+        "ticker": "TGT",
+        "cik": "0000027419",
+        "legal_name": "TARGET CORP"
+      },
+      {
+        "ticker": "TJX",
+        "cik": "0000109198",
+        "legal_name": "TJX COMPANIES INC /DE/"
+      },
+      {
+        "ticker": "SBUX",
+        "cik": "0000829224",
+        "legal_name": "STARBUCKS CORP"
+      },
+      {
+        "ticker": "CMCSA",
+        "cik": "0001166691",
+        "legal_name": "COMCAST CORP"
+      },
+      {
+        "ticker": "T",
+        "cik": "0000732717",
+        "legal_name": "AT&T INC."
+      },
+      {
+        "ticker": "TMUS",
+        "cik": "0001283699",
+        "legal_name": "T-Mobile US, Inc."
+      },
+      {
+        "ticker": "CMI",
+        "cik": "0000026172",
+        "legal_name": "CUMMINS INC"
+      },
+      {
+        "ticker": "PH",
+        "cik": "0000076334",
+        "legal_name": "Parker-Hannifin Corp"
+      },
+      {
+        "ticker": "RTX",
+        "cik": "0000101829",
+        "legal_name": "RTX Corp"
+      },
+      {
+        "ticker": "AMAT",
+        "cik": "0000006951",
+        "legal_name": "APPLIED MATERIALS INC /DE"
+      },
+      {
+        "ticker": "LRCX",
+        "cik": "0000707549",
+        "legal_name": "LAM RESEARCH CORP"
+      },
+      {
+        "ticker": "MU",
+        "cik": "0000723125",
+        "legal_name": "MICRON TECHNOLOGY INC"
+      },
+      {
+        "ticker": "AVGO",
+        "cik": "0001730168",
+        "legal_name": "Broadcom Inc."
+      },
+      {
+        "ticker": "NOW",
+        "cik": "0001373715",
+        "legal_name": "ServiceNow, Inc."
+      },
+      {
+        "ticker": "INTU",
+        "cik": "0000896878",
+        "legal_name": "INTUIT INC."
+      },
+      {
+        "ticker": "ADP",
+        "cik": "0000008670",
+        "legal_name": "AUTOMATIC DATA PROCESSING INC"
+      },
+      {
+        "ticker": "CME",
+        "cik": "0001156375",
+        "legal_name": "CME GROUP INC."
+      },
+      {
+        "ticker": "C",
+        "cik": "0000831001",
+        "legal_name": "CITIGROUP INC"
+      },
+      {
+        "ticker": "MS",
+        "cik": "0000895421",
+        "legal_name": "MORGAN STANLEY"
+      },
+      {
+        "ticker": "SPGI",
+        "cik": "0000064040",
+        "legal_name": "S&P Global Inc."
+      },
+      {
+        "ticker": "ISRG",
+        "cik": "0001035267",
+        "legal_name": "INTUITIVE SURGICAL INC"
+      }
+    ]
+  },
+  "counts": {
+    "pilot_train": 10,
+    "pilot_dev": 5,
+    "formal_train_expansion": 20,
+    "formal_dev_expansion": 5,
+    "independent_test": 30
+  },
+  "financebench_exclusion": {
+    "source_rows": 150,
+    "unique_issuers": 32,
+    "aliases_and_ciks": {
+      "3M": {
+        "tickers": [
+          "MMM"
+        ],
+        "cik": "0000066740"
+      },
+      "AES Corporation": {
+        "tickers": [
+          "AES"
+        ],
+        "cik": "0000874761"
+      },
+      "AMD": {
+        "tickers": [
+          "AMD"
+        ],
+        "cik": "0000002488"
+      },
+      "Activision Blizzard": {
+        "tickers": [
+          "ATVI"
+        ],
+        "cik": "0000718877"
+      },
+      "Adobe": {
+        "tickers": [
+          "ADBE"
+        ],
+        "cik": "0000796343"
+      },
+      "Amazon": {
+        "tickers": [
+          "AMZN"
+        ],
+        "cik": "0001018724"
+      },
+      "Amcor": {
+        "tickers": [
+          "AMCR"
+        ],
+        "cik": "0001748790"
+      },
+      "American Express": {
+        "tickers": [
+          "AXP"
+        ],
+        "cik": "0000004962"
+      },
+      "American Water Works": {
+        "tickers": [
+          "AWK"
+        ],
+        "cik": "0001410636"
+      },
+      "Best Buy": {
+        "tickers": [
+          "BBY"
+        ],
+        "cik": "0000764478"
+      },
+      "Block": {
+        "tickers": [
+          "SQ",
+          "XYZ"
+        ],
+        "cik": "0001512673"
+      },
+      "Boeing": {
+        "tickers": [
+          "BA"
+        ],
+        "cik": "0000012927"
+      },
+      "CVS Health": {
+        "tickers": [
+          "CVS"
+        ],
+        "cik": "0000064803"
+      },
+      "Coca-Cola": {
+        "tickers": [
+          "KO"
+        ],
+        "cik": "0000021344"
+      },
+      "Corning": {
+        "tickers": [
+          "GLW"
+        ],
+        "cik": "0000024741"
+      },
+      "Costco": {
+        "tickers": [
+          "COST"
+        ],
+        "cik": "0000909832"
+      },
+      "Foot Locker": {
+        "tickers": [
+          "FL"
+        ],
+        "cik": "0000850209"
+      },
+      "General Mills": {
+        "tickers": [
+          "GIS"
+        ],
+        "cik": "0000040704"
+      },
+      "JPMorgan": {
+        "tickers": [
+          "JPM"
+        ],
+        "cik": "0000019617"
+      },
+      "Johnson & Johnson": {
+        "tickers": [
+          "JNJ"
+        ],
+        "cik": "0000200406"
+      },
+      "Kraft Heinz": {
+        "tickers": [
+          "KHC"
+        ],
+        "cik": "0001637459"
+      },
+      "Lockheed Martin": {
+        "tickers": [
+          "LMT"
+        ],
+        "cik": "0000936468"
+      },
+      "MGM Resorts": {
+        "tickers": [
+          "MGM"
+        ],
+        "cik": "0000789570"
+      },
+      "Microsoft": {
+        "tickers": [
+          "MSFT"
+        ],
+        "cik": "0000789019"
+      },
+      "Netflix": {
+        "tickers": [
+          "NFLX"
+        ],
+        "cik": "0001065280"
+      },
+      "Nike": {
+        "tickers": [
+          "NKE"
+        ],
+        "cik": "0000320187"
+      },
+      "Paypal": {
+        "tickers": [
+          "PYPL"
+        ],
+        "cik": "0001633917"
+      },
+      "PepsiCo": {
+        "tickers": [
+          "PEP"
+        ],
+        "cik": "0000077476"
+      },
+      "Pfizer": {
+        "tickers": [
+          "PFE"
+        ],
+        "cik": "0000078003"
+      },
+      "Ulta Beauty": {
+        "tickers": [
+          "ULTA"
+        ],
+        "cik": "0001403568"
+      },
+      "Verizon": {
+        "tickers": [
+          "VZ"
+        ],
+        "cik": "0000732712"
+      },
+      "Walmart": {
+        "tickers": [
+          "WMT"
+        ],
+        "cik": "0000104169"
+      }
+    },
+    "screen_result": "No exact ticker or CIK overlaps; Activision/Microsoft acquisition and Block/Square historical alias screened."
+  },
+  "source_hashes": {
+    "sec_map_sha256": "e7c4b10f0d1e52e297fa568f45895ae795136bc5424d109a7bd2a5ac775dae9b",
+    "sec_map_gz_sha256": "2dcf342f7376757c3bb905cb409d20e0c975db192dfea93f2d645125427144b9",
+    "financebench_sha256": "a5a2aa673e573e55675fc3c0f9aa38c1cf59d2abc91edb077534f71f10a71877"
+  },
+  "private_test_scope": "issuer assignments only; no test reports, questions or labels collected",
+  "query_generation_started": false,
+  "glm_calls": 0,
+  "affiliation_gate": "Before admitting a PDF, confirm issuer identity and subsidiaries/ownership using the filing; unresolved cross-partition relationships are excluded. SEC ticker map is not a complete historical ownership graph."
+}

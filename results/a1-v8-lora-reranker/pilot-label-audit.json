@@ -1,0 +1,92 @@
+{
+  "dev_count": 50,
+  "dev_sha256": "c9427e239a7824c11abbeb0154dae0a552aecc9f07d2bf9ebfb764f43b751e23",
+  "glm_requests": 0,
+  "glm_tokens": 0,
+  "independent_formula_verified": 250,
+  "independent_test_accessed": false,
+  "manual_review_note": "The stratified sample and visual transcription records were manually inspected; automated formula/PDF offset audit passed for all 250. No independent-Test content was opened.",
+  "manual_sample": [
+    {
+      "partition": "train",
+      "query_id_sha256": "83dfe04ae8c9799072d4a8956eac04a9dbe0edcfd380c7622f4cca8a14b21cd5",
+      "query_type": "direct_metric",
+      "question_answer_evidence_consistent": true
+    },
+    {
+      "partition": "train",
+      "query_id_sha256": "76ba9c60a33c2ebd61333f0adf0e29f80e581bdddb22dc848682eaacfc8f2884",
+      "query_type": "cross_year_comparison",
+      "question_answer_evidence_consistent": true
+    },
+    {
+      "partition": "train",
+      "query_id_sha256": "726a16227c7369a73dd932f797a6f8d0e74331bf1764f296d38abfafddbf8707",
+      "query_type": "growth",
+      "question_answer_evidence_consistent": true
+    },
+    {
+      "partition": "train",
+      "query_id_sha256": "fd8a51e76b07844a14d1c96d46ef3195b8d88adbc946b4de9fe447824c8d5431",
+      "query_type": "ratio",
+      "question_answer_evidence_consistent": true
+    },
+    {
+      "partition": "train",
+      "query_id_sha256": "f4fa57262c24e3847ff87e7cf9c8159937d6617286c914cc7293c8e54ea71899",
+      "query_type": "period_distinction",
+      "question_answer_evidence_consistent": true
+    },
+    {
+      "partition": "train",
+      "query_id_sha256": "e581853b90ab74fc22db9fec8eb9fd863145c8387ecba8bb7216c323afca00c2",
+      "query_type": "multi_page_evidence",
+      "question_answer_evidence_consistent": true
+    },
+    {
+      "partition": "dev",
+      "query_id_sha256": "9f388e435c1f1bfefd39fd546563b0c93fe36d905aef7904d6aa9faf52eb1a93",
+      "query_type": "direct_metric",
+      "question_answer_evidence_consistent": true
+    },
+    {
+      "partition": "dev",
+      "query_id_sha256": "04d1c5bc269cf812e82dca0e7ca64009b036afd49fb1c7ff43b803dff49e73cc",
+      "query_type": "cross_year_comparison",
+      "question_answer_evidence_consistent": true
+    },
+    {
+      "partition": "dev",
+      "query_id_sha256": "4eb71100b92258e43634400ad4f5d4509736d25f96bbae62d85f21bcaac65b6c",
+      "query_type": "growth",
+      "question_answer_evidence_consistent": true
+    },
+    {
+      "partition": "dev",
+      "query_id_sha256": "e94c8644a5e3382a617dcf9c566afe3b771fb3d7850fa1d963c277736867bbcc",
+      "query_type": "ratio",
+      "question_answer_evidence_consistent": true
+    },
+    {
+      "partition": "dev",
+      "query_id_sha256": "1bfb38a268dc586af1a87e4b38ae1f0a586dbf1eb6602ba0221a826a22ee74a0",
+      "query_type": "period_distinction",
+      "question_answer_evidence_consistent": true
+    },
+    {
+      "partition": "dev",
+      "query_id_sha256": "d5b633730e1d3c2475f7b04b00ae5ea16250db2df6a607a58b0aa60d77dc0e93",
+      "query_type": "multi_page_evidence",
+      "question_answer_evidence_consistent": true
+    }
+  ],
+  "remaining_records_pending_manual_review": 238,
+  "schema_version": 2,
+  "source_offset_spans_verified": 618,
+  "status": "passed_with_stratified_sample",
+  "stratified_manual_sample_count": 12,
+  "train_count": 200,
+  "train_sha256": "f5200af43b4cc86db2bb7a389491a7a1abc1ff263f4a1afc0823a9e8a3b022f8",
+  "visual_source_rows_checked": 9,
+  "visual_source_scope": "GOOGL financial statement rows and MRK balance-sheet assets row; SEC fact same accession cross-check"
+}

@@ -1,0 +1,17 @@
+{
+  "adapter_config_sha256": "b3f15d28cf95d56c0460ba02e6406a12767ed52fcde138e4159659ec54c58ca9",
+  "adapter_dir_local_only": "data/a1-v8/pilot-adapter-v1",
+  "adapter_weights_sha256": "476a63b479de9ec5140417db1ae0f8cab06ab352cbdac5fe647cba549bc6ded0",
+  "epochs": 1,
+  "freeze_sha256": "a7d98ec001c0100e7355f82840b4b4863b91a0adc9f407ff22ad006ed30c1fd1",
+  "glm_requests": 0,
+  "glm_tokens": 0,
+  "gradient_accumulation": 4,
+  "optimizer_state_bytes": 36701056,
+  "optimizer_steps": 50,
+  "pair_count": 600,
+  "status": "one_epoch_completed",
+  "train_queries": 200,
+  "training_peak_allocated_bytes": 2638123008,
+  "training_peak_reserved_bytes": 2885681152
+}

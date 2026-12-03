@@ -1,5 +1,13 @@
 # A1-V8 数据卡
 
+## 当前 Evidence-first Pilot
+
+当前独立 Pilot 使用 15 家官方年报 PDF 生成 Train 200 / Dev 50 查询，公式校验 250/250，源偏移校验 618/618。发行人按已冻结 issuer-split.json 隔离。完整数据、PDF、问题、答案和种子仅存本地；未生成或访问 Independent Test。详细的标签审核边界、V1 假负例发现、V2 负例筛选和 LoRA/Dev 结果见 [Pilot 数据卡](pilot-dataset-card.md) 与 [Pilot 报告](PILOT_REPORT.md)。
+
+本页后续的 FinQA/TAT-QA 内容记录的是此前的外部 QA 反向页码映射路线，保留为历史数据源审计，不代表当前 Pilot 仍为零数据。
+
+## 历史外部 QA 数据源审计
+
 ## 来源与审查结果
 
 - **FinQA**：使用固定的上游 Train 文件，共 6,251 道题。项目数据页声明 CC BY 4.0，固定仓库的 LICENSE 是 MIT，论文记录底层 FinTabNet 的 CDLA 来源。发行人 PDF、FinTabNet 切页和题目注释由不同来源发布。对应关系和使用范围需记录到报告级。[项目数据页](https://finqasite.github.io/about.html) · [固定 Train 文件](https://github.com/czyssrs/FinQA/blob/0f16e2867befa6840783e58be38c9efb9229d742/dataset/train.json) · [论文](https://aclanthology.org/2021.emnlp-main.300/)
@@ -18,4 +26,4 @@ FinanceBench 源文件有 150 行、32 个公司标签。V7 固定评测是其�
 
 ADI 的 9 题中，3 题的全部可检查锚点唯一匹配原文页，物理 0 基页号均为 FinQA 提示页号减 1。5 题未命中精确锚点，1 题锚点不足。这项结果只说明文本定位的可行性，未核验所有同义、比较年或合并口径证据，亦未完成负例审查。
 
-实际通过审计的 Train、Dev 和 Independent Test 均为 0。单/多证据、期间、财务指标、表格和文本的训练分布暂无可用估计。文件和对应状态见 [data-manifest.json](data-manifest.json)、[leakage-audit.json](leakage-audit.json) 和 [pdf-locator-probe.json](pdf-locator-probe.json)。
+在外部 QA 映射路线中，实际通过完整审计的 Train、Dev 和 Independent Test 均为 0；当前独立 Evidence-first Pilot 的 Train/Dev 状态见本页开头。单/多证据、期间、财务指标、表格和文本的训练分布暂无可用估计。文件和对应状态见 [data-manifest.json](data-manifest.json)、[leakage-audit.json](leakage-audit.json) 和 [pdf-locator-probe.json](pdf-locator-probe.json)。

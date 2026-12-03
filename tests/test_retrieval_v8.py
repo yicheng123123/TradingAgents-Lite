@@ -45,6 +45,37 @@ def test_qwen_inputs_reserve_prefix_and_suffix_inside_cap():
     assert row[:3] == [1, 2, 5] and row[-1] == 3
 
 
+
+def test_add_adapter_rebinds_ranker_scoring_model(monkeypatch):
+    import sys
+    import types
+
+    from tradingagents_lite.retrieval_v8_lora import add_adapter
+
+    class Param:
+        requires_grad = True
+
+    class Wrapped:
+        def __init__(self, base):
+            self.base = base
+
+        def named_parameters(self):
+            return [("model.layers.0.q_proj.lora_A.default.weight", Param())]
+
+    def get_peft_model(base, config):
+        return Wrapped(base)
+
+    monkeypatch.setitem(sys.modules, "peft", types.SimpleNamespace(
+        LoraConfig=lambda **kwargs: kwargs,
+        TaskType=types.SimpleNamespace(CAUSAL_LM="causal"),
+        get_peft_model=get_peft_model,
+    ))
+    base = object()
+    ranker = SimpleNamespace(model=base)
+    adapter = add_adapter(ranker, gradient_checkpointing=False)
+    assert adapter is ranker.model
+    assert adapter.base is base
+
 def test_last_effective_token_and_gradient_with_padding():
     torch = pytest.importorskip("torch")
     states = torch.arange(8, dtype=torch.float32).reshape(2, 4, 1).requires_grad_()

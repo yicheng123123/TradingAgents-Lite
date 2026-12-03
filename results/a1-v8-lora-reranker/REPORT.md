@@ -1,6 +1,12 @@
 # A1-V8 金融 Hard Negative LoRA
 
-**状态：停在数据审计，正式训练和 V8 评测尚未开始。** 本轮固化了数据与训练协议、V7 推理输入，并核验外部数据的来源和页级定位。两套外部标注均未形成符合本项目隔离和证据要求的训练集。
+**当前状态：Pilot 数据、20-step GPU 资源预检、单 epoch LoRA 训练及 50 条 Dev 配对评测已完成。** Dev Recall@5 为 Base 49.00%、Pilot LoRA 79.91%。真实 GLM 请求/Token 为 0。评测使用小样本模板生成 Dev，不代表独立泛化；独立 Test 未访问。
+
+详见 [Pilot 报告](PILOT_REPORT.md)、[Pilot 数据卡](pilot-dataset-card.md)、[训练日志](pilot-training-log.csv)、[资源记录](pilot-resource-profile.json) 和 [结果 JSON](pilot-results.json)。
+
+## 历史发现阶段记录（保留）
+
+以下内容保留了证据优先路线实施前的外部 QA 数据源审计。其“训练和评测尚未开始”状态是历史记录，已由上述 Pilot 阶段完成情况更新。
 
 ## V7 冻结基线
 

@@ -1,0 +1,50 @@
+{
+  "config": {
+    "epochs": 1,
+    "gradient_checkpointing": true,
+    "learning_rate": 0.0001,
+    "lora": {
+      "alpha": 32,
+      "dropout": 0.05,
+      "r": 16,
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj"
+      ]
+    },
+    "loss": "per_query_mean_softplus_pairwise",
+    "max_grad_norm": 1.0,
+    "max_length": 2048,
+    "microbatch_queries": 1,
+    "model": "Qwen3-Reranker-0.6B",
+    "optimizer": "AdamW",
+    "precision": "fp16",
+    "preflight_gradient_accumulation": 4,
+    "preflight_steps": 20,
+    "revision": "e61197ed45024b0ed8a2d74b80b4d909f1255473",
+    "shuffle_seed": 20261203,
+    "training_gradient_accumulation": 4,
+    "weight_decay": 0.01
+  },
+  "dev_labels_accessed_for_training": false,
+  "dev_queries": 50,
+  "glm_requests": 0,
+  "glm_tokens": 0,
+  "independent_test_accessed": false,
+  "input_hashes": {
+    "audit_code": "1c40d334c2fea2c5c9f7889278c578a8954c710341c3c1a002e8296cdfd397a7",
+    "dev_queries": "c9427e239a7824c11abbeb0154dae0a552aecc9f07d2bf9ebfb764f43b751e23",
+    "hard_negative_summary": "93779f42ff88097ce103258632fbea32fe6cf656a64d3860991a468c67557d3a",
+    "lora_code": "fe46234a001abd69a2cebcfa21f900faa4839730d133a8f572a23c61ead129b3",
+    "mining_code": "2a884bf34affb62dcd39b3c2b62ba6c64b3e1a1dfc8cb598872e87d39348cb5b",
+    "retrieval_candidate_archive": "d8d653215b3b4229bb54ffd25fabbee78605b15eac9cf3c72942d9c3a6f2c8cb",
+    "retrieval_index_manifest": "e643b8232c3603445672616b353b4995487949c89640ad35434c6db4f22417bc",
+    "train_queries": "f5200af43b4cc86db2bb7a389491a7a1abc1ff263f4a1afc0823a9e8a3b022f8",
+    "training_pairs": "11aa4d5224ee9b2cb025bf63a78ceacf501f177ae9a24009e8777d97c1c206af"
+  },
+  "pair_count": 600,
+  "status": "frozen_before_optimizer_steps",
+  "train_queries": 200
+}
