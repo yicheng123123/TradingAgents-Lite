@@ -1,1 +1,62 @@
-{"adapter_probe_peak_allocated_bytes": 1378952704, "adapter_probe_peak_reserved_bytes": 1436549120, "base_weight_sha256": "27cd75a405b9c1b46b59abfd88aaa209e6fed2a1972cde9b70e7659537c5e65b", "bf16_supported": true, "cuda": "12.6", "data": "synthetic_strings_for_inference_only", "direct_v7_probability_max_abs_difference": 1.4901161193847656e-08, "free_gpu_after_base_load_bytes": 6227492864, "glm_requests": 0, "glm_tokens": 0, "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU", "initialized_adapter_logit_margin_max_abs_difference": 0.0, "model_revision": "e61197ed45024b0ed8a2d74b80b4d909f1255473", "optimizer_state_bytes": null, "sequence_lengths": [81, 2048], "status": "zero_step_check_passed", "total_gpu_bytes": 8585216000, "total_parameters": 600364032, "trainable_parameters": 4587520, "trainable_percent": 0.7641230579249625, "training_peak_gpu_bytes": null, "training_steps": 0, "versions": {"accelerate": "1.14.0", "peft": "0.22.0", "torch": "2.14.0+cu126", "transformers": "5.24.0"}}
+{
+  "adapter_probe_peak_allocated_bytes": 1378952704,
+  "adapter_probe_peak_reserved_bytes": 1436549120,
+  "base_weight_sha256": "27cd75a405b9c1b46b59abfd88aaa209e6fed2a1972cde9b70e7659537c5e65b",
+  "bf16_supported": true,
+  "cuda": "12.6",
+  "data": "synthetic_strings_for_inference_only",
+  "direct_v7_probability_max_abs_difference": 1.4901161193847656e-08,
+  "free_gpu_after_base_load_bytes": 6227492864,
+  "glm_requests": 0,
+  "glm_tokens": 0,
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "initialized_adapter_logit_margin_max_abs_difference": 0.0,
+  "model_revision": "e61197ed45024b0ed8a2d74b80b4d909f1255473",
+  "one_epoch_training_step_seconds_sum": 763.725518,
+  "optimizer_state_bytes": null,
+  "pre_public_replay_status": "zero_step_check_passed",
+  "public_replay": {
+    "base_rankings_reused": true,
+    "batch_and_merge_reason": "Batch-2 and safe-merge synthetic parity preflight changed Top-10 order or score margins; retained batch-1 unmerged path.",
+    "batch_size": 1,
+    "candidate_retrieval_recomputed": false,
+    "cuda": "12.6",
+    "forward_latency_ms": {
+      "mean": 13521.472519141418,
+      "p50": 13092.91696500003,
+      "p95": 16196.191682100038
+    },
+    "forward_latency_scope": "Measured reranker model forward only, starting after tokenization and including CUDA synchronization; excludes tokenizer, retrieval, indexing and input assembly. Historical V7 latency is end-to-end.",
+    "glm_requests": 0,
+    "glm_tokens": 0,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "gpu_utilization_trace_captured": false,
+    "lora_merged": false,
+    "peak_inference_allocated_bytes": null,
+    "peak_inference_reserved_bytes": null,
+    "peft": "0.22.0",
+    "prediction_sha256": "80312080df7b880f7d03121a049532b2d0b7f90a3983bbf564db6dbf5600632c",
+    "shared_prefix_optimization_used": false,
+    "shared_prefix_reason": "Wrapper-compatible preflight was not equivalent to the frozen ranking path.",
+    "status": "99_of_99_predictions_frozen_and_scored",
+    "torch": "2.14.0+cu126",
+    "transformers": "5.24.0"
+  },
+  "sequence_lengths": [
+    81,
+    2048
+  ],
+  "status": "pilot_training_and_public_replay_completed",
+  "total_gpu_bytes": 8585216000,
+  "total_parameters": 600364032,
+  "trainable_parameters": 4587520,
+  "trainable_percent": 0.7641230579249625,
+  "training_peak_gpu_bytes": null,
+  "training_steps": 0,
+  "versions": {
+    "accelerate": "1.14.0",
+    "peft": "0.22.0",
+    "torch": "2.14.0+cu126",
+    "transformers": "5.24.0"
+  }
+}

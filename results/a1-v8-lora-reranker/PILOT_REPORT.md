@@ -1,6 +1,6 @@
 # A1-V8 Evidence-first Pilot Report
 
-**状态：Pilot 训练及 Development 评测完成。** 这是基于 10 家 Train / 5 家 Dev 发行人的小样本实验；Dev 已用于阶段门禁，不是独立泛化测试。独立 Test（30 家）未下载、未生成问题或标签，FinanceBench 历史 99 题和其他 Holdout 均未运行。
+**状态：Pilot 训练、Development 评测及FinanceBench 99题历史公开复评均已完成。** 训练仅使用10家Train/5家Dev发行人；Dev已用于门槛选择，不是独立泛化测试。独立Test（30家）未下载、未生成问题或标签；其他Holdout未访问。
 
 ## 数据与标签
 
@@ -48,10 +48,27 @@
 
 Dev Recall@5 超过预设 +3 pp 工程门槛。无类别或公司级 Recall@5 退化；但 50 题、5 家公司、模板生成数据与有限人工核验不足以声称统计显著、真实财报泛化或超过 V7 公开 FinanceBench 成绩。
 
+## FinanceBench final public replay
+
+按冻结的V7 P4-hybrid/100候选、原始候选顺序、Joint Page/Chunk输入、提示和Tokenizer、2048最大长度、Top-5及评分规则评估99题。复用V7全部Base排名；候选检索和Embedding不重算。预测99/99冻结后才读取Gold/证据标签。
+
+| 指标 | V7 Base | Pilot LoRA |
+|---|---:|---:|
+| Page Recall@1 | 32.83% | 43.94% |
+| Page Recall@3 | 62.12% | 68.35% |
+| Page Recall@5 | 68.01% | **75.93%** |
+| Page Recall@10 | 77.61% | 86.53% |
+| MRR@10 | 0.5246 | 0.6329 |
+| Candidate Oracle@5 | 93.43% | 93.43% |
+
+相对V7 Recall@5增加7.91 pp；21个公司簇配对bootstrap 95% CI为[+1.08,+16.19] pp。逐题变化15改善、7下降、77持平。单证据题77道：70.13%→77.92%；多证据题22道：60.61%→68.94%。完整财务行的V7 v51代理覆盖：650/1218（53.37%）→820/1218（67.32%）。
+
+V8 reranker forward mean/P50/P95为13.52/13.09/16.20秒，不含Tokenizer/检索/索引/装配；V7历史延迟为端到端，不能直接比较。公开基准已反复使用；这不是独立泛化或FinanceBench问答准确率。
+
 ## 决策与限制
 
-**数据扩展门：GO。** 按冻结发行人划分扩展至 1,000–2,000 条训练查询，并增加 5 家 Dev 发行人；只在 Train 上训练、以 Dev 选型。扩展前应增加负例假阳性抽查，重点检查 PDF 文本编码质量；不得生成或查看 30 家独立 Test 的 PDF、问题或标签。扩展完成后再决定是否进行正式训练。此次结果不授权使用独立 Test 选型。
+**数据扩展门：停止。** 按本次资源与范围调整，不再下载财报、修复来源、扩大Train/Dev、生成180题独立Test或进行新训练。已有缓存、审计、PDF及中间产物均保留；检查时没有下载、解析或训练进程。唯一Pilot Adapter依据预冻结Development门槛选择，FinanceBench结果没有用于更换checkpoint。
 
-FinanceBench 公开复评与 V7 冻结输入未改。V7 本地忽略的 embedding 小缓存曾被一次中断构建误写入 2,014 条；缓存予以保留，V7 tracked worktree 和 freeze 输入保持不变，后续 V8 索引使用独立目录。详见[缓存隔离审计](pilot-cache-isolation-audit.json)。
+训练核验：Qwen3-Reranker-0.6B revision e61197ed45024b0ed8a2d74b80b4d909f1255473；Adapter SHA-256 476a63b479de9ec5140417db1ae0f8cab06ab352cbdac5fe647cba549bc6ded0；200查询、600 pairs、1 epoch、50 optimizer steps；step日志合计763.73秒；训练峰值显存约2.64/2.89 GB allocated/reserved。Adapter权重仅在本机。预测SHA-256 80312080df7b880f7d03121a049532b2d0b7f90a3983bbf564db6dbf5600632c，Gold在预测冻结后才读取。GLM请求/Token为0。
 
-全量测试：277 passed、4 skipped、15 failed、13 errors；失败/错误均在 A3、B1、Counterfactual、Data V2 旧夹具与缺失本地归档路径中，未涉及 V7/V8 检索测试。全部 V7/V8 相关回归为 37 passed、2 skipped。详细内容见[测试记录](TESTS.md)。
+此前上下文曾显示两条公开测试查询，但未出现Gold或标签，也没有据此调整策略；历史V7和更早归档均保留。完整结果见总报告、结果JSON、freeze、资源和测试记录。早期缓存隔离审计仍保留于pilot-cache-isolation-audit.json。

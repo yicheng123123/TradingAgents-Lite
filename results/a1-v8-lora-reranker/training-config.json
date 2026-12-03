@@ -1,30 +1,67 @@
 {
-  "status": "registered_not_run",
-  "model": "Qwen/Qwen3-Reranker-0.6B",
-  "revision": "e61197ed45024b0ed8a2d74b80b4d909f1255473",
-  "weights_sha256": "27cd75a405b9c1b46b59abfd88aaa209e6fed2a1972cde9b70e7659537c5e65b",
-  "lora": {
-    "r": 16,
-    "lora_alpha": 32,
-    "lora_dropout": 0.05,
-    "target_modules": [
-      "q_proj",
-      "k_proj",
-      "v_proj",
-      "o_proj"
-    ],
-    "bias": "none"
-  },
-  "optimizer": {
-    "name": "AdamW",
+  "actual_pilot_config": {
+    "epochs": 1,
+    "gradient_checkpointing": true,
     "learning_rate": 0.0001,
-    "weight_decay": 0.01,
-    "max_grad_norm": 1,
-    "warmup_ratio": 0.05
+    "lora": {
+      "alpha": 32,
+      "dropout": 0.05,
+      "r": 16,
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj"
+      ]
+    },
+    "loss": "per_query_mean_softplus_pairwise",
+    "max_grad_norm": 1.0,
+    "max_length": 2048,
+    "microbatch_queries": 1,
+    "model": "Qwen3-Reranker-0.6B",
+    "optimizer": "AdamW",
+    "precision": "fp16",
+    "preflight_gradient_accumulation": 4,
+    "preflight_steps": 20,
+    "revision": "e61197ed45024b0ed8a2d74b80b4d909f1255473",
+    "shuffle_seed": 20261203,
+    "training_gradient_accumulation": 4,
+    "weight_decay": 0.01
   },
-  "max_epochs": 3,
-  "max_length": 2048,
-  "evaluation_precision": "FP16",
-  "loss": "per-query mean pairwise softplus then mean over queries",
-  "model_selection": "new Dev only: Page Recall@5, Recall@1, MRR, complete financial row coverage"
+  "adapter_weights_sha256": "476a63b479de9ec5140417db1ae0f8cab06ab352cbdac5fe647cba549bc6ded0",
+  "base_weights_sha256": "27cd75a405b9c1b46b59abfd88aaa209e6fed2a1972cde9b70e7659537c5e65b",
+  "historical_registered_plan": {
+    "evaluation_precision": "FP16",
+    "lora": {
+      "bias": "none",
+      "lora_alpha": 32,
+      "lora_dropout": 0.05,
+      "r": 16,
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj"
+      ]
+    },
+    "loss": "per-query mean pairwise softplus then mean over queries",
+    "max_epochs": 3,
+    "max_length": 2048,
+    "model": "Qwen/Qwen3-Reranker-0.6B",
+    "model_selection": "new Dev only: Page Recall@5, Recall@1, MRR, complete financial row coverage",
+    "optimizer": {
+      "learning_rate": 0.0001,
+      "max_grad_norm": 1,
+      "name": "AdamW",
+      "warmup_ratio": 0.05,
+      "weight_decay": 0.01
+    },
+    "revision": "e61197ed45024b0ed8a2d74b80b4d909f1255473",
+    "status": "registered_not_run",
+    "weights_sha256": "27cd75a405b9c1b46b59abfd88aaa209e6fed2a1972cde9b70e7659537c5e65b"
+  },
+  "status": "one_epoch_pilot_completed",
+  "training_data_manifest_sha256": "3298e4f520478ab881cc1087b75ca15c5a0532a4ad4e5a497e82791a0ac855a9",
+  "training_log_sha256": "1485f449519cba84e0522a7a823fc9a4ff4abdd78661cd6ec02e6e544a141cc1",
+  "training_steps": 50
 }

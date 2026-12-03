@@ -1,28 +1,47 @@
-# A1-V8 金融 Hard Negative LoRA
+# A1-V8 Pilot LoRA FinanceBench 公开复评
 
-**当前状态：Pilot 数据、20-step GPU 资源预检、单 epoch LoRA 训练及 50 条 Dev 配对评测已完成。** Dev Recall@5 为 Base 49.00%、Pilot LoRA 79.91%。真实 GLM 请求/Token 为 0。评测使用小样本模板生成 Dev，不代表独立泛化；独立 Test 未访问。
+**最终状态：数据扩展已停止；Pilot LoRA 的99道 FinanceBench 历史公开题已完成一次复评并评分。** 本轮没有继续下载财报、修复 PDF 来源、扩大数据集、开展新训练或调用 GLM。
 
-详见 [Pilot 报告](PILOT_REPORT.md)、[Pilot 数据卡](pilot-dataset-card.md)、[训练日志](pilot-training-log.csv)、[资源记录](pilot-resource-profile.json) 和 [结果 JSON](pilot-results.json)。
+## 范围调整
 
-## 历史发现阶段记录（保留）
+启动及结束检查都没有发现 V8 财报下载、PDF 解析或训练进程，因此没有杀死 Python 进程。已有缓存、来源审计、PDF、数据和中间产物全部保留。Union Pacific、Gilead、Medtronic 等来源问题未修复；Train/Dev 未扩大；原计划180题独立测试未生成；没有开展第二轮训练。
 
-以下内容保留了证据优先路线实施前的外部 QA 数据源审计。其“训练和评测尚未开始”状态是历史记录，已由上述 Pilot 阶段完成情况更新。
+## Pilot 模型冻结
 
-## V7 冻结基线
+- Base：Qwen3-Reranker-0.6B，revision e61197ed45024b0ed8a2d74b80b4d909f1255473。
+- Base 权重 SHA-256：27cd75a405b9c1b46b59abfd88aaa209e6fed2a1972cde9b70e7659537c5e65b。
+- Adapter SHA-256：476a63b479de9ec5140417db1ae0f8cab06ab352cbdac5fe647cba549bc6ded0；Adapter config SHA-256：b3f15d28cf95d56c0460ba02e6406a12767ed52fcde138e4159659ec54c58ca9。
+- 数据清单 SHA-256：3298e4f520478ab881cc1087b75ca15c5a0532a4ad4e5a497e82791a0ac855a9。训练冻结、结果与日志 SHA 均在 freeze.json 逐项记录。
+- 实际训练：200 Train queries、600 pairs、1 epoch、50 optimizer steps；日志 step 时间合计763.73秒，不包含初始化和评估。
+- RTX 4060 Laptop 训练峰值：2.64 GB allocated / 2.89 GB reserved。
+- Checkpoint：唯一的一轮训练最终 Adapter，依据预冻结 Dev 门槛选择；无竞争 checkpoint。权重仅保留本机，未提交。
+- Dev：Base Recall@5 49.00%，LoRA 79.91%，+30.90 pp；首个支持页排名改善32、下降5、持平13；5家发行人均无Recall@5下降。Dev已用于选择，不能证明独立泛化。
 
-V1/R3 Page Recall@5 为 39.90%，V6 为 59.09%。V7 Calibration 49 题为 80.61%。V7 的 99 题公开复评 Page Recall@5 为 68.01%，Candidate Oracle@5 为 93.43%，Recall@1/10 为 32.83% / 77.61%，平均及 P95 延迟为 22.27 / 31.63 秒。80% 是 V8 公开复评研究目标。V8 尚无测量值。[基线核验](baseline-audit.json) · [V7 原始报告](../a1-v7-page-ranking/REPORT.md)
+## FinanceBench 公开复评
 
-对 49 道 Calibration 和 99 道公开题，从只读 V7 索引与缓存重建 P4-hybrid/100 的 Joint Page/Chunk 输入，检查代表 Chunk 顺序与完整 Chunk 池，148/148 道与历史归档一致。捕获 14,646 对 Query–Page 输入，归档两个输入文件的 SHA-256。源 PDF 正文与逐题查询只留在忽略跟踪的本地目录。[输入清单](v7-input-manifest.json) · [历史候选对照](v7-input-parity.json)
+复用V7固定P4-hybrid/100候选池、99题候选及顺序、Joint Page/Chunk输入、Qwen3-Reranker、提示和Tokenizer、最大长度2048、Top-5及V7页级评分。复用全部99个V7 Base排名与9876候选对，不重跑检索或Embedding。唯一推理变化为加载已冻结Adapter。99/99预测及哈希冻结后才由独立评分器读取公开 Gold/证据标签；Gold不进入模型输入。
 
-## 数据审计
+| 配置 | 题数 | Recall@1 | Recall@3 | Recall@5 | Recall@10 | MRR@10 | Candidate Oracle@5 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| V7 Base | 99 | 32.83% | 62.12% | 68.01% | 77.61% | 0.5246 | 93.43% |
+| V8 Pilot LoRA | 99 | 43.94% | 68.35% | **75.93%** | 86.53% | 0.6329 | 93.43% |
 
-- **FinQA**：6,251 道训练题。按 FinanceBench 公开发行人已知 ticker 初筛排除 824 题。其余 5,427 题仍需确认历史公司及关联发行人、原报告版本与完整支持页。
-- **TAT-QA**：13,215 道训练题。固定上游文件缺少发行人、财报和页定位键。页标签和跨公司排除条件无法从该文件单独落实。
-- **ADI 2009 年报验证**：PDF 下载镜像可读。9 题中 3 题的证据锚点唯一匹配，5 题未命中精确锚点，1 题锚点不足。精确匹配没有验证所有替代支持页，也未审核负例。
-- **数据门**：Train 0、Dev 0、独立测试 0。发行人/财报重叠检查、问题和证据近重复复核及假负例抽查尚未通过完整审计。Hard Negative 挖掘尚未运行。[数据卡](DATASET_CARD.md) · [泄漏审计](leakage-audit.json) · [难例状态](hard-negative-audit.json)
+历史Page Recall@5：V1/R3 39.90%、V6 59.09%、V7 68.01%、V8 75.93%。V8较V7提升7.91个百分点，仍比80%研究目标低4.07个百分点。
 
-## 排序实现与 GPU 检查
+逐题配对：改善15、下降7、持平77。21个公司簇的20,000次配对bootstrap估计平均 +7.91 pp，95% CI [+1.08,+16.19] pp。此区间只描述这组重复使用的公开题，不构成独立泛化证据。
 
-新增 V7 通用提示、2048 token 截断、最后有效位置 yes/no logit 差、可微前向及查询内 pairwise softplus 核心。RTX 4060 在 2048-token 合成输入上通过零步推理。冻结 revision 与权重哈希通过核验，LoRA 可训练参数为 4,587,520 / 600,364,032（0.7641%），初始化 logit 差为 0。该推理峰值为约 1.28 GiB allocated / 1.34 GiB reserved。20–50 步资源预检、训练循环与断点恢复验收、训练峰值和最终 Adapter 尚未完成。[资源记录](resource-profile.json) · [测试记录](TESTS.md)
+单证据77题 Recall@5：70.13%→77.92%；多证据22题：60.61%→68.94%。完整财务行使用V7 v51数值源行代理口径：V7 650/1218（53.37%），V8 820/1218（67.32%）；它不是答案准确率。Candidate Oracle仍为93.43%，候选外仍有7题支持页。
 
-本轮真实 GLM 请求和 Token 均为 0。训练、消融、独立评分以及公开复评尚无结果，损失与召回图表待实际训练和预测产出。历史图表继续引用 [V7 原始历史曲线](../a1-v7-page-ranking/historical-recall.svg)。恢复工作的前提是取得可核验的合规页级语料，补全发行人和标签审计并冻结数据。[复现命令](COMMANDS.md) · [预注册协议](PROTOCOL.md)
+V8模型forward mean/P50/P95为13.52/13.09/16.20秒，计时从tokenizer输出后开始并包含CUDA同步，不含tokenizer、检索、索引与上下文装配。V7的22.27/31.63秒是端到端值，口径不同，不直接比较。Batch 2和LoRA merge合成预检改变Top-10顺序/分数，因此正式推理固定batch 1、未merge；共享前缀路径也未通过等价预检。正式推理峰值显存和GPU利用率未采集。
+
+## 解释边界
+
+FinanceBench公开题已在V1–V7中多次复用，本轮是历史公开集复评，不是独立测试；Development参与模型选择。本项目上下文在此前还显示过两条公开查询（financebench_id_03029、financebench_id_01226），没有显示Gold/标签，也没有据此调整Prompt、模型或策略，因此盲测解释进一步受限。本结果是页级检索排序，不是金融问答准确率，也不代表达到80%。
+
+真实GLM请求与Token均为0。原始QA审计、旧Pilot轨迹、错误记录、PDF和缓存保持不变。V8在本次结果后停止，不自动扩展、不开展第二轮训练或V9。
+
+## 测试与归档
+
+V8 Retrieval/Scorer 定向回归44 passed、2 skipped。加入评分器测试后，临时复用V7本地只读Development夹具的全量回归为299 passed、5 skipped、12 failed、0 errors；V7基线自身为275 passed、3 skipped、0 failed、0 errors。失败及缺失夹具见 TESTS.md，本轮全量回归未通过。
+
+完整产物： [最终结果](public-replay-results.json) · [冻结清单](freeze.json) · [推理冻结](public-replay-freeze.json) · [预测冻结](public-prediction-freeze.json) · [逐题预测](public-replay-predictions.jsonl) · [逐题评分](public-replay-per-query.jsonl) · [资源记录](resource-profile.json) · [测试记录](TESTS.md) · [复现命令](COMMANDS.md)。

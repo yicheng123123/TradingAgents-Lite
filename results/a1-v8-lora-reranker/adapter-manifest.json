@@ -1,10 +1,21 @@
 {
-  "status": "blocked_before_training",
-  "glm_requests": 0,
-  "glm_tokens": 0,
-  "adapter_path": null,
-  "adapter_sha256": null,
-  "checkpoint": null,
-  "optimized_steps": 0,
-  "verification": "zero-step initialization only"
+  "adapter_config_sha256": "b3f15d28cf95d56c0460ba02e6406a12767ed52fcde138e4159659ec54c58ca9",
+  "adapter_path_local_only": "data/a1-v8/pilot-adapter-v1",
+  "adapter_weights_committed": false,
+  "adapter_weights_sha256": "476a63b479de9ec5140417db1ae0f8cab06ab352cbdac5fe647cba549bc6ded0",
+  "base_model": "Qwen3-Reranker-0.6B",
+  "base_revision": "e61197ed45024b0ed8a2d74b80b4d909f1255473",
+  "checkpoint_rule": "Sole final Adapter from one-epoch run, chosen under the pre-frozen Dev gate; no competing checkpoint.",
+  "historical_initial_manifest": {
+    "adapter_path": null,
+    "adapter_sha256": null,
+    "checkpoint": null,
+    "glm_requests": 0,
+    "glm_tokens": 0,
+    "optimized_steps": 0,
+    "status": "blocked_before_training",
+    "verification": "zero-step initialization only"
+  },
+  "status": "one_epoch_pilot_completed; adapter remains local-only",
+  "training_result_sha256": "4b3d3343820607b7482a2f572f26703aa518075ccf716941905cbf3e0a96d44b"
 }

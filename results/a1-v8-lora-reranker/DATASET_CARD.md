@@ -27,3 +27,12 @@ FinanceBench 源文件有 150 行、32 个公司标签。V7 固定评测是其�
 ADI 的 9 题中，3 题的全部可检查锚点唯一匹配原文页，物理 0 基页号均为 FinQA 提示页号减 1。5 题未命中精确锚点，1 题锚点不足。这项结果只说明文本定位的可行性，未核验所有同义、比较年或合并口径证据，亦未完成负例审查。
 
 在外部 QA 映射路线中，实际通过完整审计的 Train、Dev 和 Independent Test 均为 0；当前独立 Evidence-first Pilot 的 Train/Dev 状态见本页开头。单/多证据、期间、财务指标、表格和文本的训练分布暂无可用估计。文件和对应状态见 [data-manifest.json](data-manifest.json)、[leakage-audit.json](leakage-audit.json) 和 [pdf-locator-probe.json](pdf-locator-probe.json)。
+
+
+## 2026-12-04 范围调整与公开复评
+
+按最新计划停止财报下载、PDF解析/来源修复和扩展数据构建。没有修复Union Pacific、Gilead、Medtronic等来源，没有增加Train/Dev，不生成180题独立Test，不进行第二轮LoRA。检查时没有V8下载、解析或训练进程；既有缓存、审计、PDF、数据和中间产物保持原状。
+
+唯一新增评测为冻结V7输入上的99题历史公开复评：P4-hybrid/100，9876 Query–Page pairs，输入SHA-256 eb61049592b326ed5c91ae114b986325af6f3e617abfbb4b8214bcffe715a1f6。V7候选与Base排名复用，仅加载本地Pilot Adapter。Gold在全部预测冻结后才供独立评分器使用。结果：LoRA Page Recall@5 75.93%，V7 Base 68.01%，Candidate Oracle@5 93.43%。公开测试历史上已反复复评，不能视为独立测试。
+
+原始QA来源审计、Pilot Train/Dev、标签核验和假负例风险记录继续保留。真实GLM请求和Token为0。

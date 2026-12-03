@@ -1,15 +1,167 @@
 {
-  "status": "protocol_and_v7_inputs_frozen_training_blocked",
-  "training_authorized_by_audit": false,
-  "base_commit": "3c9b9f26db28a92e35a6e2ac7bcaf92e99caf64c",
-  "protocol_sha256": "704efd335c67c4f59d2bd503d5335379bc591029acd65501cf48479dc1cc2337",
-  "v7_corpus_and_models": "../a1-v7-page-ranking/freeze.json",
-  "inputs": "v7-input-manifest.json",
-  "v7_prediction_pool_parity": "v7-input-parity.json",
-  "training_config": "training-config.json",
-  "adapter_sha256": null,
-  "approved_training_data_sha256": null,
-  "approved_independent_test_sha256": null,
+  "artifact_sha256": {
+    "COMMANDS.md": "72d33fe32ce6157379e879c25c45fc202d209f3e7741f7d12cd8beae3ebffb33",
+    "DATASET_CARD.md": "bc2303c5991916cecc64ec92f25634633a08d493d23e3d4ba038fdbd4f4700bb",
+    "PILOT_REPORT.md": "0a6d30e26bcb0e34e54a70467bd699a988e5ddbb32c5b0b4c6a935ca7f9db7f9",
+    "REPORT.md": "03b4ba0e3edb59cd0cb0edb1d8eb7255c2b075f2fd2140434425fc5700596ea6",
+    "TESTS.md": "b4104530bb3a5bf068f718cbd699a51bc8983d0edce57f3710845e1a449446d7",
+    "adapter-manifest.json": "8410a1d897e89bd467697534bc97347f25458f96d2c7d781e2bdbf96860d252b",
+    "data_manifest": "3298e4f520478ab881cc1087b75ca15c5a0532a4ad4e5a497e82791a0ac855a9",
+    "frozen_inference_code": "ac96caf0b5983a2c72efe0f9049a4e2c4ff2b86bc794dae50a080199df1cd217",
+    "public-prediction-freeze.json": "f79fc9a93d3df92d24ae6c9ce6dbd77235900dee178ab2b63808acd314859b45",
+    "public-replay-freeze.json": "bf8f00c56816f970a49a1ee45883eec7424ae1851cce2f17a1e49d6aa849cd60",
+    "public-replay-per-query.jsonl": "b1bbf878742d88f33ac15da34e249deaa9d0f1a49925301a2f7616fe44e0317f",
+    "public-replay-predictions.jsonl": "80312080df7b880f7d03121a049532b2d0b7f90a3983bbf564db6dbf5600632c",
+    "public-replay-resource-profile-v2.json": "c0b8acd5d032527dd41cc57517de94bf48d91f9ef76da77b7fa447e4eb2d9855",
+    "public-replay-resource-profile.json": "4d9862a06e474f0224201275b08031080feb92126a8c8d2f146a22d61e2e8c11",
+    "public-replay-results.json": "fee9ff6717f326c892ce84fc0456d6cf18229885a0142994ff33305c29829939",
+    "resource-profile.json": "0d33b9bbded75649e306422b31c44b966d09072c2ac6281e066c1378e7110a69",
+    "scoring_code": "80ae6666b65b4e4ad94acff94082986758f1eb1090e5edc40b456d9c312d8538",
+    "training-config.json": "4c94f08246552191ffd7729e1e1271841f59312782a61c6c55869da5c2d8d5ac",
+    "v7_input_manifest": "06f1bafbfe39f23bbcc7c18d6693009da5615b9ca2b4f9ea29113429cd7003a9",
+    "v8_replay_tests": "1eb0b4ab1a8f2d3f0e213bf4c9d1cbe66671720f53a7af5eab52c8fcd42882b0",
+    "v8_scorer_tests": "3897c80cabd9b25bb90983f7325873ae57bc67c302b498ef3e3dcc5c6ca8e619"
+  },
+  "base_commit": "ab914377d27503f93bcfdfb53104e77889c51229",
+  "branch": "experiment/a1-v8-lora-reranker",
   "glm_requests": 0,
-  "glm_tokens": 0
+  "glm_tokens": 0,
+  "historical_initial_freeze": {
+    "adapter_sha256": null,
+    "approved_independent_test_sha256": null,
+    "approved_training_data_sha256": null,
+    "base_commit": "3c9b9f26db28a92e35a6e2ac7bcaf92e99caf64c",
+    "glm_requests": 0,
+    "glm_tokens": 0,
+    "inputs": "v7-input-manifest.json",
+    "protocol_sha256": "704efd335c67c4f59d2bd503d5335379bc591029acd65501cf48479dc1cc2337",
+    "status": "protocol_and_v7_inputs_frozen_training_blocked",
+    "training_authorized_by_audit": false,
+    "training_config": "training-config.json",
+    "v7_corpus_and_models": "../a1-v7-page-ranking/freeze.json",
+    "v7_prediction_pool_parity": "v7-input-parity.json"
+  },
+  "pilot_training": {
+    "adapter_config_sha256": "b3f15d28cf95d56c0460ba02e6406a12767ed52fcde138e4159659ec54c58ca9",
+    "adapter_path_local_only": "data/a1-v8/pilot-adapter-v1",
+    "adapter_weights_sha256": "476a63b479de9ec5140417db1ae0f8cab06ab352cbdac5fe647cba549bc6ded0",
+    "base_model": "Qwen3-Reranker-0.6B",
+    "base_revision": "e61197ed45024b0ed8a2d74b80b4d909f1255473",
+    "base_weights_sha256": "27cd75a405b9c1b46b59abfd88aaa209e6fed2a1972cde9b70e7659537c5e65b",
+    "checkpoint_rule": "Sole final Adapter from one-epoch run, chosen under the pre-frozen Dev gate; no competing checkpoint.",
+    "data_manifest_sha256": "3298e4f520478ab881cc1087b75ca15c5a0532a4ad4e5a497e82791a0ac855a9",
+    "development": {
+      "base_recall_at_5": 0.49004761904761907,
+      "delta_percentage_points": 30.9047619047619,
+      "first_support_page_rank_migration": {
+        "declined": 5,
+        "improved": 32,
+        "mean_rank_improvement": 1.66,
+        "unchanged": 13
+      },
+      "issuer_recall_at_5_declines": 0,
+      "issuers": 5,
+      "pilot_lora_recall_at_5": 0.7990952380952381
+    },
+    "epochs": 1,
+    "optimizer_step_seconds_mean": 15.274510352060002,
+    "optimizer_step_seconds_sum": 763.725518,
+    "optimizer_steps": 50,
+    "peak_allocated_bytes": 2638123008,
+    "peak_reserved_bytes": 2885681152,
+    "status": "one_epoch_completed",
+    "train_queries": 200,
+    "training_freeze_sha256": "a7d98ec001c0100e7355f82840b4b4863b91a0adc9f407ff22ad006ed30c1fd1",
+    "training_input_hashes": {
+      "audit_code": "1c40d334c2fea2c5c9f7889278c578a8954c710341c3c1a002e8296cdfd397a7",
+      "dev_queries": "c9427e239a7824c11abbeb0154dae0a552aecc9f07d2bf9ebfb764f43b751e23",
+      "hard_negative_summary": "93779f42ff88097ce103258632fbea32fe6cf656a64d3860991a468c67557d3a",
+      "lora_code": "fe46234a001abd69a2cebcfa21f900faa4839730d133a8f572a23c61ead129b3",
+      "mining_code": "2a884bf34affb62dcd39b3c2b62ba6c64b3e1a1dfc8cb598872e87d39348cb5b",
+      "retrieval_candidate_archive": "d8d653215b3b4229bb54ffd25fabbee78605b15eac9cf3c72942d9c3a6f2c8cb",
+      "retrieval_index_manifest": "e643b8232c3603445672616b353b4995487949c89640ad35434c6db4f22417bc",
+      "train_queries": "f5200af43b4cc86db2bb7a389491a7a1abc1ff263f4a1afc0823a9e8a3b022f8",
+      "training_pairs": "11aa4d5224ee9b2cb025bf63a78ceacf501f177ae9a24009e8777d97c1c206af"
+    },
+    "training_log_sha256": "1485f449519cba84e0522a7a823fc9a4ff4abdd78661cd6ec02e6e544a141cc1",
+    "training_pairs": 600,
+    "training_result_sha256": "4b3d3343820607b7482a2f572f26703aa518075ccf716941905cbf3e0a96d44b"
+  },
+  "public_replay": {
+    "base_ranking_reused": true,
+    "batch_size": 1,
+    "candidate_page_pairs": 9876,
+    "candidate_pool": "P4-hybrid/100; original V7 order and Joint Page/Chunk input",
+    "candidate_retrieval_recomputed": false,
+    "glm_requests": 0,
+    "glm_tokens": 0,
+    "input_sha256": "eb61049592b326ed5c91ae114b986325af6f3e617abfbb4b8214bcffe715a1f6",
+    "merge_lora": false,
+    "model": "Qwen3-Reranker-0.6B plus frozen Pilot LoRA",
+    "prediction_freeze_sha256": "f79fc9a93d3df92d24ae6c9ce6dbd77235900dee178ab2b63808acd314859b45",
+    "prediction_sha256": "80312080df7b880f7d03121a049532b2d0b7f90a3983bbf564db6dbf5600632c",
+    "protocol_freeze_sha256": "bf8f00c56816f970a49a1ee45883eec7424ae1851cce2f17a1e49d6aa849cd60",
+    "return_rule": "Top-5",
+    "scorer_code_sha256": "80ae6666b65b4e4ad94acff94082986758f1eb1090e5edc40b456d9c312d8538",
+    "status": "predictions_frozen_and_independently_scored",
+    "summary": {
+      "candidate_oracle_at_5_pct": 93.43,
+      "company_cluster_bootstrap_95_ci_delta_pp": [
+        1.08,
+        16.19
+      ],
+      "complete_financial_row_proxy": {
+        "V7": {
+          "denominator": 1218,
+          "numerator": 650,
+          "rate_pct": 53.37
+        },
+        "V8": {
+          "denominator": 1218,
+          "numerator": 820,
+          "rate_pct": 67.32
+        },
+        "metric": "V7 v51_style numeric source-row proxy; top5_complete / identified"
+      },
+      "dataset": "FinanceBench public replay, 99 questions; repeatedly used historical evaluation set",
+      "delta_vs_v7_pp": 7.91,
+      "glm_requests": 0,
+      "glm_tokens": 0,
+      "improved_declined_unchanged": [
+        15,
+        7,
+        77
+      ],
+      "latency": {
+        "mean_seconds": 13.521472519141419,
+        "p50_seconds": 13.092916965000029,
+        "p95_seconds": 16.19619168210004,
+        "scope": "Measured reranker model forward only, starting after tokenization and including CUDA synchronization; excludes tokenizer, retrieval, indexing and input assembly. Historical V7 latency is end-to-end."
+      },
+      "multi_evidence_n": 22,
+      "multi_evidence_recall_at_5_pct": 68.94,
+      "page_recall": {
+        "mrr_at_10": 0.6328924162257495,
+        "recall_at_10_pct": 86.53,
+        "recall_at_1_pct": 43.94,
+        "recall_at_3_pct": 68.35,
+        "recall_at_5_pct": 75.93
+      },
+      "single_evidence_n": 77,
+      "single_evidence_recall_at_5_pct": 77.92,
+      "v7_base_recall_at_5_pct": 68.01
+    },
+    "task_count": 99
+  },
+  "scope_change": {
+    "active_expansion_process_at_check": false,
+    "additional_financial_reports_downloaded": false,
+    "additional_training": false,
+    "data_expansion_stopped": true,
+    "existing_caches_and_audits_preserved": true,
+    "independent_180_task_test_created": false,
+    "pdf_source_repairs_or_expanded_dataset": false
+  },
+  "status": "pilot_frozen_and_99_public_replay_completed",
+  "training_protocol_sha256": "704efd335c67c4f59d2bd503d5335379bc591029acd65501cf48479dc1cc2337"
 }
