@@ -2,6 +2,7 @@ import { describe, expect, test } from 'vitest'
 import { archives, bp, mock, replayFor } from '../src/data'
 import { resolveRoute } from '../src/routes'
 import { replayReducer } from '../src/replay'
+import { filedRows, researchSource, scoresUrl, studies } from '../src/studies'
 import { interview } from '../src/interview'
 import { candidates, d2Gate, rankedCandidates, rankMemory } from '../src/models'
 
@@ -123,4 +124,14 @@ test('replay ignores parked ticks and changes cases without mixing state', () =>
   const terminal = replayReducer(inspected, { type: 'tick', length: 2 })
   expect(terminal).toMatchObject({ step: 2, selected: 0, playing: false })
   expect(replayReducer(terminal, { type: 'case', scenario: 'pit' })).toEqual({ ...initial, scenario: 'pit' })
+})
+
+test('selected public cases preserve score provenance and SEC calculation inputs', () => {
+  expect(researchSource.scoreSha256).toMatch(/^[a-f0-9]{64}$/)
+  expect(scoresUrl).toContain('c52b494a0954e22b20f4d28ad2ef71160ecaf761')
+  expect(filedRows(studies.nike, true).map((row) => row.value)).toEqual([5841, 564, -7447])
+  const [revenue, profit, depreciation] = filedRows(studies.pepsico, true)
+  expect(100 * (profit.value + depreciation.value) / revenue.value).toBeCloseTo(16.5, 1)
+  expect(studies.nike.results.map((score) => score.final_verdict)).toEqual(['correct', 'incorrect', 'correct'])
+  expect(studies.pepsico.results.map((score) => score.evidence_page_hits)).toEqual([0, 1, 2])
 })

@@ -1,8 +1,8 @@
 # TradingAgents-Lite · 可审计金融研究演示
 
-[已发布演示](https://yicheng123123.github.io/TradingAgents-Lite/) · [V2 变更与本地截图](WEB-V2.md) · [数据与口径](#数据与口径)
+[当前公网版本](https://yicheng123123.github.io/TradingAgents-Lite/) · [V3 数据、架构评估和截图](WEB-V3.md) · [V2 归档](WEB-V2.md) · [数据与口径](#数据与口径)
 
-本站是浏览器内运行的研究终端。默认中文和深色主题。右上角可以切换语言与主题。V2 在 Agent 工作台选择预设案例，回放后从报告进入证据、轨迹和用量。五步面试模式保留同一个案例和回放进度。当前分支的 V2 可通过下方命令本地预览。
+本站是浏览器内运行的研究终端。默认中文和深色主题。右上角可以切换语言与主题。V3 从耐克 FY2023 现金流和百事公司 FY2022 利润率两道问题出发。打开工作台即可阅读财报参考答案、检查五个研究阶段或对照同题历史评分。技术回放从「来源与审计」进入。当前分支可以本地预览。
 
 ## 本地运行
 
@@ -14,7 +14,7 @@ npm ci
 npm run dev -- --host 127.0.0.1
 ```
 
-打开终端列出的 `http://127.0.0.1:5173/TradingAgents-Lite/`。路由使用 URL 哈希，可以直接分享，例如 `#/agent-playground/trace`；旧的 `#/trace` 等链接会导向对应 V2 视图。发布目标是 GitHub Pages 的 `/TradingAgents-Lite/` 子路径。
+打开终端列出的 `http://127.0.0.1:5173/TradingAgents-Lite/`。路由使用 URL 哈希，可以直接分享，例如 `#/agent-playground/comparison` 查看同题对照，或 `#/agent-playground/developer-trace` 查看技术回放。发布目标是 GitHub Pages 的 `/TradingAgents-Lite/` 子路径。
 
 ```bash
 npm run data:check
@@ -35,8 +35,8 @@ Linux 缺少 Chromium 系统库时，使用 `npx playwright install --with-deps 
 |---|---|
 | FinanceBench | v1.0.0 归档的真实运行与裁决汇总。四组各 99 题。页级证据召回是代理指标。 |
 | Retrieval | V1/V2/V3/V4/V6/V7 的真实公开页级复评。V7 使用多粒度索引和 Qwen3-Reranker，属于未微调研究配置；不替换 v1.0 H2。实验台中的候选文本及 BM25、Dense、交叉编码器分数仍为合成输入，浏览器实时计算 RRF。 |
-| Context | 合成财务文本经现有 Python C1 选择器导出。页面以 UTF-8 计量摘录、Evidence ID 与分段索引的示例封装。 |
-| Agent 工作台 | 默认案例来自现有 Python MockEndpoint、合成行情和临时账本。轨迹保留工具与 Agent 的审计顺序；本地耗时随导出机器变化。Memory/RAG 案例使用显式合成检索与历史经验夹具。 |
+| Context | 首先检查真实报表的必要字段，再按需打开合成字节预算实验。示例字节数使用 UTF-8。 |
+| Agent 工作台 | 两道真实财报问题，人工核对 SEC 数字，使用固定提交的公开逐题评分。查询改写为教学示例，原查询与答案未公开。开发者回放保留带标记的 Mock 事件及历史超时记录。 |
 | Development 超时 | archived replay 仅展示两条经公开审计的失败终态及恢复授权摘要。实际供应商用量和逐节点耗时以未知或空值呈现。 |
 | Memory、Debate 和 Harness | 参数交互在浏览器中模拟。公开归档用于离线消融结果、真实 Pilot 延迟限制、Development 与 Holdout 完成率。 |
 | 金融决策 | Pilot、Development 和 Holdout 公开汇总。Development 80 包含 20 道 Pilot 任务，新增 60 单独查询。Alpha 来自历史结算，配对区间使用共同成功任务。 |
@@ -50,12 +50,12 @@ V7 的公开复评（99 题）与 Calibration（49 题）在界面中分开展�
 ```bash
 uv sync --locked
 uv run --locked python -B demo-web/scripts/export-mock.py
-python3 demo-web/scripts/export-data.py
+(cd demo-web && npm run data)
 ```
 
 V7 原始冻结实验可在 [固定提交 `3c9b9f26`](https://github.com/yicheng123123/TradingAgents-Lite/tree/3c9b9f26db28a92e35a6e2ac7bcaf92e99caf64c) 查看；本网站只导出脱敏聚合指标，不加载逐题轨迹、Gold 或模型权重。
 
-真实聚合导出从 Git blob 白名单读取字段。合成夹具只用内置 MockEndpoint 和合成数据，并在临时目录创建独立测试账本。两个脚本均以零 GLM 请求运行。历史评测的完整复现入口见[实验索引](../docs/experiment-index.md)。
+真实聚合导出从 Git blob 白名单读取字段。合成夹具只用内置 MockEndpoint 和合成数据，并在临时目录创建独立测试账本。研究案例导出另附财报定位及逐题评分哈希。上述导出均无需 GLM。历史评测的完整复现入口见[实验索引](../docs/experiment-index.md)。
 
 ## GitHub Pages
 

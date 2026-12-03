@@ -1,8 +1,11 @@
 import { useState } from 'react'
 import { archives, pct, repo, type T } from './data'
 import { Context, Retrieval } from './labs'
+import { CaseSources, Comparison, EvidenceRows, StudyPicker } from './study'
+import { filedRows, localized, studies, type Study, type StudyId } from './studies'
+import { number } from './data'
 import { Brief, SectionNav, SourceLink } from './product-ui'
-import { Badge, Flow, PageHeading, Panel, Provenance, Source } from './ui'
+import { Badge, Flow, PageHeading, Panel, Provenance, Source, Table } from './ui'
 
 function Pipeline({ t }: { t: T }) {
   const [stage, setStage] = useState(2)
@@ -45,34 +48,65 @@ function Agentic({ t }: { t: T }) {
   </Panel>
 }
 
-export function RagExplorer({ t, section }: { t: T; section: string }) {
+function FilingSearch({ t, study }: { t: T; study: Study }) {
+  const [stage, setStage] = useState(0)
+  const broad = study.ticker === 'NKE' ? [study.rows[3], study.rows[0]] : study.rows.filter((row) => row.topic !== 'cash')
+  const qualified = filedRows(study, true)
+  const selected = stage === 0 ? broad : stage === 1 ? [...qualified, ...study.rows.filter((row) => row.topic === 'related')] : qualified
+  return <Panel title={t('从宽泛查询到可核对的报表行', 'From a broad search to verifiable filing lines')}
+    note={t('教学演示 · 对真实财报行应用固定展示规则', 'Illustrative walkthrough · Fixed display rules on real filing facts')}>
+    <div className="method-switch" role="group" aria-label={t('检索阶段', 'Retrieval stages')}>
+      {[t('先搜索', 'Initial search'), t('收窄查询并重排', 'Refine and reorder'), t('筛选上下文并回答', 'Select context and answer')].map((label, i) =>
+        <button className="button" type="button" key={label} aria-pressed={stage === i} onClick={() => setStage(i)}>{label}</button>)}
+    </div>
+    <p className="query-text">{stage === 0
+      ? (study.ticker === 'NKE' ? t('耐克 FY2023 现金', 'Nike FY2023 cash') : t('百事公司 FY2022 利润', 'PepsiCo FY2022 profit'))
+      : localized(t, study.refinedQuery)}</p>
+    <p>{stage === 0
+      ? t('宽泛结果既包含有用信息，也可能把相近指标排到前面，或漏掉另一张报表。', 'A broad search can surface related figures first and miss a separate statement.')
+      : stage === 1 ? t('补足公司、财年与报表行，把能回答问题的内容排在前面。下表标出了相对前一步补齐的项目。', 'Add the entity, year and statement lines, then prioritize direct support. New rows are marked below.')
+        : t('保留计算所需的数值、正负号、单位和出处。此处的参考答案基于这些公开财报行。', 'Keep the required amounts, signs, units and citations. The reference answer is based on these filing rows.')}</p>
+    <Table label={t('查询对照财报行', 'Query walkthrough filing lines')} headers={[t('财务项目', 'Line item'), t('百万美元', 'USD millions'), t('在当前阶段的用途', 'Role in this stage')]}>
+      {selected.map((row) => <tr key={row.id}><td>{localized(t, row.label)}<small className="cell-note">{localized(t, row.table)}</small></td><td>{number(row.value)}</td>
+        <td>{row.topic === 'related' ? t('相关但不参与计算', 'Related, outside calculation') : stage === 1 && !broad.includes(row) ? t('本步骤补齐', 'Added in this step') : t('支持答案', 'Supports answer')}</td></tr>)}
+    </Table>
+    {stage === 2 && <p className="callout"><strong>{localized(t, study.reportTitle)}</strong> · {localized(t, study.report)}</p>}
+    <p className="muted">{t('查询写法、示例候选及排序用于讲解，历史实验的真实查询、候选明细和回答原文未公开。', 'The queries and row order illustrate the method. Historical queries, candidate passages and answer text are unpublished.')}</p>
+    <CaseSources t={t} study={study}/>
+  </Panel>
+}
+
+export function RagExplorer({ t, section, caseId, select }: { t: T; section: string; caseId: StudyId; select: (id: StudyId) => void }) {
   const v7 = archives.retrieval_v7
+  const study = studies[caseId]
   return <>
-    <PageHeading title={t('RAG 探索', 'RAG Explorer')} description={t('跟随一个财务问题，看看证据怎样被找到、排序和传给模型。', 'Follow one financial question from search to ranked evidence and model context.')}/>
+    <PageHeading title={t('RAG 探索', 'RAG Explorer')} description={t('检索增强问答（RAG）先找外部证据，再用证据回答。这里以同一个真实财务问题走完流程。', 'Retrieval-augmented answers first look for evidence. Walk through the process with the same financial question.')}/>
     <SectionNav page="rag-explorer" active={section} label={t('检索主题', 'RAG topics')} items={[
-      ['retrieval', t('检索流程', 'Retrieval Pipeline')], ['context', t('上下文工程', 'Context Engineering')],
-      ['agentic', 'Agentic RAG'], ['optimization', t('优化历程', 'Retrieval Optimization')],
+      ['retrieval', t('从问题到答案', 'Question to answer')], ['context', t('保留关键上下文', 'Preserve context')],
+      ['agentic', t('何时还要检索', 'When to search again')], ['optimization', t('证据召回研究', 'Evidence recall study')],
+      ['technical', t('合成技术实验台', 'Synthetic lab')],
     ]}/>
-    {(section === 'retrieval' || section === 'context') && <section className="question-banner">
-      <div><small>{t('贯穿示例', 'Worked example')}</small><h2>{t('这家公司的 2024 年经营现金流是多少？', 'What was the company’s operating cash flow in 2024?')}</h2></div><Provenance synthetic t={t}/>
+    {['retrieval', 'context', 'agentic'].includes(section) && <section className="question-banner">
+      <div><small>{t('基于真实财报', 'Public filing case')}</small><h2>{localized(t, study.question)}</h2></div>
+      <StudyPicker t={t} caseId={caseId} select={select}/>
     </section>}
-    {section === 'retrieval' && <><Pipeline t={t}/><Retrieval t={t}/>
-      <Panel title={t('从候选证据核对答案', 'Verify an answer against the passage')}>
-        <p>{t('合成候选 D01 中的 2024 年经营现金流是 1,280 百万美元。对照原文的指标、年份和单位，再到「上下文工程」查看这些信息在缩减预算时能否保留。', 'Synthetic passage D01 states operating cash flow of USD 1,280m for 2024. Check the metric, year and unit, then see what survives a reduction in context budget.')}</p>
-      </Panel></>}
-    {section === 'context' && <><p className="callout">{t('色彩标出保留的指标、年份、数值与单位；Evidence ID 连接到来源。UTF-8 字节是封装大小，与模型 Token 分开计量。', 'Highlights show retained figures, periods and units. The evidence ID ties the excerpt to its source. UTF-8 bytes measure the payload, separately from model tokens.')}</p><Context t={t}/></>}
-    {section === 'agentic' && <Agentic t={t}/>}
+    {section === 'retrieval' && <><FilingSearch key={caseId} t={t} study={study}/><Comparison key={caseId + '-comparison'} t={t} study={study}/></>}
+    {section === 'context' && <><Panel title={t('模型应看到哪些信息', 'What the model needs to see')}>
+      <p className="callout">{t('此处是人工核对的最小财报上下文。应一起保留指标、财年、数值、单位与出处。历史实际上下文未公开。', 'This is a reviewed minimum filing context. Keep the measure, year, sign, units and source together. The historical model context was not released.')}</p>
+      <EvidenceRows t={t} study={study}/><CaseSources t={t} study={study}/>
+    </Panel><details className="logical-map"><summary>{t('打开合成字节预算实验', 'Open the synthetic byte-budget lab')}</summary><Context t={t}/></details></>}
+    {section === 'agentic' && <><Agentic t={t}/><Comparison key={caseId} t={t} study={study}/></>}
+    {section === 'technical' && <><Provenance synthetic t={t}/><Pipeline t={t}/><Retrieval t={t}/></>}
     {section === 'optimization' && <>
-      <Panel title={t('从段落检索到页级排序', 'From chunk matching to page ranking')}>
+      <Panel title={t('从段落检索到页级排序', 'From passage search to page-level ranking')}>
         <Brief items={[
-          [t('V1–V3 · 找到正确证据', 'V1–V3 · Find the evidence'), t('关键词、向量和重排序逐步改善召回；单一段落可能把年份、单位和数值拆开。', 'Keyword, dense and reranked retrieval improved recall. A chunk can still split a year, unit and value.')],
-          [t('V4–V6 · 检查编码和财务表格', 'V4–V6 · Check embeddings and tables'), t('尝试更强的编码、数值与报表结构。V5 研究的是上下文选取，未作为新的公开召回点。', 'Test stronger embeddings and financial structure. V5 examined context selection and did not add a public recall point.')],
-          [t('V7 · 保留完整页面并重排', 'V7 · Preserve and rerank pages'), t('合并 Chunk、Page、Table 候选，按页去重与融合后，用 Qwen3-Reranker 对包含上下文的页面视图评分。', 'Combine chunk, page and table candidates. Fuse and deduplicate by page, then score contextualized page views with Qwen3-Reranker.')],
-          [t('当前瓶颈', 'Remaining bottleneck'), t('公开复评的池内排序损失大于候选覆盖损失。Oracle 依赖 Gold 标签，仅表示离线理论上限。', 'Within-pool ranking loss exceeds candidate coverage loss. Oracle uses gold labels and measures an offline theoretical ceiling.')],
+          [t('证据被截断', 'Why passages can fail'), t('财务指标、年份和单位可能被拆进不同片段，命中关键词仍会算错。', 'A metric, year and unit can land in different chunks, so a match can still yield a wrong calculation.')],
+          [t('更完整的候选', 'Preserve candidate context'), t('把段落、页面和表格候选在页级合并，再按问题与页面的匹配度排序。', 'Combine chunk, page and table candidates at page level, then rank their correspondence to the question.')],
+          [t('观察到的效果', 'Observed outcome'), t('公开前五条页级召回 68.01%。标签辅助的候选上限 93.43%，最大差距仍在排序。', 'Public top-five page recall reached 68.01%. A 93.43% label-based ceiling leaves the larger gap in ranking.')],
         ]}/>
-        <p className="callout">{t('V7 公开集 ', 'V7 public: ')}{pct(v7.public.recallAt5, 2)} · {t('校准集 ', 'Calibration: ')}{pct(v7.calibration.recallAt5, 2)}. {t('公开结果低于 80% 目标，独立泛化未验证，v1.0 运行时继续使用 H1/H2。', 'Public recall missed the 80% target. Independent generalization remains unverified. The v1.0 runtime keeps H1/H2.')}</p>
+        <p className="callout">{t('公开复评 ', 'Public re-evaluation: ')}{pct(v7.public.recallAt5, 2)} · {t('独立校准分区 ', 'Separate calibration split: ')}{pct(v7.calibration.recallAt5, 2)}. {t('未达到 80% 研究目标；独立泛化尚未验证，默认检索配置保持原样。', 'The 80% goal was missed; independent generalization remains unverified and runtime defaults are unchanged.')}</p>
+        <details className="logical-map"><summary>{t('展开研究代号、排序协议和完整结果', 'Expand research IDs, ranking protocol and full results')}</summary><Retrieval t={t} view="history"/></details>
       </Panel>
-      <Retrieval t={t} view="history"/>
     </>}
   </>
 }

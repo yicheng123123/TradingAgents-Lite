@@ -1,11 +1,11 @@
 import type { ReactNode } from 'react'
 import { href, type PageId } from './routes'
 
-export function SectionNav({ page, active, label, items }: {
-  page: PageId; active?: string; label: string; items: readonly (readonly [string, string])[]
+export function SectionNav({ page, active, label, items, prefix = '' }: {
+  page: PageId; active?: string; prefix?: string; label: string; items: readonly (readonly [string, string])[]
 }) {
   return <nav className="section-nav" aria-label={label}>{items.map(([id, title]) =>
-    <a href={href(page, id)} key={id} aria-current={active === id ? 'page' : undefined}>{title}</a>
+    <a href={href(page, prefix + id)} key={id} aria-current={active === id ? 'page' : undefined}>{title}</a>
   )}</nav>
 }
 

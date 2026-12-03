@@ -3,7 +3,7 @@ import { archives, number, pct, repo, type SourceKey, type T } from './data'
 import { href } from './routes'
 import { Source } from './ui'
 
-export function Overview({ t, begin }: { t: T; begin: () => void }) {
+export function Overview({ t, begin, selectFeatured }: { t: T; begin: () => void; selectFeatured: () => void }) {
   const { financebench, harness, decision, retrieval_v7: v7 } = archives
   const total = decision.holdout.groups.reduce((n, row) => n + row.planned, 0)
   const completed = decision.holdout.groups.reduce((n, row) => n + row.completed, 0)
@@ -18,23 +18,23 @@ export function Overview({ t, begin }: { t: T; begin: () => void }) {
       note: t('所有评测实例完成，记录到的未来信息违规为 ' + decision.holdout.pit + '。', 'All planned runs completed, with ' + decision.holdout.pit + ' recorded cutoff violations.'), source: 'holdout', path: 'decision' },
   ]
   const stages = [
-    { icon: Terminal, label: 'Input', title: t('股票与研究截止时点', 'Ticker & research cutoff'), note: t('明确研究对象，以及哪些信息可以使用。', 'Set the subject and the last moment information may be used.') },
-    { icon: ScanSearch, label: 'Process', title: t('工具、证据与 Agent 分析', 'Tools, evidence & analysis'), note: t('分析角色读取时点内资料，再由验证器和风险门检查。', 'Agents read eligible inputs. A verifier and risk gate check the proposal.') },
-    { icon: FileCheck2, label: 'Output', title: t('报告、依据与决策', 'Report, rationale & decision'), note: t('从结论回到引用、执行轨迹与用量。', 'Trace a decision back to citations, execution and resource usage.') },
+    { icon: Terminal, label: t('输入', 'Input'), title: t('耐克 · FY2023 现金流', 'Nike · FY2023 cash flows'), note: t('确定同一公司、财年和金额单位。', 'Align the company, fiscal period and units.') },
+    { icon: ScanSearch, label: t('取证', 'Process'), title: t('核对年报的三类现金流', 'Check three cash-flow categories'), note: t('确认年报申报时点和现金流正负方向。', 'Check filing availability and the direction of each flow.') },
+    { icon: FileCheck2, label: t('结论', 'Output'), title: t('回答与可核对的证据', 'An answer with verifiable evidence'), note: t('查看支持答案的报表行和三种方法的历史评分。', 'Inspect the source lines and three methods’ historical scores.') },
   ]
   return <>
     <section className="product-hero">
       <div className="hero-copy">
         <div className="eyebrow"><Activity size={17}/>{t('可审计的多 Agent 金融研究系统', 'An Auditable Multi-Agent Financial Research System')}</div>
         <h1>TradingAgents-Lite</h1>
-        <p>{t('提供股票和研究截止时点，Agent 调用金融工具、分析证据并生成研究报告。验证和风险审查完成后，每项决策都可以回查。',
-          'Give the system a stock and a research cutoff. Agents use financial tools and evidence to produce a report, then verification and risk checks make the decision auditable.')}</p>
+        <p>{t('耐克 FY2023 哪类活动带来了最多现金？从真实年报开始，比较三个现金流来源，再查看不同检索方法在同一道题上的历史结果。',
+          'Which activity generated the most cash for Nike in FY2023? Compare three cash-flow sources in the real filing, then see how different retrieval methods scored on that question.')}</p>
         <div className="intro-actions">
-          <a className="button primary" href={href('agent-playground', 'report')}><Play size={16}/>{t('体验 Agent', 'Try Agent Demo')}</a>
+          <a className="button primary" href={href('agent-playground', 'report')} onClick={selectFeatured}><Play size={16}/>{t('查看研究案例', 'View research case')}</a>
           <a className="button" href={href('agent-engineering', 'workflow')}><GitFork size={16}/>{t('探索架构', 'Explore Architecture')}</a>
           <a className="hero-github" href={repo} target="_blank" rel="noreferrer">{t('GitHub 源码', 'GitHub source')}</a>
         </div>
-        <p className="hero-caption">{t('浏览器内回放，无需账户或 API Key。', 'Recorded playback in the browser. No account or API key required.')}</p>
+        <p className="hero-caption">{t('真实财报、公开历史评分。可直接查看报告，无需登录或运行模型。', 'Public filings and historical scores. Read the report without signing in or running a model.')}</p>
       </div>
       <div className="hero-flow" aria-label={t('从输入到输出', 'From input to output')}>
         <div className="hero-flow-title"><ShieldCheck size={17}/>{t('一条可追溯的研究流程', 'A traceable research path')}</div>
@@ -54,7 +54,7 @@ export function Overview({ t, begin }: { t: T; begin: () => void }) {
         <a href={href('evaluation', row.path)} className="text-link">{t('查看分析', 'Read findings')}</a><Source id={row.source} t={t}/>
       </article>)}</div>
     </section>
-    <section className="guide-cta"><div><h2>{t('五分钟走一遍系统', 'Walk through the system in five minutes')}</h2><p>{t('从一次完整回放出发，检查证据、故障与真实实验结果。', 'Start with a replay, then inspect evidence, failure handling and measured results.')}</p></div>
+    <section className="guide-cta"><div><h2>{t('五分钟走一遍系统', 'Walk through the system in five minutes')}</h2><p>{t('从一份真实财报出发，检查对照结果、故障恢复和历史评测。', 'Start with a public filing, then inspect comparisons, fault recovery and measured results.')}</p></div>
       <button type="button" className="button" onClick={begin}>{t('开始面试导览', 'Start interview tour')}</button>
     </section>
   </>

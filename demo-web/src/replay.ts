@@ -30,6 +30,7 @@ export function useReplay(source: ReplaySource = replayFor) {
   const length = replay.events.length
   useEffect(() => {
     if (!state.playing) return
+    // Technical playback only. The public case report is available instantly.
     const timer = window.setTimeout(() => dispatch({ type: 'tick', length }), 360)
     return () => window.clearTimeout(timer)
   }, [state.playing, state.step, length])

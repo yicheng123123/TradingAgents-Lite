@@ -1,14 +1,17 @@
-import { Activity, ArrowLeft, ArrowRight, BookOpenText, ChartNoAxesCombined, CircleHelp, ExternalLink, GraduationCap, Layers3, Menu, Moon, Play, RotateCcw, Search, Sun, X } from 'lucide-react'
+import { Activity, ArrowLeft, ArrowRight, BookOpenText, ChartNoAxesCombined, CircleHelp, ExternalLink, GraduationCap, Layers3, Menu, Moon, RotateCcw, Search, Sun, X } from 'lucide-react'
 import { lazy, StrictMode, Suspense, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { repo, type T } from './data'
 import { interview } from './interview'
 import { useReplay } from './replay'
+import type { StudyId } from './studies'
 import { href, legacy, resolveRoute, type PageId } from './routes'
 import './styles.css'
 import './product.css'
+import './task-driven.css'
 
 const Overview = lazy(() => import('./overview').then((m) => ({ default: m.Overview })))
+const StudyView = lazy(() => import('./study').then((m) => ({ default: m.StudyView })))
 const Playground = lazy(() => import('./research').then((m) => ({ default: m.Playground })))
 const RagExplorer = lazy(() => import('./rag-explorer').then((m) => ({ default: m.RagExplorer })))
 const Engineering = lazy(() => import('./engineering').then((m) => ({ default: m.Engineering })))
@@ -28,6 +31,7 @@ function App() {
   const [theme, setTheme] = useState(() => localStorage.getItem('talite-demo-theme') === 'light' ? 'light' : 'dark')
   const [mobile, setMobile] = useState(false)
   const [tour, setTour] = useState<number | null>(null)
+  const [caseId, setCaseId] = useState<StudyId>('nike')
   const player = useReplay()
   const t: T = (zh, en) => lang === 'zh' ? zh : en
   const page = pages.find((item) => item.id === route.page)!
@@ -70,7 +74,7 @@ function App() {
   }
   function openCase(caseId: 'pit' | 'archived') {
     player.selectCase(caseId)
-    go('agent-playground', 'trace')
+    go('agent-playground', 'developer-trace')
   }
 
   return <div className="app-shell">
@@ -105,7 +109,7 @@ function App() {
           aria-expanded={mobile} aria-controls="workspace-nav" onClick={() => setMobile(!mobile)}><Menu size={20}/></button>
         <div className="breadcrumb"><strong>{t(page.zh, page.en)}</strong></div>
         <div className="topbar-utilities">
-          <span className="offline"><span className="status-dot"/>{t('离线回放', 'Offline replay')}</span>
+          <span className="offline"><span className="status-dot"/>{t('离线研究案例', 'Offline research cases')}</span>
           <button type="button" className="icon-button language-button" onClick={() => setLang(lang === 'zh' ? 'en' : 'zh')}
             aria-label={lang === 'zh' ? 'Switch to English' : '切换为中文'}>{lang === 'zh' ? 'EN' : '中'}</button>
           <button type="button" className="icon-button" aria-label={theme === 'dark' ? t('切换浅色主题', 'Switch to light theme') : t('切换深色主题', 'Switch to dark theme')}
@@ -117,8 +121,6 @@ function App() {
           <div className="interview-icon"><GraduationCap size={21}/></div>
           <div className="interview-copy"><strong>{t('面试模式', 'Interview Mode')} <span>{tour + 1} / {interview.length} · {guide.duration}s</span></strong>
             <p>{t(guide.zh, guide.en)}</p>
-            {guide.page === 'agent-playground' && route.page === guide.page && player.step === 0 && !player.playing &&
-              <button className="button" type="button" onClick={player.run}><Play size={14}/>{t('播放当前案例', 'Play current case')}</button>}
           </div>
           <div className="interview-controls">
             <button type="button" className="icon-button" aria-label={t('上一步', 'Previous')} disabled={tour === 0} onClick={() => changeTour(tour - 1)}><ArrowLeft size={17}/></button>
@@ -129,10 +131,12 @@ function App() {
         </section>}
         <div className={'page stack page-' + route.page}>
           <Suspense fallback={<p role="status" className="muted">{t('正在载入工作区…', 'Loading workspace…')}</p>}>
-            {route.page === 'overview' && <Overview t={t} begin={() => changeTour(0)}/>}
-            {route.page === 'agent-playground' && <Playground t={t} player={player} section={route.section ?? 'report'}
-              changeSection={(next) => go('agent-playground', next)}/>}
-            {route.page === 'rag-explorer' && <RagExplorer t={t} section={route.section ?? 'retrieval'}/>}
+            {route.page === 'overview' && <Overview t={t} begin={() => changeTour(0)} selectFeatured={() => setCaseId('nike')}/>}
+            {route.page === 'agent-playground' && (route.section?.startsWith('developer-')
+              ? <Playground t={t} player={player} section={route.section.slice('developer-'.length)}
+                changeSection={(next) => go('agent-playground', 'developer-' + next)}/>
+              : <StudyView t={t} caseId={caseId} select={setCaseId} section={route.section ?? 'report'}/>)}
+            {route.page === 'rag-explorer' && <RagExplorer t={t} caseId={caseId} select={setCaseId} section={route.section ?? 'retrieval'}/>}
             {route.page === 'agent-engineering' && <Engineering t={t} section={route.section ?? 'workflow'}
               openCase={openCase} guided={guide?.section === 'reliability' && guide.page === route.page}/>}
             {route.page === 'evaluation' && <Evaluation t={t} section={route.section ?? 'qa'}/>}

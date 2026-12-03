@@ -4,6 +4,7 @@ import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YA
 import { caseLabels, mock, number, type T, type TraceEvent } from './data'
 import type { Player } from './replay'
 import { Brief, SectionNav } from './product-ui'
+import { href } from './routes'
 import { axis, Badge, Chart, Metric, PageHeading, Panel, Provenance, Source, tooltip } from './ui'
 
 export const topology = ['task', 'pit', 'analyst', 'tools', 'rag', 'report', 'optional', 'trader', 'verifier', 'risk', 'decision']
@@ -30,7 +31,7 @@ function Controls({ t, replay, step, playing, run, pause, forward, reset }: Repl
   const done = step === replay.events.length
   return <div className="playback">
     <div className="playback-buttons">
-      <button type="button" className="button primary" disabled={playing} onClick={run}><Play size={15}/>{t('运行演示', 'Run Demo')}</button>
+      <button type="button" className="button primary" disabled={playing} onClick={run}><Play size={15}/>{t('播放事件', 'Play events')}</button>
       <button type="button" className="button" disabled={!playing} onClick={pause}><Pause size={15}/>{t('暂停', 'Pause')}</button>
       <button type="button" className="button" disabled={done} onClick={forward}><SkipForward size={15}/>{t('步进', 'Step Forward')}</button>
       <button type="button" className="button" onClick={reset}><RotateCcw size={15}/>{t('重置', 'Reset')}</button>
@@ -194,9 +195,10 @@ export function Playground({ t, player, section, changeSection }: {
   const openEvidence = (id: string) => { setFocused(id); changeSection('evidence') }
 
   return <>
-    <PageHeading title={t('Agent 工作台', 'Agent Playground')} description={t('运行一个预设研究案例，再从结论追溯到证据和每一步操作。', 'Run a recorded research case, then trace the decision back to evidence and execution.')}>
+    <PageHeading title={t('开发者回放', 'Developer playback')} description={t('按记录顺序展开事件。播放间隔只控制界面节奏，耗时和用量沿用记录。', 'Inspect events in their recorded order. Playback pacing is illustrative; measured timing and usage come from the record.')}>
       <Provenance synthetic={!archived} t={t} replay/>
     </PageHeading>
+    <div><a className="text-link" href={href('agent-playground', 'report')}>{t('返回公开研究案例', 'Return to the public research case')}</a></div>
     <section className="task-sheet" aria-label={t('研究任务', 'Research task')}>
       <div className="task-header"><div><span className="eyebrow">Recorded Demo</span><h2>{t('研究任务', 'Research task')}</h2></div>
         <span className="muted">{t('实时后端未接入', 'Live Agent unavailable')}</span></div>
@@ -209,13 +211,13 @@ export function Playground({ t, player, section, changeSection }: {
       <p className="task-goal"><strong>{t('研究目标', 'Research goal')}</strong> {goal}</p>
       <Controls {...props}/>
     </section>
-    <SectionNav page="agent-playground" active={section} label={t('运行结果', 'Run results')} items={[
+    <SectionNav page="agent-playground" prefix="developer-" active={section} label={t('运行结果', 'Run results')} items={[
       ['report', t('研究报告', 'Report')], ['evidence', t('证据', 'Evidence')], ['trace', t('执行轨迹', 'Trace')], ['usage', t('资源用量', 'Usage')],
     ]}/>
     {section === 'report' && <div className="stack">
       {!done ? <section className="report-hero pending"><FileText size={23}/><div>
         <h2>{playing ? t('正在回放研究任务', 'Replaying research') : step ? t('回放已暂停', 'Replay paused') : t('从研究任务开始', 'Start with the research task')}</h2>
-        <p>{last ? titleFor(last) + ' · ' + summary(last, t) : t('点击「运行演示」，结论会在回放完成后出现。', 'Select Run Demo. The decision appears when playback is complete.')}</p>
+        <p>{last ? titleFor(last) + ' · ' + summary(last, t) : t('点击「播放事件」查看已录制的技术示例。', 'Play events to inspect the recorded technical example.')}</p>
       </div></section> : <>
         <section className="report-hero" aria-label={t('研究结论', 'Research conclusion')}>
           <div><p className="eyebrow">{t('研究结论', 'Research conclusion')}</p><h2>{replay.decision}</h2>

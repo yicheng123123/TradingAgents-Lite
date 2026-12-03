@@ -1,8 +1,8 @@
 export const sections = {
   overview: [],
-  'agent-playground': ['report', 'evidence', 'trace', 'usage'],
-  'rag-explorer': ['retrieval', 'context', 'agentic', 'optimization'],
-  'agent-engineering': ['workflow', 'tools', 'pit', 'memory', 'debate', 'reliability'],
+  'agent-playground': ['report', 'evidence', 'comparison', 'trace', 'usage', 'developer-report', 'developer-evidence', 'developer-trace', 'developer-usage'],
+  'rag-explorer': ['retrieval', 'context', 'agentic', 'optimization', 'technical'],
+  'agent-engineering': ['workflow', 'tools', 'pit', 'memory', 'debate', 'contracts', 'budget', 'reliability'],
   evaluation: ['qa', 'retrieval', 'decision', 'ablations', 'reliability'],
 } as const
 export type PageId = keyof typeof sections
