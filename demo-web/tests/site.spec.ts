@@ -307,20 +307,40 @@ test('NVIDIA opens with a report, evidence and actual profile outcomes', async (
   await expect(report).toContainText('Hold')
   await page.getByRole('link',{name:'Inspect the research process'}).click()
   await expect(page.locator('#research-stages')).toBeFocused()
-  const stages=page.getByRole('region',{name:'Five research stages'})
-  await expect(stages.locator('ol button')).toHaveCount(5)
+  const stages=page.getByRole('region',{name:'Eight research stages'})
+  const buttons = stages.locator('ol button')
+  await expect(buttons).toHaveCount(8)
+  await expect(stages.getByRole('button', {name:'Previous step'})).toBeDisabled()
+  await stages.getByRole('button', {name:'Next step'}).click()
+  await expect(buttons.nth(1)).toHaveAttribute('aria-current','step')
+  await stages.getByRole('button', {name:'Previous step'}).click()
+  await expect(buttons.first()).toHaveAttribute('aria-current','step')
   for (const button of await stages.locator('ol button').all()) {
     await button.click()
     await expect(button).toHaveAttribute('aria-current','step')
-    await expect(stages.getByText('Inputs',{exact:true})).toBeVisible()
+    for (const heading of ['Goal', 'Inputs', 'Core techniques', 'Execution', 'Results', 'Downstream impact', 'Source code']) {
+      await expect(stages.getByText(heading,{exact:true})).toBeVisible()
+    }
+    await stages.getByText('Source code', {exact:true}).click()
+    await expect(stages.locator('.walk-code a').first()).toHaveAttribute('href', /tradingagents_lite.*\.py$/)
+    await stages.getByText('Source code', {exact:true}).click()
   }
+  await expect(stages.getByRole('button', {name:'Next step'})).toBeDisabled()
+  await expect(stages.getByText('T4 · Hold', {exact:true})).toBeVisible()
   await page.clock.install()
   await page.getByRole('button', { name: 'Auto walkthrough' }).click()
   await page.clock.runFor(6600)
-  await expect(stages.locator('[aria-current=step]')).toContainText('Retrieve relevant evidence')
+  await expect(stages.locator('[aria-current=step]')).toContainText('Retrieve initial filing evidence')
   await page.getByRole('button', { name: 'Pause walkthrough' }).click()
   await page.clock.runFor(6600)
-  await expect(stages.locator('[aria-current=step]')).toContainText('Retrieve relevant evidence')
+  await expect(stages.locator('[aria-current=step]')).toContainText('Retrieve initial filing evidence')
+  await stages.getByRole('button',{name:/Review conclusions and risk/}).click()
+  await stages.getByRole('button', {name:'Auto walkthrough'}).click()
+  await page.clock.runFor(6600)
+  await expect(buttons.last()).toHaveAttribute('aria-current','step')
+  await expect(stages.getByRole('button', {name:'Auto walkthrough'})).toHaveAttribute('aria-pressed','false')
+  await page.clock.runFor(6600)
+  await expect(buttons.last()).toHaveAttribute('aria-current','step')
   await page.getByRole('link',{name:'Compare profiles',exact:true}).click()
   await expect(page.getByRole('region',{name:'Matched profiles'}).getByRole('row')).toHaveCount(6)
   await page.getByText('Bull and bear · did debate run?').click()
@@ -408,8 +428,7 @@ test('capture actual desktop and mobile previews', async ({ page }) => {
   await image('overview','overview')
   await image('nvidia-report','agent-playground/report')
   await page.getByRole('link',{name:'查看研究过程'}).click()
-  await page.getByRole('button',{name:'分析机会与风险',exact:true}).click()
-  await page.getByText('分析师 · 资料是否取回？').click()
+  await page.getByText('查看真实工具事件',{exact:true}).click()
   await image('nvidia-tools')
   await image('nvidia-evidence','agent-playground/evidence')
   await image('nvidia-profiles','agent-playground/comparison')
@@ -433,4 +452,61 @@ test('capture actual desktop and mobile previews', async ({ page }) => {
   await image('mobile-rag','rag-explorer/context')
   await image('mobile-engineering','agent-engineering/reliability')
   await image('mobile-evaluation','evaluation/qa')
+})
+
+test('NVIDIA demonstrates agent mechanisms and links to the real PepsiCo rounds', async ({ page }) => {
+  await english(page)
+  await page.goto('./#/agent-playground/report')
+  const stages = page.getByRole('region', { name: 'Eight research stages' })
+  await stages.getByRole('button', { name: /Retrieve follow-up evidence/ }).click()
+  await expect(stages.getByText('Agent mechanism demo', { exact: true })).toBeVisible()
+  await expect(stages.getByRole('region', { name: 'Round 2 candidate selection' })).toContainText('Skip · evidence ID already delivered')
+  await expect(stages.getByText('E1 · E2 · E3 · E4 · E5', { exact: true })).toBeVisible()
+  await stages.getByRole('link', { name: /View the real Agentic RAG experiment/ }).click()
+  await expect(page).toHaveURL(/rag-explorer\/retrieval/)
+  await expect(page.getByText('PepsiCo FY2022 operating profit depreciation amortization cash flow statement', { exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'Round 2', exact: true }).click()
+  await expect(page.getByText('PepsiCo 2022 income statement net revenue operating profit', { exact: true })).toBeVisible()
+  await page.goBack()
+
+  await stages.getByRole('button', { name: /Recall historical experience/ }).click()
+  await expect(stages.getByRole('region', { name: 'NVIDIA memory injections' })).toContainText('6,728')
+  await expect(stages.getByRole('region', { name: 'Measured delivery with compaction' })).toContainText('3 → 3')
+  await stages.getByText('Inspect example episode fields', { exact: true }).click()
+  await expect(stages.getByText(/<lesson summary>/)).toBeVisible()
+  await stages.getByRole('button', { name: /Debate the bull and bear cases/ }).click()
+  await expect(stages.getByRole('heading', { name: 'Bull Agent' })).toBeVisible()
+  await expect(stages.getByRole('heading', { name: 'Bear Agent' })).toBeVisible()
+  await expect(stages.getByText(/NVIDIA T4 skipped debate/)).toBeVisible()
+
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.getByRole('button', { name: 'Switch to light theme' }).click()
+  for (const button of await stages.locator('ol button').all()) {
+    await button.click()
+    await expect(stages.getByRole('heading', { name: 'Results', exact: true })).toBeVisible()
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
+  }
+  await expect(stages.getByText('T2 · Sell', { exact: true })).toBeVisible()
+  await expect(stages.getByRole('region', { name: 'Citation and risk review' })).toContainText('Not assessed')
+})
+
+test('capture V4.1 walkthrough screenshots', async ({ page }) => {
+  test.skip(!process.env.DEMO_CAPTURE_V41, 'Set DEMO_CAPTURE_V41=1 to capture the four walkthrough screenshots.')
+  await page.setViewportSize({ width: 1440, height: 950 })
+  await page.goto('./#/agent-playground/report')
+  const stages = page.getByRole('region', { name: '八个研究阶段' })
+  for (const [stage, filename] of [
+    ['动态补充证据','agentic-rag'], ['检索历史经验','memory'],
+    ['多空观点辩论','debate'], ['形成完整研究报告','final-report'],
+  ]) {
+    await stages.getByRole('button', { name: new RegExp(stage) }).click()
+    await expect(stages.getByRole('heading', { name: stage, exact: true })).toBeVisible()
+    await page.evaluate(() => document.fonts.ready)
+    await page.mouse.move(8,8)
+    await stages.screenshot({
+      path: 'screenshots/v4.1/' + filename + '.png',
+      animations: 'disabled',
+      style: '.topbar { position: static !important; }',
+    })
+  }
 })

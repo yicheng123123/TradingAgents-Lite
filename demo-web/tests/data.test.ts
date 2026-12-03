@@ -6,6 +6,7 @@ import { filedRows, researchSource, scoresUrl, studies } from '../src/studies'
 import { faults, record } from '../src/execution'
 import { interview } from '../src/interview'
 import { candidates, d2Gate, rankedCandidates, rankMemory } from '../src/models'
+import { demoRounds, financials, followupReserve, growth, secEvidence } from '../src/walkthrough-data'
 
 describe('published metrics', () => {
   test('FinanceBench uses 99 tasks per arm', () => {
@@ -159,4 +160,26 @@ test('Python fixture retains charged reservations for unknown timeout usage', ()
   expect(detail.usage_unknown).toBe(true)
   expect(detail.charged_tokens).toBe(detail.reserved_tokens)
   expect(record.timeouts.map((item)=>item.charged_tokens)).toEqual([9435,5067])
+})
+
+describe('NVIDIA walkthrough evidence', () => {
+  test('calculates SEC growth, margin and concentration using consistent fiscal periods', () => {
+    expect((100 * growth(financials.dataCenter)).toFixed(1)).toBe('68.2')
+    expect((100 * growth(financials.operatingCash)).toFixed(1)).toBe('60.3')
+    expect((financials.grossMargin.previous - financials.grossMargin.current).toFixed(1)).toBe('3.9')
+    expect(financials.directCustomers.reduce((sum, share) => sum + share, 0)).toBe(36)
+    expect(financials.h20Charge).toBe(4500)
+    for (const item of secEvidence) {
+      expect(item.url).toContain('sec.gov/Archives/edgar/data/1045810/000104581026000021/')
+    }
+  })
+
+  test('uses an intentional repeated candidate and reserves a second round budget', () => {
+    expect(demoRounds).toHaveLength(2)
+    const [initial, followup] = demoRounds
+    expect(followup.candidates.filter(id => initial.candidates.includes(id))).toEqual(['E1'])
+    expect([...new Set([...initial.candidates, ...followup.candidates])]).toEqual(secEvidence.map(item => item.id))
+    expect(followupReserve).toBe(1120)
+    expect(record.decision.runs[4].debate_trace).toEqual([{ triggered: false, reason: ['sufficient_evidence'] }])
+  })
 })

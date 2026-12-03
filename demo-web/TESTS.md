@@ -1,5 +1,11 @@
 # 面试网站验收
 
+## Web V4.1 研究工作台（2026-12-03）
+
+- 归档数据校验、TypeScript、ESLint 和生产构建通过。Vitest 19 个用例全部通过。
+- Chromium 验证从生产构建启动，使用 `DEMO_CAPTURE_V41=1 npm run test:e2e`。17 个用例通过，1 个旧版截图用例按配置跳过。覆盖八阶段直达、前后切换、自动讲解停止、PepsiCo 两轮归档入口及移动端浅色布局。
+- V4.1 中文截图采用 1440 × 950 的 Chromium 视口，按阶段区域截图。[Agentic RAG](screenshots/v4.1/agentic-rag.png) · [Memory](screenshots/v4.1/memory.png) · [Debate](screenshots/v4.1/debate.png) · [完整研究报告](screenshots/v4.1/final-report.png)
+
 v1.0.0 开发基线提交为 `3590531e36be1ed59195490f895267f11cc57782`。本次 A1-V7 展示更新由固定 V7 提交 `3c9b9f26db28a92e35a6e2ac7bcaf92e99caf64c` 导出聚合数据。浏览器测试使用 Vite 生产构建，与 Pages 使用相同的仓库子路径。
 
 ## A1-V7 展示验收（2026-12-02）

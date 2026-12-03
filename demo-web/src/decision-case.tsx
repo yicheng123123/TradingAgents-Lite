@@ -1,22 +1,15 @@
 import { useEffect, useState } from 'react'
-import { ArrowRight, ExternalLink, Pause, Play } from 'lucide-react'
-import { number, pct, type T } from './data'
+import { ArrowLeft, ArrowRight, ExternalLink, Pause, Play } from 'lucide-react'
+import { number, type T } from './data'
 import { actions, caseQuestion, filing, labels, profiles, record, sourceUrl, statement, type Run } from './execution'
-import { Brief, SectionNav, SourceLink } from './product-ui'
+import { SectionNav, SourceLink } from './product-ui'
 import { href } from './routes'
-import { Badge, Metric, Panel, Table } from './ui'
+import { Metric, Panel, Table } from './ui'
+import { FilingFacts, SourceMark, stageNames, WalkthroughStage } from './walkthrough'
 
 const data = record.decision
 const report = (t: T) => t('高增长有财务支持，持续性仍待验证。', 'Cash flow supports growth. Its durability is still uncertain.')
 const disclosure = (t: T) => t('财报复核与五日方向判断是两个问题。历史交易动作来自 Pilot，财报结论由本站复核。', 'The filing review and the five-session decision address different questions. The action comes from the Pilot; the filing conclusion is an independent review.')
-
-function Facts({ t }: { t: T }) {
-  return <div className="facts-grid">
-    <SourceLink url={statement('193,737')}><span>{t('数据中心营收', 'Data center revenue')}</span><strong>{t('1,937.37 亿美元', '$193.74bn')}</strong><small>{t('同比 +68.2% · 收入分项', '+68.2% YoY · revenue by market')}</small></SourceLink>
-    <SourceLink url={statement('Gross margins decreased to 71.1%')}><span>{t('公司毛利率', 'Company gross margin')}</span><strong>71.1%</strong><small>{t('下降 3.9 个百分点 · 管理层讨论', 'Down 3.9 pts · management discussion')}</small></SourceLink>
-    <SourceLink url={statement('Net cash provided by operating activities')}><span>{t('经营活动现金流', 'Operating cash flow')}</span><strong>{t('1,027.18 亿美元', '$102.72bn')}</strong><small>{t('同比 +60.3% · 现金流量表', '+60.3% YoY · cash flow statement')}</small></SourceLink>
-  </div>
-}
 
 function Risks({ t }: { t: T }) {
   return <div className="risk-note"><strong>{t('风险与不确定性', 'Risks and uncertainty')}</strong>
@@ -56,44 +49,50 @@ function Roles({ t, run }: { t: T; run: Run }) {
 }
 
 function Stages({ t, run }: { t: T; run: Run }) {
-  const names = [t('收集市场与财务数据','Gather market and financial data'),t('检索相关证据','Retrieve relevant evidence'),
-    t('分析机会与风险','Analyze opportunities and risks'),t('审查结论与证据','Review the conclusion and evidence'),t('形成研究报告','Read the research report')]
+  const last = stageNames.length - 1
   const [stage, change] = useState(0)
   const [playing, setPlaying] = useState(false)
   useEffect(() => {
-    if (!playing) return
-    const timer = window.setTimeout(() => { change(stage+1); if (stage===3) setPlaying(false) }, 6500)
+    if (!playing || stage >= last) return
+    const timer = window.setTimeout(() => {
+      const next = stage + 1
+      change(next)
+      if (next === last) setPlaying(false)
+    }, 6500)
     return () => window.clearTimeout(timer)
-  }, [stage,playing])
-  const noVeto = run.risk_veto == null ? t('无风控否决记录。','No risk veto was recorded.') : String(run.risk_veto)
-  const hasTool = run.tools.some((item) => item.name === 'rag_search')
-  const details = [
-    [[t('输入','Inputs'), t('截至 2026-03-24 的 NVDA 历史行情及此前公布的财报。','NVDA market snapshot through March 24, 2026, and previously available filings.')],
-      [t('实际操作','Recorded operation'), <ToolTable t={t} run={run}/>],
-      [t('结果与用途','Result and purpose'), t('从同一输入包复算：五日涨跌 ', 'Recomputed from the frozen input: five-session return ') + pct(data.market.return_5,2) + t('，近 20 个日收益的波动率 ', ', and volatility across the last 20 daily returns ') + pct(data.market.daily_volatility_20,2) + '。']],
-    [[t('输入','Inputs'), hasTool ? data.config.fixed_retrieval_query : t('此配置无检索查询。','This profile has no search query.')],
-      [t('实际操作','Recorded operation'), hasTool ? t('混合检索、去重、重排序，按预算选择片段。该路径使用固定查询。','Hybrid retrieval, deduplication, reranking and budgeted passage selection. The query is fixed.') : t('未调用检索工具。','No retrieval tool was called.')],
-      [t('结果与用途','Result and purpose'), t('归档选中 ', 'The archive records ') + run.rag_count + t(' 条片段。原始候选、分数和送达正文未发布。',' selected passages. The archive does not publish candidate text, scores or delivered excerpts.')]],
-    [[t('输入','Inputs'), t('市场信号与可查的财报证据；有经验的配置还可注入成熟的历史记录。','Market signals and eligible financial evidence; memory-enabled profiles can receive settled episodes.')],
-      [t('实际记录','Archive record'), <Roles t={t} run={run}/>],
-      [t('业务核对','Filing review'), report(t)]],
-    [[t('输入','Inputs'), run.evidence_ids.length + t(' 条归档引用。',' archived references.')],
-      [t('实际操作','Recorded operation'), t('核对引用是否属于当前案例、已在上下文中并能在截止时点访问。','Check that references are in scope, were exposed, and were available by the cutoff.')],
-      [t('结果与用途','Result and purpose'), run.verification.passed ? t('引用检查通过。事实支持关系未评估。','Citation checks passed. Entailment was not assessed.')+' '+noVeto : t('检查未通过。','Checks failed.')]],
-    [[t('输入','Inputs'), t('归档终态及独立财报复核。','The archived terminal result and the separate public filing review.')],
-      [t('实际操作','Recorded operation'), t('输出五个交易日的方向动作：','Recorded five-session action: ') + actions(t,run.action)],
-      [t('结果与用途','Result and purpose'), disclosure(t)]],
-  ] as const
-  return <section className="study-walk" aria-label={t('五个研究阶段','Five research stages')}>
-    <div className="walk-nav"><div className="walk-heading"><h2>{t('研究过程','Research process')}</h2>
-      <button className="button" type="button" aria-pressed={playing} onClick={() => {
-        if (playing) setPlaying(false)
-        else { if (stage===4) change(0); setPlaying(true) }
-      }}>{playing?<Pause size={15}/>:<Play size={15}/>} {playing ? t('暂停讲解','Pause walkthrough') : t('自动讲解','Auto walkthrough')}</button></div>
-      <ol>{names.map((name,i)=><li key={name}><button type="button" aria-current={i===stage?'step':undefined}
-        onClick={()=>{change(i);setPlaying(false)}}>{name}</button></li>)}</ol>
+  }, [stage, playing, last])
+
+  function go(next: number) {
+    change(next)
+    setPlaying(false)
+  }
+
+  return <section className="study-walk" aria-label={t('八个研究阶段', 'Eight research stages')}>
+    <div className="walk-nav">
+      <div className="walk-heading"><h2>{t('研究过程', 'Research process')}</h2>
+        <button className="button" type="button" aria-pressed={playing} onClick={() => {
+          if (playing) setPlaying(false)
+          else { if (stage === last) change(0); setPlaying(true) }
+        }}>{playing ? <Pause size={15}/> : <Play size={15}/>} {playing ? t('暂停讲解', 'Pause walkthrough') : t('自动讲解', 'Auto walkthrough')}</button>
+      </div>
+      <ol>{stageNames.map(([cn, en, technology], i) => <li key={en}>
+        <button type="button" aria-current={i === stage ? 'step' : undefined} onClick={() => go(i)}>
+          <span className="walk-index" aria-hidden="true">{i + 1}</span>
+          <span>{t(cn, en)}<small>{technology}</small></span>
+        </button>
+      </li>)}</ol>
     </div>
-    <div className="walk-detail"><h2>{names[stage]}</h2><Brief items={details[stage]}/></div>
+    <div className="walk-detail">
+      <div className="walk-toolbar">
+        <span className="muted" role="status">{t('阶段', 'Stage')} {stage + 1} / {stageNames.length}</span>
+        <div>
+          <button className="button" type="button" disabled={stage === 0} onClick={() => go(stage - 1)}><ArrowLeft size={15}/>{t('上一步', 'Previous step')}</button>
+          <button className="button" type="button" disabled={stage === last} onClick={() => go(stage + 1)}>{t('下一步', 'Next step')}<ArrowRight size={15}/></button>
+        </div>
+      </div>
+      <h2 id="walk-stage-title">{t(stageNames[stage][0], stageNames[stage][1])}</h2>
+      <WalkthroughStage key={stage} stage={stage} t={t} run={run} toolTable={<ToolTable t={t} run={run}/>}/>
+    </div>
   </section>
 }
 
@@ -103,7 +102,7 @@ export function DecisionCase({ t, section }: { t: T; section: string }) {
   const run = data.runs[profile]
   return <>
     <section className="case-heading">
-      <div><p className="eyebrow">NVIDIA · NVDA <Badge tone="accent">{t('真实历史运行','Historical run')}</Badge></p>
+      <div><p className="eyebrow">NVIDIA · NVDA <SourceMark t={t} kind="history"/></p>
         <h1>{caseQuestion(t)}</h1><p>{t('研究日','Research date')} 2026-03-24 · {t('研究截止','Cutoff')} 16:15 ET · {t('五个交易日预测窗口','Five-session decision horizon')}</p></div>
       <label className="field study-picker"><span>{t('历史运行配置','Archived profile')}</span>
         <select value={profile} onChange={(e)=>select(Number(e.currentTarget.value))}>
@@ -117,18 +116,18 @@ export function DecisionCase({ t, section }: { t: T; section: string }) {
     ]}/>
     {section==='report' && <>
       <section className="filing-verdict" aria-label={t('研究结论','Research conclusion')}><div>
-        <p className="eyebrow">{t('人工复核 · 财报结论','Public filing review')}</p>
+        <p className="eyebrow"><SourceMark t={t} kind="filing"/></p>
         <h2>{report(t)}</h2>
         <p>{t('历史 Agent 动作','Archived agent action')} <strong>{actions(t,run.action)}</strong> · {names[profile]}</p>
       </div><a className="button" href="#research-stages" onClick={(e)=>{e.preventDefault();document.getElementById('research-stages')?.focus();document.getElementById('research-stages')?.scrollIntoView()}}>
         {t('查看研究过程','Inspect the research process')}<ArrowRight size={16}/></a></section>
-      <Facts t={t}/><Risks t={t}/>
+      <FilingFacts t={t}/><Risks t={t}/>
       <div id="research-stages" tabIndex={-1}><Stages key={profile} t={t} run={run}/></div>
       <p className="muted">{disclosure(t)} <SourceLink url={sourceUrl('pilotRuns')}>{t('真实运行归档','Historical run archive')}</SourceLink></p>
     </>}
     {section==='evidence' && <Panel title={t('核对研究日期之前的财报','Review filings available by the cutoff')}
       note={t('人工复核 · 可回到 SEC 原文。未把这些表格推断为模型实际看到的片段。','Manually verified. SEC links lead to the original filing. The historical delivered passages are unavailable.')}>
-      <Facts t={t}/><Risks t={t}/>
+      <FilingFacts t={t}/><Risks t={t}/>
       <p>{t('以下文件确实在历史输入包，归档视图的可用时间为','These documents were in the original packet. Available in the dataset from')} {data.filings[0].eligibleAt}.</p>
       <div className="study-sources">{data.filings.map((x,i)=><SourceLink key={x.url} url={x.url}>{['SEC Form 10-K','SEC Form 8-K',t('季度业绩新闻稿','Earnings release')][i]}</SourceLink>)}</div>
     </Panel>}
