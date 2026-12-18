@@ -1,0 +1,95 @@
+{
+  "engine": "Mock Basic; genuine Redis/SQLite/Graph/SSE; no reranker or external model",
+  "cases": [
+    {
+      "concurrency": 1,
+      "count": 3,
+      "succeeded": 3,
+      "success_rate": 1.0,
+      "throughput_tasks_s": 1.96,
+      "task_latency_ms": {
+        "p50": 498.705,
+        "p95": 504.535,
+        "p99": 505.053
+      },
+      "queue_latency_ms": {
+        "p50": 240.404,
+        "p95": 249.156,
+        "p99": 249.934
+      },
+      "errors": {},
+      "sequence_errors": 0,
+      "duplicate_starts": 0,
+      "idempotency_errors": 0,
+      "real_requests": 0
+    },
+    {
+      "concurrency": 5,
+      "count": 15,
+      "succeeded": 15,
+      "success_rate": 1.0,
+      "throughput_tasks_s": 4.264,
+      "task_latency_ms": {
+        "p50": 713.259,
+        "p95": 1199.044,
+        "p99": 1288.829
+      },
+      "queue_latency_ms": {
+        "p50": 488.707,
+        "p95": 946.238,
+        "p99": 1029.936
+      },
+      "errors": {},
+      "sequence_errors": 0,
+      "duplicate_starts": 0,
+      "idempotency_errors": 0,
+      "real_requests": 0
+    },
+    {
+      "concurrency": 10,
+      "count": 30,
+      "succeeded": 30,
+      "success_rate": 1.0,
+      "throughput_tasks_s": 4.051,
+      "task_latency_ms": {
+        "p50": 1471.924,
+        "p95": 2444.707,
+        "p99": 2536.118
+      },
+      "queue_latency_ms": {
+        "p50": 1168.47,
+        "p95": 2134.568,
+        "p99": 2246.743
+      },
+      "errors": {},
+      "sequence_errors": 0,
+      "duplicate_starts": 0,
+      "idempotency_errors": 0,
+      "real_requests": 0
+    },
+    {
+      "concurrency": 20,
+      "count": 60,
+      "succeeded": 60,
+      "success_rate": 1.0,
+      "throughput_tasks_s": 5.458,
+      "task_latency_ms": {
+        "p50": 1827.56,
+        "p95": 3555.93,
+        "p99": 4005.586
+      },
+      "queue_latency_ms": {
+        "p50": 1198.465,
+        "p95": 2841.047,
+        "p99": 3562.981
+      },
+      "errors": {},
+      "sequence_errors": 0,
+      "duplicate_starts": 0,
+      "idempotency_errors": 0,
+      "real_requests": 0
+    }
+  ],
+  "gpu_peak_bytes": null,
+  "real_glm_requests": 0
+}
