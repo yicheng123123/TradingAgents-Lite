@@ -63,6 +63,7 @@ class A3Runtime:
                 self.extra_definitions["rag_search"] = RAG_SPEC
             if transport.config.get("fundamentals"):
                 self.extra_definitions["xbrl_fundamentals"] = FUNDAMENTALS_SPEC
+        self.observer = None
         self.events = []
         self.context_sizes = []
         self.steps = 0
@@ -93,6 +94,9 @@ class A3Runtime:
         started = perf_counter()
         previous = self.tool_fault
         execute = self.transport.call if self.transport is not None else local
+        if self.observer:
+            self.observer("tool_called", {"tool": name, "invocation": self.steps, "call_index": len(self.events)+1,
+                                          "dispatch": "mcp" if self.transport else "local"})
         result = execute(name, raw)
         fault = result.get("error")
         if not fault and name == "rag_search" and not result.get("items"):
@@ -129,6 +133,9 @@ class A3Runtime:
                 return {"a3_stop": True, "proposal": None, "pending": [],
                         "errors": [*state.get("errors", []), {"stage": name, "code": "step_limit"}]}
             self.steps += 1
+            invocation = self.steps
+            if self.observer:
+                self.observer("node_started", {"node": name, "invocation": invocation})
             before = len(getattr(backend, "call_log", []))
             context_start = len(self.context_sizes)
             try:
@@ -143,6 +150,10 @@ class A3Runtime:
             self.event(name, started, kind="node", backend=backend, before=before, error_code=error,
                        input_summary={"context_bytes": sum(self.context_sizes[context_start:])},
                        output_summary={"fields": sorted(out), "round": state.get("debate_round", 0)})
+            if self.observer:
+                self.observer("node_completed", {"node": name, "invocation": invocation,
+                    "status": "failed" if error else "ok", "duration_ms": (perf_counter()-started)*1000,
+                    "error_code": error})
             return out
         return action
 

@@ -113,7 +113,8 @@ def unpack_inputs(packet, partition):
 
 
 def predict_profile(name, packet, *, client, ledger, search=None, debate=False, memory=None,
-                    partition="development-v3", run_id="local-profile"):
+                    partition="development-v3", run_id="local-profile",
+                    retrieval_profile: str | None = None, observer=None):
     """Run the frozen H1/H2 graph and return its state without settlement.
 
     Supply a Mock transport for offline use. A production caller supplies an
@@ -124,11 +125,24 @@ def predict_profile(name, packet, *, client, ledger, search=None, debate=False, 
         raise ValueError("Select basic, rag or full-demo. FinanceBench has an independent entry point.")
     if name != "full-demo" and (debate or memory is not None):
         raise ValueError("Memory and debate are only available in full-demo")
-    if (name == "rag" or search is not None) and (
+    selected_retrieval = retrieval_profile or getattr(search, "profile", "fast_s3")
+    if selected_retrieval not in {"fast_s3", "quality_v8"}:
+        raise ValueError("Unknown retrieval profile")
+    if name == "rag" and search is None:
+        raise ValueError("RAG requires a local S3 or Quality V8 retriever")
+    if search is not None and getattr(search, "profile", "fast_s3") != selected_retrieval:
+        raise ValueError("Requested retrieval profile does not match the loaded retriever")
+    if selected_retrieval == "fast_s3" and search is not None and (
             not isinstance(search, ProductionS3) or search.partition != partition):
-        raise ValueError("RAG requires a local S3 retriever scoped to the input partition")
+        raise ValueError("Fast requires a local S3 retriever scoped to the input partition")
+    if selected_retrieval == "quality_v8" and search is not None and (
+            getattr(search, "profile", None) != "quality_v8"
+            or getattr(search, "partition", None) != partition):
+        raise ValueError("Quality V8 requires its frozen, PIT-scoped index")
     if name == "basic" and search is not None:
         raise ValueError("Basic does not enable RAG")
+    if name == "basic" and retrieval_profile is not None:
+        raise ValueError("Basic does not select a retrieval profile")
     view, financial, fundamentals = unpack_inputs(packet, partition)
     backend = DecisionBackend(client, MODEL, BUDGET, None, temperature=0.0,
                               reasoning_effort="low", max_retries=0, max_prompt_bytes=MAX_PROMPT_BYTES,
@@ -137,13 +151,17 @@ def predict_profile(name, packet, *, client, ledger, search=None, debate=False, 
     runtime = DecisionRuntime(A3Config(debate="D2" if debate else "D0", transport="local",
                                       verifier=True, repair=True, supplement=False, max_steps=24,
                                       partition=partition), run_id, view.task, memory=memory)
-    rag = DecisionRag(search, view.task, partition) if search is not None else None
+    runtime.observer = observer
+    rag = DecisionRag(search, view.task, getattr(search, "partition", partition)) if search is not None else None
     state = build_workflow(view, backend, BUDGET, a3=runtime, compact_tool_results=False,
                            financial=financial, rag=rag, memory=memory, fundamentals=fundamentals,
                            max_tool_calls_per_round=TOOLS_PER_ROUND, flash_v3=True).invoke({}, {"recursion_limit": 40})
     decision = Decision.model_validate(state["decision"]).model_dump(mode="json")
-    return {"task_id": view.task.task_id, "profile": name, "decision": decision,
+    return {"task_id": view.task.task_id, "profile": name,
+            "retrieval_profile": getattr(search, "profile", None), "decision": decision,
             "errors": state.get("errors", []), "verification": state.get("verification", {}),
             "tool_trace": state.get("tool_trace", []), "debate_trace": state.get("debate_trace", []),
             "memory": state.get("memory_trace"), "role_calls": runtime.role_calls,
-            "calls": backend.call_log, "usage": backend.usage}
+            "calls": backend.call_log, "usage": backend.usage,
+            **({"citations": [state.get("evidence", {})[key] for key in decision["evidence_ids"]
+                               if key in state.get("evidence", {})]} if observer else {})}

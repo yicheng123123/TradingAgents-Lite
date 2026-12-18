@@ -63,17 +63,19 @@ def select_evidence(rows, task, query, limit, *, partition):
 
 @dataclass(frozen=True)
 class DecisionRag:
-    searcher: ProductionS3
+    searcher: object
     task: object
     partition: str
     config = type("FixedRagConfig", (), {"dispatch": "fixed"})()
 
     def search(self, query, limit=None):
         if query != QUERY:
-            raise ValueError("S3 financial decisions use the frozen fixed query")
+            raise ValueError("Financial decisions use the frozen fixed query")
         rows, audit = self.searcher.search(query, self.task)
         items = select_evidence(rows, self.task, query, min(limit or 5, 5), partition=self.partition)
+        profile = getattr(self.searcher, "profile", "fast_s3")
         return {"status": "available" if items else "unavailable", "items": items,
-                "retrieval_trace": {**audit, "mode": "S3", "context": "C1-segments",
+                "retrieval_trace": {**audit, "retrieval_profile": profile,
+                                    "mode": "S3" if profile == "fast_s3" else "V8", "context": "C1-segments",
                                     "selected_count": len(items),
                                     "selected_ids": [item["evidence_id"] for item in items]}}
