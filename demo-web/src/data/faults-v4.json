@@ -5,7 +5,7 @@
     "tradingagents_lite/demo.py": "2356587ca0ec88c4960df3b56168931db2debbafe2dd9c04702f85429f4a2410",
     "tradingagents_lite/provider.py": "9d26a4c0da6fd0362926d067e4cb0c1068f1d8d6dd22f6ea1344f8db07402651",
     "tradingagents_lite/token_budget.py": "7f6112552deceb8088192b189c6f62dfe84cac3e710b2bffe3c7a2a79c9c2fe0",
-    "tradingagents_lite/workflow.py": "e1fd55fcb4a2efb0df665f4910a7681f3764a9d557249f583f1530c449f2c0d0",
+    "tradingagents_lite/workflow.py": "c21edd8547241e8b2f330ddb57be64264d1e1930fa4e2e215ca4e1a3a871d149",
     "tradingagents_lite/verifier.py": "40a2c51164b338969d2cef410a92d973196d7fe1fccb38e76c23bb594953a1aa"
   },
   "realRequests": 0,

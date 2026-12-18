@@ -253,7 +253,9 @@ def build_workflow(view: MarketView, backend: Backend, budget: Budget, react: bo
                           "evidence_ids": list(evidence)})
             messages.append({"role": "user", "content": tool_content(result)})
         if fixed_rag:
-            result = execute("rag_search", json.dumps({"query": "Recent financial results, risks and company outlook"}))
+            retrieval_query = getattr(
+                rag, "default_query", "Recent financial results, risks and company outlook")
+            result = execute("rag_search", json.dumps({"query": retrieval_query}))
             evidence.update({item["evidence_id"]: item for item in result.get("items", [])})
             trace.append({"name": "rag_search", "dispatch": "fixed",
                           "status": "error" if "error" in result else "ok",

@@ -37,6 +37,7 @@ def test_authorized_mock_request_runs_once_across_reruns(monkeypatch, tmp_path):
     monkeypatch.setenv("TALITE_API_KEY", "test-placeholder")
     calls = []
     monkeypatch.setattr(research_ui, "start_run", lambda task, **options: calls.append(options))
+    at.selectbox(key="preset").select("Fast S3").run()
     at.selectbox(key="backend").select("LLM").run()
     assert at.button(key="execute").disabled
     at.checkbox(key="approve_paid").check().run()
@@ -47,6 +48,7 @@ def test_authorized_mock_request_runs_once_across_reruns(monkeypatch, tmp_path):
 
 def test_real_frozen_task_trace_and_no_rerun_execution(monkeypatch, tmp_path):
     at = app(monkeypatch, tmp_path)
+    at.selectbox(key="preset").select("Basic").run()
     at.checkbox(key="verifier").check()
     at.selectbox(key="debate").select("D1")
     at.button(key="execute").click().run()
@@ -168,11 +170,23 @@ def test_research_llm_configuration_displays_flash_default(monkeypatch, tmp_path
     assert any("Requested model: glm-5.3-flash" in item.value for item in at.caption)
 
 
+def test_quality_v8_is_default_and_blocks_pre_cutoff_task(monkeypatch, tmp_path):
+    at = app(monkeypatch, tmp_path)
+    assert at.selectbox(key="preset").value == "Quality V8"
+    assert at.selectbox(key="rag").value == "quality_v8"
+    assert any("eligible from 2026-01-01" in item.value for item in at.warning)
+    monkeypatch.setenv("TALITE_API_KEY", "test-placeholder")
+    at.selectbox(key="backend").select("LLM").run()
+    at.checkbox(key="approve_paid").check().run()
+    assert at.button(key="execute").disabled
+
+
 def test_execution_error_is_visible_without_echoing_private_path(monkeypatch, tmp_path):
     at = app(monkeypatch, tmp_path)
     collision = tmp_path / "collision"
     collision.write_text("fixture")
     monkeypatch.setenv("TALITE_UI_RUNS", str(collision))
+    at.selectbox(key="preset").select("Fast S3").run()
     at.button(key="execute").click().run()
     assert not at.exception
     assert any("Local input unavailable" in error.value for error in at.error)

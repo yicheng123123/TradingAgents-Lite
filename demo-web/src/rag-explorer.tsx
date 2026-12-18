@@ -117,6 +117,15 @@ export function RagExplorer({ t, section, caseId, select }: { t: T; section: str
         <p>{recall.map(({ version, value }) => version + ' ' + number(value, 2) + '%').join(' · ')}</p>
         <details className="logical-map"><summary>{t('早期检索协议与候选池分析', 'Earlier retrieval protocol and candidate analysis')}</summary><Retrieval t={t} view="history"/></details>
       </Panel>
+      <Panel title={t('Quality V8 在本地应用中的检索链路', 'Quality V8 retrieval in the local app')}
+        note={t('默认检索配置 · 本地模型资产 · Replay 网站不执行实时推理', 'Default retrieval profile · local model assets · Replay site does not run live inference')}>
+        <Flow nodes={['Chunk / Page / Table', 'BM25 + Dense · P4-hybrid/100', 'Qwen3-Reranker-0.6B + frozen Pilot LoRA', 'Page ranking · Top-5 original evidence', 'C1 citation checks + excerpt selection']}/>
+        <p>{t('模型与索引通过 TALITE_V8_ASSET_MANIFEST 指向本机冻结资产；运行时校验基座、Adapter、Embedding 与索引 Hash。没有资产或时点不适用时会停止，不切换成 S3 并标成 V8。', 'TALITE_V8_ASSET_MANIFEST points to local frozen assets; runtime verifies base, adapter, embedding and index hashes. Missing assets or an ineligible cutoff stop the run instead of relabeling S3 as V8.')}</p>
+        <details className="logical-map"><summary>{t('数据时点与覆盖范围', 'Evidence cutoff and coverage')}</summary>
+          <p>{t('当前本地 V8 语料来自 financebench_public，历史代理可用时间为 2026-01-01，仅支持资产清单里的公司别名。现有 Legacy 与 Development V2 任务更早，界面会阻止 V8 运行；这些任务仍可选 Fast S3。', 'The local V8 corpus is financebench_public with historical-proxy eligibility beginning 2026-01-01, and supports only aliases in the asset manifest. Current Legacy and Development V2 tasks are earlier and are blocked from V8; Fast S3 remains selectable for those tasks.')}</p>
+          <p>{t('99 题 75.93% 是固定 V7 候选上的公开检索复评，不是 Agent 决策准确率，也不是独立测试集结果。', 'The 75.93% result is public retrieval re-evaluation on frozen V7 candidates, not Agent decision accuracy or a new independent test.')}</p>
+        </details>
+      </Panel>
       <LoraTraining t={t}/><LoraComparison t={t}/><LoraDevelopment t={t}/>
     </>}
   </>
