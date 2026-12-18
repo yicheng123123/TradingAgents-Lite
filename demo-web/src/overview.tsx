@@ -54,6 +54,26 @@ export function Overview({ t, begin }: { t: T; begin: () => void }) {
         <a href={href('evaluation', row.path)} className="text-link">{t('查看分析', 'Read findings')}</a><Source id={row.source} t={t}/>
       </article>)}</div>
     </section>
+    <section className="outcomes">
+      <div className="section-head"><div><h2>{t('默认检索：Quality V8', 'Default retrieval: Quality V8')}</h2>
+        <p>{t('金融证据链路已接入本地研究应用。', 'The financial evidence pipeline is integrated into the local research app.')}</p></div>
+        <a className="text-link" href={href('rag-explorer', 'optimization')}>{t('查看检索原理', 'Explore retrieval')}</a>
+      </div>
+      <div className="outcome-grid">
+        <article><p className="outcome-label">QUALITY V8</p>
+          <strong>Chunk / Page / Table → P4 Hybrid → Qwen3 LoRA → Top-5 → C1</strong>
+          <p>{t('默认本地应用配置。按任务时点过滤来源，缺少已校验模型与索引资产时明确报错，不会回退冒充 V8。', 'Default local-app profile. Sources are filtered by task cutoff; missing verified model or index assets raise an error, with no fallback presented as V8.')}</p>
+        </article>
+        <article><p className="outcome-label">FAST S3</p>
+          <strong>{t('轻量可选路径', 'Optional lightweight path')}</strong>
+          <p>{t('为现有较早任务快照保留 BM25 + Dense S3 检索。', 'BM25 + Dense S3 remains available for the existing older task snapshots.')}</p>
+        </article>
+        <article><p className="outcome-label">REPLAY MODE</p>
+          <strong>{t('真实归档轨迹', 'Recorded execution traces')}</strong>
+          <p>{t('GitHub Pages 展示已归档执行和实验数据，不连接本地 GPU、GLM 或未实现的 Live 后端。', 'GitHub Pages displays archived runs and results; it does not connect to the local GPU, GLM, or an unimplemented Live backend.')}</p>
+        </article>
+      </div>
+    </section>
     <section className="guide-cta"><div><h2>{t('五分钟走一遍系统', 'Walk through the system in five minutes')}</h2><p>{t('从一份真实财报出发，检查对照结果、故障恢复和历史评测。', 'Start with a public filing, then inspect comparisons, fault recovery and measured results.')}</p></div>
       <button type="button" className="button" onClick={begin}>{t('开始面试导览', 'Start interview tour')}</button>
     </section>

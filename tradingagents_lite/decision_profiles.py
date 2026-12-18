@@ -4,6 +4,7 @@ import json
 from .agents import A3Config, A3Runtime, ResearchView
 from .data import MarketView, close_available
 from .decision_retrieval import DecisionRag, ProductionS3
+from .quality_v8 import QualityV8Rag, QualityV8Search
 from .evidence import Evidence, EvidenceStore
 from .fundamentals import FundamentalsView
 from .provider import ModelBackend, ModelCallError, _trader_context
@@ -120,13 +121,21 @@ def predict_profile(name, packet, *, client, ledger, search=None, debate=False, 
     explicitly configured client and ledger. The optional demo features are
     selected independently and do not affect the Basic or RAG profile.
     """
-    if name not in {"basic", "rag", "full-demo"}:
-        raise ValueError("Select basic, rag or full-demo. FinanceBench has an independent entry point.")
+    if name == "rag":
+        name = "quality_v8"
+    if name not in {"basic", "fast_s3", "quality_v8", "full-demo"}:
+        raise ValueError("Select basic, quality_v8, fast_s3 or full-demo. FinanceBench has an independent entry point.")
     if name != "full-demo" and (debate or memory is not None):
         raise ValueError("Memory and debate are only available in full-demo")
-    if (name == "rag" or search is not None) and (
+    if name == "fast_s3" and (
             not isinstance(search, ProductionS3) or search.partition != partition):
-        raise ValueError("RAG requires a local S3 retriever scoped to the input partition")
+        raise ValueError("S3 retrieval requires a local fast_s3 retriever scoped to the input partition")
+    if name == "quality_v8" and search is None:
+        search = QualityV8Search.from_environment()
+    if name == "quality_v8" and not isinstance(search, QualityV8Search):
+        raise ValueError("Quality V8 requires its verified local V8 asset runtime; no fallback is allowed")
+    if search is not None and name not in {"fast_s3", "quality_v8", "full-demo"}:
+        raise ValueError("The selected profile does not enable retrieval")
     if name == "basic" and search is not None:
         raise ValueError("Basic does not enable RAG")
     view, financial, fundamentals = unpack_inputs(packet, partition)
@@ -137,7 +146,8 @@ def predict_profile(name, packet, *, client, ledger, search=None, debate=False, 
     runtime = DecisionRuntime(A3Config(debate="D2" if debate else "D0", transport="local",
                                       verifier=True, repair=True, supplement=False, max_steps=24,
                                       partition=partition), run_id, view.task, memory=memory)
-    rag = DecisionRag(search, view.task, partition) if search is not None else None
+    rag = (QualityV8Rag(search, view.task, partition) if isinstance(search, QualityV8Search) else
+           DecisionRag(search, view.task, partition) if isinstance(search, ProductionS3) else None)
     state = build_workflow(view, backend, BUDGET, a3=runtime, compact_tool_results=False,
                            financial=financial, rag=rag, memory=memory, fundamentals=fundamentals,
                            max_tool_calls_per_round=TOOLS_PER_ROUND, flash_v3=True).invoke({}, {"recursion_limit": 40})

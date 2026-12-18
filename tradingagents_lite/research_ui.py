@@ -78,7 +78,7 @@ def start_run(task, *, run_id, backend, rag, memory, debate, transport, verifier
         if task not in frozen_tasks(V2_TASKS, "development", market):
             raise ValueError("Only the frozen Development V2 partition is interactive")
         evidence = V2_DATA / "evidence"
-        index = V2_DATA / "rag" if rag != "Off" else None
+        index = V2_DATA / "rag" if rag not in {"Off", "quality_v8"} else None
         if index is not None:
             signature = json.loads((index / "manifest.json").read_text())
             if (signature["partition"] != V2_PARTITION
@@ -89,15 +89,16 @@ def start_run(task, *, run_id, backend, rag, memory, debate, transport, verifier
         memory_seed, partition = None, V2_PARTITION
     else:
         market, evidence = ROOT / "data/yahoo-2024-v1", ROOT / "data/financial-evidence-dev-003"
-        index = ROOT / "data/a1-development-001" if rag != "Off" else None
+        index = ROOT / "data/a1-development-001" if rag not in {"Off", "quality_v8"} else None
         memory_seed, fundamentals, partition = ROOT / "data/memory-run-004/store/episodes.sqlite", None, "development"
     folder = ui_root() / run_id
     folder.mkdir(parents=True, exist_ok=False)
     tasks = folder / "task.jsonl"
     tasks.write_text(task.model_dump_json() + "\n")
     cfg = A3Config(debate=debate, transport=transport, verifier=verifier, repair=repair, partition=partition)
+    run_rag = "R3" if rag == "fast_s3" else rag
     return execute_experiment(tasks, market, folder / "run", cfg,
-        backend=backend, evidence=evidence, rag_index=index, rag_mode=rag,
+        backend=backend, evidence=evidence, rag_index=index, rag_mode=run_rag,
         memory_mode=memory, models=ROOT / "data/local-models",
         memory_seed=memory_seed, run_id=run_id, fundamentals=fundamentals)
 

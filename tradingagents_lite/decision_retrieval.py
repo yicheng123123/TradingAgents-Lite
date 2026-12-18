@@ -45,6 +45,9 @@ def select_evidence(rows, task, query, limit, *, partition):
         fields = ("source_type","eligible_at","pit_level","document_id","page","start","end",
                   "source_url","version_id","raw_hash","ticker","dataset_partition")
         item = {field:row[field] for field in fields}
+        for field in ("source_company_name", "source_ticker", "source_dataset_partition", "source_version_id"):
+            if field in row:
+                item[field] = row[field]
         item["evidence_id"] = key
         if not verify_citations([key], {key:item}, {key}, task, partition=partition)["passed"]:
             raise ValueError("Unverified RAG evidence version or timing")

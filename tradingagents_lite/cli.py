@@ -100,7 +100,7 @@ def main():
     a3.add_argument("--fundamentals", type=Path, help="Opt in to a frozen SEC fundamentals directory")
     a3.add_argument("--partition", choices=("development", "expansion-v2"), default="development")
     a3.add_argument("--rag-index", type=Path)
-    a3.add_argument("--rag-mode", choices=("R1", "R2", "R3", "R4"), default="R3")
+    a3.add_argument("--rag-mode", choices=("quality_v8", "fast_s3", "R1", "R2", "R3", "R4"), default="quality_v8")
     a3.add_argument("--rag-dispatch", choices=("fixed", "agentic"), default="fixed")
     a3.add_argument("--memory-mode", choices=("M0", "M1", "M2", "M3"), default="M0")
     a3.add_argument("--backend", choices=("offline", "llm"), default="offline")

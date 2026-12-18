@@ -14,10 +14,20 @@ from .design import badge, empty, flow, heading, html, kv, ms, number, percent, 
 
 
 PRESETS = {
+    "Quality V8": ("quality_v8", "M0", "D0", "Local", False, False),
+    "Fast S3": ("fast_s3", "M0", "D0", "Local", True, False),
     "Basic": ("Off", "M0", "D0", "Local", False, False),
-    "RAG Enhanced": ("R1", "M0", "D0", "Local", True, False),
-    "Full Multi-Agent": ("R1", "M3", "D1", "Local", True, True),
-    "Adaptive": ("R1", "M3", "D2", "Local", True, True),
+    "Full Multi-Agent": ("quality_v8", "M3", "D1", "Local", True, True),
+    "Adaptive": ("quality_v8", "M3", "D2", "Local", True, True),
+}
+RETRIEVAL_LABELS = {
+    "quality_v8": "Quality V8 · frozen LoRA reranker",
+    "fast_s3": "Fast S3 · lightweight R3",
+    "Off": "Off",
+    "R1": "R1",
+    "R2": "R2",
+    "R3": "R3",
+    "R4": "R4",
 }
 CONFIG_KEYS = ("rag", "memory", "debate", "transport", "verifier", "repair")
 RESEARCH_KEYS = ("task_set", "task", "backend", "preset", *CONFIG_KEYS)
@@ -40,6 +50,10 @@ def controls():
     except (OSError, ValueError, DataError):
         tasks = {}
     choice = st.selectbox("Frozen task", tasks, key="task")
+    selected_task = tasks.get(choice)
+    v8_task_eligible = (selected_task is not None and selected_task.decision_date.isoformat() >= "2026-01-01")
+    if st.session_state.get("rag", "quality_v8") == "quality_v8" and selected_task is not None and not v8_task_eligible:
+        st.warning("Quality V8's frozen FinanceBench corpus is eligible from 2026-01-01. The current historical task is earlier, so it cannot use V8 evidence. Choose Fast S3 for this task.")
     if choice:
         st.caption(tasks[choice].task_id)
     if not tasks:
@@ -47,7 +61,8 @@ def controls():
     backend = st.selectbox("Backend", ["Offline", "LLM"], key="backend")
     st.selectbox("Configuration preset", PRESETS, key="preset", on_change=apply_preset)
     with st.expander("Advanced agent configuration"):
-        rag = st.selectbox("Retrieval", ["Off", "R1", "R2", "R3", "R4"], key="rag")
+        rag = st.selectbox("Retrieval", list(RETRIEVAL_LABELS),
+                           format_func=lambda key: RETRIEVAL_LABELS[key], key="rag")
         memory = st.selectbox("Memory", ["M0", "M1", "M2", "M3"], key="memory")
         debate = st.selectbox("Debate", ["D0", "D1", "D2"], key="debate")
         transport = st.selectbox("Tool transport", ["Local", "MCP"], key="transport")
@@ -67,7 +82,7 @@ def controls():
             st.warning("TALITE_API_KEY is unavailable. Offline research is ready.")
         approved = st.checkbox("Authorize one real GLM run", key="approve_paid")
         allowed = keyed and approved
-    if st.button("Run frozen task", type="primary", key="execute", disabled=not tasks or not allowed,
+    if st.button("Run frozen task", type="primary", key="execute", disabled=not tasks or not allowed or (rag == "quality_v8" and not v8_task_eligible),
                  width="stretch"):
         identity = research_ui.new_run_id()
         st.session_state.pop("run_error", None)
@@ -83,8 +98,12 @@ def controls():
                 st.session_state["run_error"] = "Run finished without a readable research archive."
         except (FileNotFoundError, OSError):
             st.session_state["run_error"] = "Local input unavailable. Check the frozen snapshot, index and model files."
-        except Exception:
-            st.session_state["run_error"] = "Run blocked. Check the selected configuration, credentials and available budget."
+        except Exception as exc:
+            from ..quality_v8_assets import QualityV8ConfigurationError
+            if isinstance(exc, QualityV8ConfigurationError):
+                st.session_state["run_error"] = str(exc)
+            else:
+                st.session_state["run_error"] = "Run blocked. Check the selected configuration, credentials and available budget."
         if backend == "LLM":
             st.session_state["reset_paid"] = True
         st.session_state["research_config"] = {key: st.session_state[key] for key in RESEARCH_KEYS}
