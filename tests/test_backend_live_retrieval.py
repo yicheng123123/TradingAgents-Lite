@@ -1,9 +1,12 @@
 from datetime import date, timedelta
+from pathlib import Path
+from types import SimpleNamespace
 
 from tradingagents_lite.data import close_available
 from tradingagents_lite.schema import Task
 from tradingagents_lite.service.corpus import PARTITION
-from tradingagents_lite.service.live_retrieval import ScopedCatalog, scope
+from tradingagents_lite.service import live_retrieval
+from tradingagents_lite.service.live_retrieval import LiveIndex, ScopedCatalog, scope
 from tradingagents_lite.service.page_rank import packet, paired_text, select_pages
 from tradingagents_lite.quality_v8 import order_scores
 
@@ -30,3 +33,29 @@ def test_pit_and_full_p4_joint_serialization():
     rows,_=packet({"company":"NVDA"},catalog,raw,pool)
     assert paired_text(rows[0],catalog,"joint")=="FILING 10K\nCHUNK\nOriginal source paragraph\nTABLE EXCERPT\nReported 10 | 20\nPAGE\nFull page"
     assert order_scores([2,2,1,3])==[3,0,1,2]
+
+
+def test_fast_profile_opens_the_seeded_live_qdrant_index(tmp_path, monkeypatch):
+    work = tmp_path / "index"
+    seeded = work / "fast-qdrant"
+    seeded.mkdir(parents=True)
+    asset_root = tmp_path / "assets"
+    seen = {}
+
+    def make_store(path, *_args):
+        seen["path"] = Path(path)
+        return SimpleNamespace(client=SimpleNamespace(close=lambda: None))
+
+    monkeypatch.setattr(live_retrieval, "BGEReranker", lambda *_: object())
+    monkeypatch.setattr(live_retrieval, "VectorStore", make_store)
+    monkeypatch.setattr(live_retrieval, "ProductionS3", lambda store, _ranker, _partition: store)
+    index = LiveIndex.__new__(LiveIndex)
+    index.work = work
+    index.encoders = SimpleNamespace(small=SimpleNamespace(path=work / "models" / "legacy" / "model.onnx"))
+    index.asset_root = asset_root
+    index.fast_store = None
+    index.fast = None
+
+    index.for_task("fast_s3", object(), lambda *_: None)
+
+    assert seen["path"] == seeded

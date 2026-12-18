@@ -93,6 +93,7 @@ def verify_rows(rows, task):
 class LiveIndex:
     def __init__(self, settings, cases):
         work = cases.source.parent/"index"
+        self.work = work
         self.manifest = json.loads((work/"index.json").read_text())
         if (sha256_file(cases.source)!=self.manifest["source_sha256"] or
             sha256_file(work/"rows.json")!=self.manifest["rows_sha256"] or
@@ -123,7 +124,7 @@ class LiveIndex:
     def for_task(self, profile, claim, emit):
         if profile=="fast_s3" and self.fast is None:
             ranker = BGEReranker(self.asset_root/"bge-reranker-v2-m3","cpu")
-            self.fast_store = VectorStore(self.encoders.small.path.parent/"fast-qdrant",self.encoders.small,"live_chunks")
+            self.fast_store = VectorStore(self.work/"fast-qdrant",self.encoders.small,"live_chunks")
             self.fast = ProductionS3(self.fast_store,ranker,PARTITION)
         return SearchSession(self,profile,claim,emit)
 
