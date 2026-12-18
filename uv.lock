@@ -24,6 +24,15 @@ wheels = [
 ]
 
 [[package]]
+name = "annotated-doc"
+version = "0.0.7"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/0b/7d/bdbf3062e5dae31da8b3de1e3269110beb93d268df4a7f6d22b167c6cee0/annotated_doc-0.0.7.tar.gz", hash = "sha256:0a30ef8f5322a4173720ae6712dc9a5e58f5a19868f3f167b4b5778db066c2b5", size = 10764, upload-time = "2026-11-18T11:06:55.181Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/5e/b1/9530d6bee606979d54501adcc767d958a38929827f11a524b0d93429d2ad/annotated_doc-0.0.7-py3-none-any.whl", hash = "sha256:6bc31bbbec6dfaaedc1676dbc11dbda96fe22a2b5c400e9ebad113fec44a9dc6", size = 5286, upload-time = "2026-11-18T11:06:54.096Z" },
+]
+
+[[package]]
 name = "annotated-types"
 version = "0.8.0"
 source = { registry = "https://pypi.org/simple" }
@@ -232,6 +241,24 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/de/8e/a18a7993d9b0c8d63f7d630cae8e18c18c5d87a1cdfac59e3a03bf6c5f7c/exchange_calendars-4.13.3.tar.gz", hash = "sha256:e4280cb77f58b32123ee1049018872533483bcecca70f74a5bc7fde2a6c73183", size = 4168413, upload-time = "2026-11-14T15:25:38.282Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/08/aa/aeb1e48faeca17e63487b959de88cb15003dfe5f872fe09f9168cf7fae47/exchange_calendars-4.13.3-py3-none-any.whl", hash = "sha256:02b95a738b3848ab9c52529330f84a15f76c765edeb7790cfbbf0d45d92cc2b5", size = 216086, upload-time = "2026-11-14T15:25:36.523Z" },
+]
+
+[[package]]
+name = "fastapi"
+version = "0.168.3"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "annotated-doc" },
+    { name = "anyio" },
+    { name = "opentelemetry-api" },
+    { name = "pydantic" },
+    { name = "starlette" },
+    { name = "typing-extensions" },
+    { name = "typing-inspection" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/10/90/26e35edac22d795c259f9c54dc97c28a08b53ec03c35225bfc5426974341/fastapi-0.168.3.tar.gz", hash = "sha256:cf94ae7ed632d1aefcd67c57367eef87550e553be913298775648f731fcc6c02", size = 569014, upload-time = "2026-12-17T21:44:07.009Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/5e/96/f77bb3a0a3fdaa6877bbe4cebf2b9792e495a267c3ded1483fe73f296b58/fastapi-0.168.3-py3-none-any.whl", hash = "sha256:8e53f25ff06f116f30b2478938bce798b8456b2c0ae0d3ef91939ae423226fcb", size = 165471, upload-time = "2026-12-17T21:44:05.508Z" },
 ]
 
 [[package]]
@@ -808,6 +835,18 @@ wheels = [
 ]
 
 [[package]]
+name = "opentelemetry-api"
+version = "1.46.2"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "typing-extensions" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/ce/34/4c10355ecd42186c1b6585ec1bb8515e7ea2b62aa271664feb60f723e9e1/opentelemetry_api-1.46.2.tar.gz", hash = "sha256:8d740299afccbd592fce4e3b37cb48f5f4719ed1ace5415b6e5db9654725ad16", size = 86882, upload-time = "2026-12-17T10:11:16.518Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/df/7a/5fb1f2575720f2eede57a24fa0b30a44b12e38d3ca1ca1268a4df2b6475b/opentelemetry_api-1.46.2-py3-none-any.whl", hash = "sha256:fabde235081afc2c5a5203d5df75e15297720295c423a6258ac729b60d6ac15e", size = 66146, upload-time = "2026-12-17T10:10:55.957Z" },
+]
+
+[[package]]
 name = "orjson"
 version = "3.13.0"
 source = { registry = "https://pypi.org/simple" }
@@ -1193,6 +1232,15 @@ wheels = [
 ]
 
 [[package]]
+name = "redis"
+version = "8.2.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/82/98/b959e0b1c336b3057d1e7b647dc4a11915be1b52314ee00ca85bde731f33/redis-8.2.1.tar.gz", hash = "sha256:5006c60d5f9d2e907cd8e6c6c86353cac4e98373a3325f12bbfca8d160c5f9c7", size = 5927942, upload-time = "2026-12-14T14:36:38.114Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/e4/ac/32e3a507056214c5432fd1912784d1ba69330b0eef434873531c5b467994/redis-8.2.1-py3-none-any.whl", hash = "sha256:950fa56fe0e16d12f82ab793875f7516dcb3d0d42151accbdfed5a8775c971b1", size = 752147, upload-time = "2026-12-14T14:36:36.881Z" },
+]
+
+[[package]]
 name = "referencing"
 version = "0.37.0"
 source = { registry = "https://pypi.org/simple" }
@@ -1421,6 +1469,11 @@ dependencies = [
 pdfium = [
     { name = "pypdfium2" },
 ]
+service = [
+    { name = "fastapi" },
+    { name = "redis" },
+    { name = "uvicorn" },
+]
 
 [package.dev-dependencies]
 data-v2 = [
@@ -1436,6 +1489,7 @@ ui = [
 [package.metadata]
 requires-dist = [
     { name = "beautifulsoup4", specifier = ">=4.12,<5" },
+    { name = "fastapi", marker = "extra == 'service'", specifier = ">=0.115,<1" },
     { name = "fonttools", specifier = ">=4.50,<5" },
     { name = "httpx", specifier = ">=0.28,<1" },
     { name = "langgraph", specifier = ">=1,<2" },
@@ -1447,9 +1501,11 @@ requires-dist = [
     { name = "pypdf", extras = ["crypto"], specifier = ">=5,<8" },
     { name = "pypdfium2", marker = "extra == 'pdfium'", specifier = ">=4.30,<6" },
     { name = "qdrant-client", specifier = ">=1.12,<2" },
+    { name = "redis", marker = "extra == 'service'", specifier = ">=6,<9" },
     { name = "tokenizers", specifier = ">=0.21,<1" },
+    { name = "uvicorn", marker = "extra == 'service'", specifier = ">=0.34,<1" },
 ]
-provides-extras = ["pdfium"]
+provides-extras = ["service", "pdfium"]
 
 [package.metadata.requires-dev]
 data-v2 = [{ name = "exchange-calendars", specifier = ">=4.11,<5" }]

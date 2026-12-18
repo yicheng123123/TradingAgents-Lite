@@ -26,6 +26,7 @@ talite = "tradingagents_lite.cli:main"
 talite-demo = "tradingagents_lite.demo:main"
 
 [project.optional-dependencies]
+service = ["fastapi>=0.115,<1", "uvicorn>=0.34,<1", "redis>=6,<9"]
 pdfium = ["pypdfium2>=4.30,<6"]
 
 [dependency-groups]

@@ -55,3 +55,7 @@ Thumbs.db
 /results/counterfactual-*-mock-*/
 /results/b1-smoke-*/
 /results/financebench-real-*/
+
+# Local backend runtime, reports with payloads, and deployment secrets
+.be-runtime/
+.env.backend
