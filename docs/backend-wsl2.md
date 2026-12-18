@@ -46,7 +46,7 @@ scripts/backend-local.sh
 
 ## Docker Compose 部署
 
-启用 Docker Desktop 的 WSL2 integration 与 GPU 支持，在 Linux worktree 中运行。把 [环境变量模板](../backend-deploy/backend.env.example) 复制成忽略的 `.env.backend`。绑定目录需为 Docker 容器可解析的真实路径；Compose 分别挂载 BGE-M3、Qwen Embedding、Fast reranker、V8 Base 与 Adapter，不能依赖模型目录的符号链接。将 corpus、SQLite runtime 与验收 JSON 放入运行目录，由 Agent Worker 独占 Local Qdrant 索引。建议先在 WSL 中构建索引，容器内使用同一份数据和只读权重。停止 Worker 后再更新文件。
+启用 Docker Desktop 的 WSL2 integration 与 GPU 支持，在 Linux worktree 中运行。把 [环境变量模板](../backend-deploy/backend.env.example) 复制成忽略的 `.env.backend`，并将 `TALITE_UID` / `TALITE_GID` 改为 WSL 内 `id -u` / `id -g` 输出的数字，确保容器 Worker 和本机 GPU Worker 可共同写 SQLite 与 UDS。绑定目录需为 Docker 容器可解析的真实路径；Compose 分别挂载 BGE-M3、Qwen Embedding、Fast reranker、V8 Base 与 Adapter，不能依赖模型目录的符号链接。将 corpus、SQLite runtime 与验收 JSON 放入运行目录，由 Agent Worker 独占 Local Qdrant 索引。建议先在 WSL 中构建索引，容器内使用同一份数据和只读权重。停止 Worker 后再更新文件。
 
 ```bash
 docker compose --env-file .env.backend -f compose.backend.yml --profile quality config --quiet

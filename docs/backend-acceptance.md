@@ -10,8 +10,10 @@
 | BE2 Redis / outbox / Worker | `a61c312` |
 | BE3 V7 / V8 Live 检索 | `78afd71` |
 | BE4 状态恢复与事件安全 | `d41437d` |
-| BE5 工程验收 | 本文与随附报告 |
-| BE6 部署与演示资料 | 当前分支文档 |
+| BE5 工程验收 | `60dbd16` |
+| BE6 部署与演示资料 | `9cac0d8` |
+
+BE3 Live Fast S3 的 Compose 回归补丁分别为 `59a4939`（指向 seeded Live Qdrant 索引）和 `777f733`（允许仍符合 PIT 的年度 SEC 文件超出通用 180 日 lookback）。
 
 ## V8 排序与 GPU 验收
 
@@ -33,7 +35,7 @@ Live 索引从已校验的 NVIDIA FY2025 Annual Report 和既有 NVDA Developmen
 - [Quality V8 Live 工作台截图](../demo-web/screenshots/backend/quality-live.png)
 - [Replay 历史工作台截图](../demo-web/screenshots/backend/replay.png)
 
-Playwright 首次 SSE 连接被测试主动断开，随后通过 `Last-Event-ID` 续传并验证连续事件、`task_completed`、Top-5、决策结果及完成后的历史状态。静态后端不可用场景不会伪装成 Replay 实时执行。
+Playwright 首次 SSE 连接被测试主动断开，随后通过 `Last-Event-ID` 续传并验证连续事件、`task_completed`、Top-5、决策结果及完成后的历史状态。另通过 Compose API、Redis 与 Agent Worker 执行 Fast S3：BM25 50、Dense 50、融合候选 58，CPU S3 reranker 用时 59.4 秒，向 C1 交付 2 条证据（3,111 bytes），最终任务成功、1 条引用通过来源校验、Provider attempts 为 0。该耗时是此笔记本容器 CPU 配置的单次实测，不是并发性能指标。静态后端不可用场景不会伪装成 Replay 实时执行。
 
 ## Mock 并发压测
 
@@ -50,7 +52,7 @@ Playwright 首次 SSE 连接被测试主动断开，随后通过 `Last-Event-ID`
 
 ## 测试结果
 
-- API、Worker、Live retrieval、可靠性与 decision profile：`14 passed, 1 skipped`。
+- API、Worker、Live retrieval、可靠性与 decision profile：`15 passed, 1 skipped`。
 - 原有离线 Agent、数据、证据、Memory、RAG、PIT、checkpoint、预算及 UI 回归：`123 passed, 2 skipped`。其中 `test_b1_merge_writes_full_archive_once_from_smoke_and_remaining_tasks` 单独因 checkout 缺少 `data/financial-evidence-dev-003/source_manifest.json` 而未运行；已在该测试 deselect 后重跑，其余通过。该测试不影响当前 BE 服务代码，但完整 checkout 需要补上公开 Development fixture 后再执行。
 - 前端 TypeScript、ESLint、Vitest（20 项）及 Vite production build：全部通过。
 - Chromium：`18 passed, 2 skipped`。两个跳过项是已有截图采集用例；Live 路径、V8 完成、SSE 重连、Replay 和历史状态检查已执行。
@@ -60,4 +62,4 @@ Playwright 首次 SSE 连接被测试主动断开，随后通过 `Last-Event-ID`
 
 ## 部署边界
 
-Docker Engine 29.10.1 可用。API、Agent Worker、前端与 Redis 的 Compose 镜像已构建；`redis + api + worker` 容器已启动并完成 Mock smoke task：health 200、SSE 到 `task_completed`、结果可读，Provider attempts 为 0 且 GLM capability 禁用。GPU Worker 的 CUDA 镜像仍在构建中，容器内 V8 启动与 CUDA passthrough 尚未计为通过；Quality V8 已由原生 WSL2 GPU Worker 完成排序及 Live 实跑。模型资产的挂载路径和启动步骤见 [WSL2 指南](backend-wsl2.md)。正式发布、GitHub Pages 更新和 main 合并不在本次验收范围内。
+Docker Engine 29.10.1 可用。API、Agent Worker、前端与 Redis 的 Compose 镜像已构建。`redis + api + worker` 容器完成 Mock smoke task（health 200、SSE 到 `task_completed`、结果可读、Provider attempts 为 0）及上述 Fast S3 Live 回归；Quality V8 由 Compose API / Agent Worker 连接独立原生 WSL2 RTX 4060 GPU Worker 完成端到端 Playwright 验收（`tests/live.spec.ts`：2 passed），能力接口同时报告 `quality_v8` 与 `fast_s3` ready。CUDA GPU Worker 容器镜像构建因 CUDA 依赖下载耗时过长而中止，因此容器内模型加载、GPU passthrough 和连续任务稳定性没有验收；V8 的模型哈希、冻结排序一致性及显存稳定性已在原生 GPU Worker 验证。模型资产挂载和启动步骤见 [WSL2 指南](backend-wsl2.md)。正式发布、GitHub Pages 更新和 main 合并不在本次验收范围内。

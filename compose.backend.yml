@@ -1,5 +1,6 @@
 name: talite-backend
 x-app: &app
+  user: "${TALITE_UID:-1000}:${TALITE_GID:-1000}"
   init: true
   restart: unless-stopped
   stop_grace_period: 70s
