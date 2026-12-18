@@ -1,5 +1,7 @@
 """Redis Streams dispatch and disposable SSE wake-ups."""
 import asyncio
+import logging
+import sqlite3
 from contextlib import suppress
 from time import monotonic
 
@@ -7,6 +9,7 @@ from redis.asyncio import Redis
 from redis.exceptions import RedisError, ResponseError
 
 GROUP = "agents"
+LOG = logging.getLogger(__name__)
 
 
 class RedisBus:
@@ -69,6 +72,6 @@ class RedisBus:
                 for id, gen in await asyncio.to_thread(repo.due):
                     await self.submit(id, gen)
                     await asyncio.to_thread(repo.published, id, gen)
-            except RedisError:
-                pass
+            except (RedisError, sqlite3.Error) as exc:
+                LOG.warning("Outbox dispatch paused: %s", type(exc).__name__)
             await asyncio.sleep(0.25)

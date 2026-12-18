@@ -10,6 +10,7 @@ import sqlite3
 from time import monotonic
 from uuid import UUID, uuid4
 
+from anyio import CancelScope
 from fastapi import Depends, FastAPI, Header, Query, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, StreamingResponse
@@ -291,12 +292,12 @@ def create_app(settings=None, *, bus=None, repo=None, cases=None):
                     else:
                         await asyncio.sleep(2)
             finally:
-                if pubsub:
-                    with suppress(RedisError):
-                        await pubsub.aclose()
                 sse_connections[owner] -= 1
                 if not sse_connections[owner]:
                     del sse_connections[owner]
+                if pubsub:
+                    with CancelScope(shield=True), suppress(RedisError):
+                        await pubsub.aclose()
 
         return StreamingResponse(stream(), media_type="text/event-stream",
                                  headers={"Cache-Control": "no-store", "X-Accel-Buffering": "no"})

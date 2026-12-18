@@ -102,6 +102,10 @@ class GraphRunner:
                                 search=search, retrieval_profile=retrieval_profile,
                                 partition="service-live-v1" if search else "development-v3",
                                 run_id=claim.id, observer=observe)
+        if search and search.failure:
+            raise search.failure
+        if search and search.delivery_count == 0:
+            raise ServiceError(409,"no_evidence_delivered")
         if graph["errors"] or not graph["verification"].get("passed"):
             error = graph["errors"][-1]["code"] if graph["errors"] else "invalid_output"
             safe = {"future_evidence": "pit_violation", "evidence_version": "evidence_provenance_failed",

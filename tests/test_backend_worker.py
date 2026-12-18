@@ -10,6 +10,7 @@ from uuid import uuid4
 
 import pytest
 from fastapi.testclient import TestClient
+from redis import Redis
 
 from tradingagents_lite.service.api import create_app
 from tradingagents_lite.service.config import Settings
@@ -37,6 +38,10 @@ def test_live_worker_sse_result_and_replay(tmp_path):
                 row=client.post("/api/v1/tasks",headers=head,json={"case_id":"mock-basic","profile":"basic"})
                 assert row.status_code == 202, row.text
                 route=row.headers["Location"]
+                with Redis.from_url(url) as redis:
+                    task_id = row.json()["id"]
+                    redis.xadd(ns+":tasks",{"task_id":task_id,"generation":1})
+                    redis.xadd(ns+":tasks",{"task_id":task_id,"generation":1})
                 while client.get(route,headers=head).json()["status"] not in {"SUCCEEDED","FAILED"}:
                     assert monotonic()-start < 25
                     sleep(.1)
