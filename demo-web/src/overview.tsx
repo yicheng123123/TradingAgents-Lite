@@ -12,7 +12,8 @@ export function Overview({ t, begin }: { t: T; begin: () => void }) {
     { label: t('金融问答', 'Financial answers'), value: pct(financebench[1].answer_correct / financebench[1].answer_total) + ' → ' + pct(financebench[2].answer_correct / financebench[2].answer_total),
       note: t('允许 Agent 按需追加检索后，回答正确的比例提高。', 'More answers were correct when the agent could retrieve evidence as needed.'), source: 'financebench', path: 'qa' },
     { label: t('证据页 Recall@5', 'Evidence Page Recall@5'), value: number(archives.retrieval.recall_at_5_percent['V1/R3'], 2) + '% → ' + pct(v8.public.lora['recall@5'], 2),
-      note: t('多粒度检索与金融 LoRA 重排序累计提高 36.03 个百分点。', 'Multi-granularity search and financial LoRA reranking improved recall by 36.03 points.'), source: 'retrieval_v8_public', path: 'retrieval' },
+      note: t('FinanceBench 历史实验。V7 多粒度候选与 V8 金融 LoRA 重排累计提高 36.03 个百分点。',
+        'Historical FinanceBench experiment. V7 retrieval and V8 LoRA reranking improved recall by 36.03 points.'), source: 'retrieval_v8_public', path: 'retrieval' },
     { label: t('故障下完成任务', 'Completion under faults'), value: pct(harness.fault_success_F0[0] / harness.fault_success_F0[1]) + ' → ' + pct(harness.fault_success_F1[0] / harness.fault_success_F1[1]),
       note: t('在离线故障注入中，有界恢复帮助更多任务完成。', 'Bounded recovery completed more cases in offline fault injection.'), source: 'harness', path: 'reliability' },
     { label: t('最终留出集', 'Final holdout'), value: completed + '/' + total,
@@ -53,6 +54,11 @@ export function Overview({ t, begin }: { t: T; begin: () => void }) {
         <p className="outcome-label">{row.label}</p><strong>{row.value}</strong><p>{row.note}</p>
         <a href={href('evaluation', row.path)} className="text-link">{t('查看分析', 'Read findings')}</a><Source id={row.source} t={t}/>
       </article>)}</div>
+    </section>
+    <section className="guide-cta"><div><h2>{t('在 Live 工作台运行 V8 LoRA','Run V8 LoRA in the Live workspace')}</h2>
+      <p>{t('Quality 模式与 Fast S3/C1 共用任务、队列和审计。实时比较候选、排序、证据送达与耗时。',
+        'Quality and Fast S3/C1 use the same job queue and audit trail. Compare candidates, ranking, evidence delivery and latency live.')}</p></div>
+      <a className="button primary" href={href('agent-playground','live')}>{t('打开 Live 工作台','Open Live workspace')}</a>
     </section>
     <section className="guide-cta"><div><h2>{t('五分钟走一遍系统', 'Walk through the system in five minutes')}</h2><p>{t('从一份真实财报出发，检查对照结果、故障恢复和历史评测。', 'Start with a public filing, then inspect comparisons, fault recovery and measured results.')}</p></div>
       <button type="button" className="button" onClick={begin}>{t('开始面试导览', 'Start interview tour')}</button>

@@ -1,0 +1,15 @@
+.git
+.venv
+.be-runtime
+.env
+.env.*
+data
+results
+**/__pycache__
+demo-web/node_modules
+demo-web/dist
+demo-web/playwright-report
+demo-web/test-results
+**/*.sqlite*
+**/*.safetensors
+**/*.bin

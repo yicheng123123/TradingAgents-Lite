@@ -60,4 +60,4 @@ Playwright 首次 SSE 连接被测试主动断开，随后通过 `Last-Event-ID`
 
 ## 部署边界
 
-Docker Compose 清单已解析校验，但该环境 Docker Desktop daemon 未启动，故没有声称已经 build 或运行容器。WSL2 原生 Redis / FastAPI / Agent Worker / GPU Worker 链路已实跑。Quality 与 Fast 的资产下载、路径配置和启动步骤见 [WSL2 指南](backend-wsl2.md)。正式发布、GitHub Pages 更新和 main 合并不在本次验收范围内。
+Docker Engine 29.10.1 可用。API、Agent Worker、前端与 Redis 的 Compose 镜像已构建；`redis + api + worker` 容器已启动并完成 Mock smoke task：health 200、SSE 到 `task_completed`、结果可读，Provider attempts 为 0 且 GLM capability 禁用。GPU Worker 的 CUDA 镜像仍在构建中，容器内 V8 启动与 CUDA passthrough 尚未计为通过；Quality V8 已由原生 WSL2 GPU Worker 完成排序及 Live 实跑。模型资产的挂载路径和启动步骤见 [WSL2 指南](backend-wsl2.md)。正式发布、GitHub Pages 更新和 main 合并不在本次验收范围内。

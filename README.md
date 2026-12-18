@@ -1,5 +1,26 @@
 # TradingAgents-Lite
 
+## Backend Engineering · BE1–BE6
+
+The self-hosted Live workspace runs **Quality Mode** by default when ready. It builds fresh V7 chunk/page/table candidates from a dedicated Live corpus, reranks them with the frozen Qwen3 Pilot LoRA adapter and delivers C1-compressed evidence. **Fast Mode** uses S3 + C1 as a CPU comparison. The public Pages demo remains Replay, with historical traces and evaluation results.
+
+Historical FinanceBench **Page Recall@5 rose from 39.90% to 75.93%** across the frozen V1-to-V8 protocols. The V8 replay reranked stored V7 candidates; this is an archive result. The Live demonstration runs actual retrieval and GPU inference with a local Mock decision provider.
+
+```mermaid
+flowchart LR
+    UI["React · Replay / Live"] --> API["FastAPI · Auth / SSE"]
+    API --> SQL[("SQLite · Tasks / Events / Budget")]
+    SQL --> Outbox["Outbox"]
+    Outbox --> R[("Redis Streams")]
+    R --> A["Agent Worker · LangGraph"]
+    A --> Q[("Qdrant / Live corpus")]
+    A --> G["GPU Worker · V8 LoRA"]
+    A --> SQL
+    SQL --> API
+```
+
+[WSL2 deployment and demo](docs/backend-wsl2.md) · [Architecture](docs/backend-architecture.md) · [API](docs/backend-api.md) · [Acceptance results](docs/backend-acceptance.md)
+
 面向可复核金融研究的轻量 Agent 系统。LangGraph 串联 Analyst、Trader、Verifier 与风险门。每个任务绑定决策时点，工具、证据和 Token 预留均可审计；历史结算在预测封存后单独执行。
 
 **v1.0 默认候选为 `basic`（H1）**。固定查询的 `rag`（H2）保留为研究配置。完整 Holdout 中 H2−H1 的配对 Alpha 为 **+7.4 bp**，95% CI **[−20.3, +32.0] bp**，额外记账 **33.4%**，增量收益尚未确立。[Holdout 报告](benchmarks/financial_decision/holdout/REPORT.md)

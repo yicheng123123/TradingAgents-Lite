@@ -1,0 +1,85 @@
+name: talite-backend
+x-app: &app
+  init: true
+  restart: unless-stopped
+  stop_grace_period: 70s
+  environment: &common
+    TALITE_REDIS_URL: redis://redis:6379/0
+    TALITE_NAMESPACE: talite-compose
+    TALITE_LIVE_DB: /runtime/live.sqlite
+    TALITE_GPU_SOCKET: /runtime/v8.sock
+    HF_HUB_OFFLINE: "1"
+    TRANSFORMERS_OFFLINE: "1"
+  volumes:
+    - ./${TALITE_RUNTIME_DIR:-.be-runtime/compose}:/runtime
+
+services:
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server","--appendonly","yes"]
+    volumes: [redis-data:/data]
+    healthcheck:
+      test: ["CMD","redis-cli","ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+  api:
+    <<: *app
+    build:
+      context: .
+      dockerfile: backend-deploy/Dockerfile
+      target: service
+    command: ["uvicorn","tradingagents_lite.service.api:create_app","--factory","--host","0.0.0.0","--port","8000","--no-access-log"]
+    environment:
+      <<: *common
+      TALITE_AUTH_FILE: /run/secrets/talite_owner_hashes
+      TALITE_CORPUS_MANIFEST: ${TALITE_CONTAINER_MANIFEST:-}
+    secrets: [talite_owner_hashes]
+    ports: ["127.0.0.1:${TALITE_HOST_PORT:-8765}:8000"]
+    depends_on:
+      redis: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD","python","-c","from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/api/v1/health').close()"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  worker:
+    <<: *app
+    build:
+      context: .
+      dockerfile: backend-deploy/Dockerfile
+      target: agent
+    environment:
+      <<: *common
+      TALITE_CORPUS_MANIFEST: ${TALITE_CONTAINER_MANIFEST:-}
+      TALITE_ASSET_ROOT: /assets/cpu
+    volumes:
+      - ./${TALITE_RUNTIME_DIR:-.be-runtime/compose}:/runtime
+      - ${TALITE_BGE_M3_BIND:-./.be-runtime/compose/assets/baai-bge-m3}:/assets/cpu/baai-bge-m3:ro
+      - ${TALITE_QWEN_EMBED_BIND:-./.be-runtime/compose/assets/Qwen3-Embedding-0.6B}:/assets/cpu/Qwen3-Embedding-0.6B:ro
+      - ${TALITE_FAST_RERANK_BIND:-./.be-runtime/compose/assets/bge-reranker-v2-m3}:/assets/cpu/bge-reranker-v2-m3:ro
+    depends_on:
+      redis: {condition: service_healthy}
+  gpu-reranker:
+    <<: *app
+    profiles: [quality]
+    build:
+      context: .
+      dockerfile: backend-deploy/Dockerfile
+      target: gpu
+    gpus: all
+    environment:
+      <<: *common
+      TALITE_V8_BASE: /assets/v8/base
+      TALITE_V8_ADAPTER: /assets/v8/adapter
+      TALITE_V8_PARITY: /runtime/v8-parity.json
+    volumes:
+      - ./${TALITE_RUNTIME_DIR:-.be-runtime/compose}:/runtime
+      - ${TALITE_V8_BASE_BIND:-./.be-runtime/compose/assets/base}:/assets/v8/base:ro
+      - ${TALITE_V8_ADAPTER_BIND:-./.be-runtime/compose/assets/adapter}:/assets/v8/adapter:ro
+secrets:
+  talite_owner_hashes:
+    file: ${TALITE_AUTH_BIND:-./.be-runtime/compose/owners.json}
+volumes:
+  redis-data:
