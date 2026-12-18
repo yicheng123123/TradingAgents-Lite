@@ -125,7 +125,10 @@ class LiveIndex:
         if profile=="fast_s3" and self.fast is None:
             ranker = BGEReranker(self.asset_root/"bge-reranker-v2-m3","cpu")
             self.fast_store = VectorStore(self.work/"fast-qdrant",self.encoders.small,"live_chunks")
-            self.fast = ProductionS3(self.fast_store,ranker,PARTITION)
+            # The fixed Live corpus uses an annual SEC filing that may be older
+            # than the generic 180-day trading-document lookback. Keep PIT cutoff,
+            # partition, issuer, and provenance filters while retaining that filing.
+            self.fast = ProductionS3(self.fast_store,ranker,PARTITION,lookback=False)
         return SearchSession(self,profile,claim,emit)
 
     def close(self):

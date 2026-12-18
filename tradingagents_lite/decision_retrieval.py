@@ -13,13 +13,15 @@ EVIDENCE_BYTES = 3200
 
 
 class ProductionS3(Retriever):
-    def __init__(self, store, reranker, partition="development-v3"):
+    def __init__(self, store, reranker, partition="development-v3", *, lookback=True):
         super().__init__(store, reranker)
         self.partition = partition
+        self.lookback = lookback
 
     def search(self, query, task):
         tick = perf_counter()
-        rows, filters = self._candidates(task.symbol, close_available(task.decision_date), self.partition, PIT, True)
+        rows, filters = self._candidates(task.symbol, close_available(task.decision_date), self.partition, PIT,
+                                         self.lookback)
         lexical = bm25(query, list(rows.values()), 50)
         dense = [(str(item.id), item.score) for item in self.store.search(query, filters, 50)] if rows else []
         pool = list(dict.fromkeys(key for key, _ in [*lexical, *dense]))

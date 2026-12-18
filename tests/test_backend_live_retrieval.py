@@ -48,7 +48,8 @@ def test_fast_profile_opens_the_seeded_live_qdrant_index(tmp_path, monkeypatch):
 
     monkeypatch.setattr(live_retrieval, "BGEReranker", lambda *_: object())
     monkeypatch.setattr(live_retrieval, "VectorStore", make_store)
-    monkeypatch.setattr(live_retrieval, "ProductionS3", lambda store, _ranker, _partition: store)
+    monkeypatch.setattr(live_retrieval, "ProductionS3",
+                        lambda store, _ranker, _partition, *, lookback: {"store": store,"lookback": lookback})
     index = LiveIndex.__new__(LiveIndex)
     index.work = work
     index.encoders = SimpleNamespace(small=SimpleNamespace(path=work / "models" / "legacy" / "model.onnx"))
@@ -59,3 +60,5 @@ def test_fast_profile_opens_the_seeded_live_qdrant_index(tmp_path, monkeypatch):
     index.for_task("fast_s3", object(), lambda *_: None)
 
     assert seen["path"] == seeded
+    assert index.fast["store"].client is not None
+    assert index.fast["lookback"] is False
