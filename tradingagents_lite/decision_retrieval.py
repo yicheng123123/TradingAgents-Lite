@@ -73,6 +73,9 @@ class DecisionRag:
             raise ValueError("Financial decisions use the frozen fixed query")
         rows, audit = self.searcher.search(query, self.task)
         items = select_evidence(rows, self.task, query, min(limit or 5, 5), partition=self.partition)
+        if hasattr(self.searcher, "delivered"):
+            wire = {"status": "available" if items else "unavailable", "items": items}
+            self.searcher.delivered(items, audit, len(compact_json(wire).encode()))
         profile = getattr(self.searcher, "profile", "fast_s3")
         return {"status": "available" if items else "unavailable", "items": items,
                 "retrieval_trace": {**audit, "retrieval_profile": profile,

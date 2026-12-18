@@ -111,7 +111,7 @@ export function DecisionCase({ t, section }: { t: T; section: string }) {
       </label>
     </section>
     <SectionNav page="agent-playground" active={section} label={t('研究视图','Research views')} items={[
-      ['report',t('研究报告','Research report')],['evidence',t('财报证据','Filing evidence')],['comparison',t('配置对照','Compare profiles')],
+      ['report',t('研究报告','Research report')],['live','Live Mode'],['evidence',t('财报证据','Filing evidence')],['comparison',t('配置对照','Compare profiles')],
       ['trace',t('来源与审计','Sources and audit')],['usage',t('运行成本','Run costs')],
     ]}/>
     {section==='report' && <>

@@ -133,7 +133,8 @@ def predict_profile(name, packet, *, client, ledger, search=None, debate=False, 
     if search is not None and getattr(search, "profile", "fast_s3") != selected_retrieval:
         raise ValueError("Requested retrieval profile does not match the loaded retriever")
     if selected_retrieval == "fast_s3" and search is not None and (
-            not isinstance(search, ProductionS3) or search.partition != partition):
+            (not isinstance(search, ProductionS3) and getattr(search, "profile", None) != "fast_s3")
+            or search.partition != partition):
         raise ValueError("Fast requires a local S3 retriever scoped to the input partition")
     if selected_retrieval == "quality_v8" and search is not None and (
             getattr(search, "profile", None) != "quality_v8"

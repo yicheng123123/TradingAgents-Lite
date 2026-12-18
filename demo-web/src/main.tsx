@@ -11,6 +11,7 @@ import './product.css'
 import './task-driven.css'
 import './real-trace.css'
 
+const Live = lazy(() => import('./live').then((m) => ({ default: m.Live })))
 const Overview = lazy(() => import('./overview').then((m) => ({ default: m.Overview })))
 const DecisionCase = lazy(() => import('./decision-case').then((m) => ({ default: m.DecisionCase })))
 const QaTrace = lazy(() => import('./qa-trace').then((m) => ({ default: m.QaTrace })))
@@ -111,7 +112,9 @@ function App() {
           aria-expanded={mobile} aria-controls="workspace-nav" onClick={() => setMobile(!mobile)}><Menu size={20}/></button>
         <div className="breadcrumb"><strong>{t(page.zh, page.en)}</strong></div>
         <div className="topbar-utilities">
-          <span className="offline"><span className="status-dot"/>{t('离线 · 历史执行记录', 'Offline · recorded runs')}</span>
+          <span className="offline"><span className="status-dot"/>{route.page === 'agent-playground' && route.section === 'live'
+            ? t('Live · 连接后运行', 'Live · connect to run')
+            : t('离线 · 历史执行记录', 'Offline · recorded runs')}</span>
           <button type="button" className="icon-button language-button" onClick={() => setLang(lang === 'zh' ? 'en' : 'zh')}
             aria-label={lang === 'zh' ? 'Switch to English' : '切换为中文'}>{lang === 'zh' ? 'EN' : '中'}</button>
           <button type="button" className="icon-button" aria-label={theme === 'dark' ? t('切换浅色主题', 'Switch to light theme') : t('切换深色主题', 'Switch to dark theme')}
@@ -134,7 +137,7 @@ function App() {
         <div className={'page stack page-' + route.page}>
           <Suspense fallback={<p role="status" className="muted">{t('正在载入工作区…', 'Loading workspace…')}</p>}>
             {route.page === 'overview' && <Overview t={t} begin={() => changeTour(0)}/>}
-            {route.page === 'agent-playground' && (route.section?.startsWith('developer-')
+            {route.page === 'agent-playground' && (route.section === 'live' ? <Live t={t}/> : route.section?.startsWith('developer-')
               ? <Playground t={t} player={player} section={route.section.slice('developer-'.length)}
                 changeSection={(next) => go('agent-playground', 'developer-' + next)}/>
               : <DecisionCase t={t} section={route.section ?? 'report'}/>)}

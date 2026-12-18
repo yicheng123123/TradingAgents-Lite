@@ -1,6 +1,6 @@
 export const sections = {
   overview: [],
-  'agent-playground': ['report', 'evidence', 'comparison', 'trace', 'usage', 'developer-report', 'developer-evidence', 'developer-trace', 'developer-usage'],
+  'agent-playground': ['report', 'live', 'evidence', 'comparison', 'trace', 'usage', 'developer-report', 'developer-evidence', 'developer-trace', 'developer-usage'],
   'rag-explorer': ['retrieval', 'context', 'agentic', 'optimization', 'technical', 'context-lab', 'filing-walkthrough', 'protocol'],
   'agent-engineering': ['workflow', 'tools', 'pit', 'memory', 'debate', 'contracts', 'budget', 'reliability', 'simulation'],
   evaluation: ['qa', 'retrieval', 'decision', 'ablations', 'reliability'],

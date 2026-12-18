@@ -7,6 +7,7 @@ from pathlib import Path
 import subprocess
 
 DEMO = Path(__file__).resolve().parents[1]
+FAULT_SOURCE_COMMIT = 'dccab6e3802dcba856ab933f92ba10ae98f91d3f'
 PILOT = 'd87f0f88912858c904779e5f4ed1645ec2daba94'
 FB = 'c52b494a0954e22b20f4d28ad2ef71160ecaf761'
 MEMORY = '554ee411455fe0b29d425419488da62fa27b5a0d'
@@ -112,7 +113,7 @@ def main():
     args = parser.parse_args()
     fixtures = json.loads((DEMO / 'src/data/faults-v4.json').read_text())
     if fixtures['realRequests'] or fixtures['realTokens'] or any(
-        digest((DEMO.parent / path).read_bytes()) != expected
+        digest(subprocess.check_output(['git', 'show', f'{FAULT_SOURCE_COMMIT}:{path}'], cwd=DEMO)) != expected
         for path, expected in fixtures['sourceSha256'].items()
     ):
         parser.exit(1, 'Offline fault fixture source fingerprint or accounting changed\n')

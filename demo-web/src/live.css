@@ -1,0 +1,13 @@
+.live-controls,.live-status {display:flex;align-items:end;gap:.75rem;flex-wrap:wrap}
+.live-controls label,.live-case {display:grid;gap:.35rem;color:var(--muted)}
+.live-case {margin:.75rem 0;max-width:26rem}
+.live-controls input,.live-case select {background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:.5rem .75rem;min-width:0}
+.live-modes,.live-metrics {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.6rem;margin:.85rem 0}
+.live-modes button {display:grid;gap:.25rem;align-content:start;text-align:left;padding:.75rem;border:1px solid var(--border);border-radius:7px;background:var(--panel)}
+.live-modes button[aria-pressed=true] {border-color:var(--accent);background:var(--raised)}
+.live-modes button span {font-size:.8rem;color:var(--muted);overflow-wrap:anywhere}
+.live-events,.live-history,.live-evidence {padding:0;list-style:none;margin:.8rem 0}
+.live-events {max-height:26rem;overflow:auto}
+.live-events li {display:grid;grid-template-columns:3rem minmax(8rem,1fr) minmax(0,1fr);gap:.5rem;padding:.4rem 0;border-bottom:1px solid var(--border);overflow-wrap:anywhere}
+.live-evidence li,.live-history li {margin:.25rem 0}
+.live-result {border-top:1px solid var(--border);padding-top:.75rem}
